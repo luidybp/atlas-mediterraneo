@@ -1,0 +1,97 @@
+[
+  {
+    "id": "rota-cobre-chipre",
+    "tipo": "rota_comercial",
+    "nome": "Rota do Cobre e Bronze (Chipre–Egito–Egeu)",
+    "recurso": "metais",
+    "anoInicio": -2000,
+    "anoFim": -1050,
+    "wikiSlug": "Idade_do_Bronze",
+    "wikiSlugEn": "Bronze_Age",
+    "resumoLocal": "Rede marítima da Idade do Bronze que distribuía lingotes de cobre de Chipre (Alasiya) para o Egito, Levante, Creta e Grécia Micênica.",
+    "coordenadas": [
+      [31.20, 31.30],
+      [35.20, 33.27],
+      [33.38, 35.18],
+      [28.00, 36.20],
+      [25.16, 35.30],
+      [22.76, 37.73]
+    ]
+  },
+  {
+    "id": "rota-estanho-atlantico",
+    "tipo": "rota_comercial",
+    "nome": "Rota Ibérica de Cobre, Ouro e Estanho",
+    "recurso": "metais",
+    "anoInicio": -2200,
+    "anoFim": -146,
+    "wikiSlug": "Fenícios",
+    "wikiSlugEn": "Phoenicia",
+    "resumoLocal": "Conexão entre as jazidas metálicas da costa portuguesa/ibérica e os portos do Mediterrâneo (fenícios e cartagineses).",
+    "coordenadas": [
+      [-9.14, 38.72],
+      [-6.29, 36.53],
+      [-4.42, 36.72],
+      [10.32, 36.85],
+      [25.00, 35.00],
+      [35.20, 33.27]
+    ]
+  },
+  {
+    "id": "rota-graos-mar-negro",
+    "tipo": "rota_comercial",
+    "nome": "Corredor de Grãos do Mar Negro (Crimeia–Atenas)",
+    "recurso": "graos",
+    "anoInicio": -1300,
+    "anoFim": 1453,
+    "wikiSlug": "Estreito_de_Dardanelos",
+    "wikiSlugEn": "Dardanelles",
+    "resumoLocal": "Rota vital de trigo e cevada das planícies da Crimeia passando pelo Bósforo e Dardanelos para abastecer o Mar Egeu.",
+    "coordenadas": [
+      [36.47, 45.35],
+      [32.00, 43.20],
+      [28.98, 41.01],
+      [26.24, 39.96],
+      [24.60, 38.60],
+      [23.73, 37.98]
+    ]
+  },
+  {
+    "id": "rota-graos-roma",
+    "tipo": "rota_comercial",
+    "nome": "Rota Imperial de Grãos (Egito e Cartago–Roma)",
+    "recurso": "graos",
+    "anoInicio": -146,
+    "anoFim": 476,
+    "wikiSlug": "Anona_(Roma_Antiga)",
+    "wikiSlugEn": "Cura_Annonae",
+    "resumoLocal": "Frotas frumentárias que levavam trigo do Egito e do Norte da África até o porto de Óstia para alimentar a população de Roma.",
+    "coordenadas": [
+      [29.92, 31.20],
+      [22.00, 34.50],
+      [14.00, 36.80],
+      [10.32, 36.85],
+      [12.28, 41.73]
+    ]
+  },
+  {
+    "id": "rota-especiarias-levante",
+    "tipo": "rota_comercial",
+    "nome": "Rota Mediterrânea de Seda e Especiarias",
+    "recurso": "especiarias",
+    "anoInicio": 1,
+    "anoFim": 1650,
+    "wikiSlug": "Rota_da_Seda",
+    "wikiSlugEn": "Silk_Road",
+    "resumoLocal": "Conexão marítima entre Alexandria, Levante, Constantinopla e portos italianos (como Veneza) que impulsionou o comércio europeu até o domínio otomano.",
+    "coordenadas": [
+      [35.50, 33.89],
+      [29.92, 31.20],
+      [27.50, 36.50],
+      [28.98, 41.01],
+      [21.00, 37.00],
+      [16.00, 41.50],
+      [12.33, 45.44]
+    ]
+  }
+]

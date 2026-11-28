@@ -1,0 +1,936 @@
+/* ==========================================================================
+   Atlas Histórico do Mediterrâneo — Tema Cartográfico Antigo (Age of Empires)
+   ========================================================================== */
+
+:root {
+  --bg-deep: #12151c;
+  --bg-glass: rgba(20, 24, 33, 0.80);
+  --bg-glass-strong: rgba(17, 21, 29, 0.90);
+  --bg-card: rgba(31, 38, 52, 0.72);
+  --bg-card-hover: rgba(45, 54, 72, 0.88);
+
+  --gold: #d9a94e;
+  --gold-bright: #f2c96b;
+  --gold-soft: rgba(217, 169, 78, 0.22);
+  --gold-border: rgba(217, 169, 78, 0.34);
+
+  --border-subtle: rgba(214, 198, 166, 0.16);
+  --text-primary: #f4efe3;
+  --text-secondary: #c2bba8;
+  --text-muted: #8c8676;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --shadow-atlas: 0 14px 34px rgba(0, 0, 0, 0.52);
+
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ==========================================================================
+   Mapa em Tela Cheia + Filtro Pergaminho Antigo + Vinheta
+   ========================================================================== */
+
+.workspace {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #2b3a44;
+}
+
+/* Envelhece apenas o relevo físico (sem distorcer impérios, rotas e ícones) */
+.leaflet-tile-pane {
+  filter: sepia(36%) saturate(78%) contrast(106%) brightness(88%) hue-rotate(-7deg);
+}
+
+/* Vinheta quente nas bordas estilo mapa de campanha */
+.map-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(24, 19, 12, 0) 52%,
+    rgba(18, 14, 9, 0.34) 84%,
+    rgba(12, 10, 7, 0.62) 100%
+  );
+}
+
+/* Posiciona o zoom do Leaflet logo ao lado do painel esquerdo */
+.leaflet-top.leaflet-left {
+  top: 76px;
+  left: 268px;
+}
+
+.leaflet-control-zoom a {
+  background: var(--bg-glass-strong) !important;
+  color: var(--gold-bright) !important;
+  border-color: var(--gold-border) !important;
+  backdrop-filter: blur(8px);
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--bg-card-hover) !important;
+  color: #ffffff !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(17, 21, 29, 0.65) !important;
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--text-secondary) !important;
+}
+
+/* ==========================================================================
+   Barra Superior Flutuante (3 ilhas sobre o mapa)
+   ========================================================================== */
+
+.topbar {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  z-index: 1200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.brand-card,
+.search-wrapper,
+.json-drawer {
+  pointer-events: auto;
+}
+
+.brand-card {
+  padding: 9px 14px;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-atlas);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-card h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.version-badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  margin: 3px 0 0;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Busca central flutuante */
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 440px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-border);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  outline: none;
+  box-shadow: var(--shadow-atlas);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#search-input::placeholder {
+  color: var(--text-muted);
+}
+
+#search-input:focus {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 2px rgba(217, 169, 78, 0.22), var(--shadow-atlas);
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 1300;
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  max-height: 270px;
+  overflow-y: auto;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-atlas);
+}
+
+.search-results li {
+  padding: 9px 14px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(214, 198, 166, 0.08);
+}
+
+.search-results li:last-child {
+  border-bottom: none;
+}
+
+.search-results li:hover {
+  background: var(--bg-card-hover);
+  color: var(--gold-bright);
+}
+
+/* Botão Expandir / JSON */
+.json-drawer {
+  position: relative;
+}
+
+.json-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-border);
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(12px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  box-shadow: var(--shadow-atlas);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.json-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.json-drawer summary:hover {
+  background: var(--bg-card-hover);
+}
+
+.json-drawer-content {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 1300;
+  width: 340px;
+  padding: 14px;
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-atlas);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.json-drawer-content label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+#json-import-input {
+  width: 100%;
+  resize: vertical;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(12, 15, 21, 0.85);
+  color: var(--text-primary);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+}
+
+.json-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.json-actions button {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#btn-import-json {
+  background: var(--gold);
+  color: #16130d;
+  border-color: var(--gold-bright);
+}
+
+#btn-import-json:hover {
+  background: var(--gold-bright);
+}
+
+#btn-export-json:hover {
+  border-color: var(--gold);
+}
+
+/* ==========================================================================
+   Painel Esquerdo Flutuante (Camadas & Filtros)
+   ========================================================================== */
+
+.layers-panel {
+  position: absolute;
+  top: 76px;
+  left: 14px;
+  bottom: 138px;
+  z-index: 1000;
+  width: 244px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-atlas);
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(14, 17, 24, 0.72);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.panel-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.section-kicker {
+  margin: 2px 0 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.layer-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.layer-toggle:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--gold-border);
+}
+
+.layer-toggle input[type="checkbox"] {
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.swatch-territory { background: #60a5fa; }
+.swatch-city      { background: #f2c96b; border-radius: 50%; }
+.swatch-campaign  { background: #dc2626; }
+.swatch-trade     { background: #eab308; }
+
+.trade-subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.resource-pill {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: var(--radius-sm);
+  background: rgba(17, 21, 29, 0.65);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.resource-pill input {
+  accent-color: var(--gold);
+  margin: 0;
+}
+
+.layers-panel hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 6px 0 4px;
+}
+
+.modern-overlay-controls {
+  padding: 6px 10px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(17, 21, 29, 0.52);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.modern-overlay-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.modern-overlay-controls input[type="range"]:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Legenda Cartográfica */
+.cartographic-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(17, 21, 29, 0.55);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.cartographic-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leg-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.leg-city   { background: var(--gold-bright); border: 1px solid #fff; }
+.leg-battle { background: #dc2626; border: 1px solid #fff; }
+
+.leg-diamond {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #34d399;
+  border: 1px solid #fff;
+  transform: rotate(45deg);
+}
+
+.leg-line {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  background: #dc2626;
+}
+
+/* ==========================================================================
+   Painel Direito Flutuante (Inspetor Wikipédia)
+   ========================================================================== */
+
+.detail-panel {
+  position: absolute;
+  top: 76px;
+  right: 14px;
+  bottom: 138px;
+  z-index: 1050;
+  width: 330px;
+  max-width: calc(100vw - 28px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-atlas);
+  overflow: hidden;
+}
+
+.detail-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.detail-close:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-border);
+}
+
+.detail-body {
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+}
+
+.detail-meta {
+  margin: 0 0 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+#detail-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.28;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+.detail-image {
+  width: 100%;
+  max-height: 185px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+  border: 1px solid var(--gold-border);
+}
+
+.detail-extract {
+  margin: 0 0 16px;
+  font-size: 0.86rem;
+  line-height: 1.58;
+  color: #dfd8c8;
+}
+
+.detail-link {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--gold);
+  color: #16130d;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.detail-link:hover {
+  background: var(--gold-bright);
+}
+
+/* ==========================================================================
+   Rodapé Flutuante Translúcido (Linha do Tempo)
+   ========================================================================== */
+
+.timeline-bar {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  z-index: 1150;
+  padding: 10px 18px 12px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-atlas);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeline-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.timeline-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+#year-display {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+#era-display {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.timeline-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#btn-play,
+#speed-select {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#btn-play {
+  min-width: 78px;
+  background: var(--gold);
+  color: #16130d;
+  border-color: var(--gold-bright);
+}
+
+#btn-play:hover {
+  background: var(--gold-bright);
+}
+
+#timeline-slider {
+  width: 100%;
+  margin: 2px 0;
+  accent-color: var(--gold-bright);
+  cursor: pointer;
+}
+
+.era-buttons {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.era-chip {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(20, 24, 33, 0.72);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.era-chip:hover {
+  border-color: var(--gold-border);
+  color: var(--text-primary);
+}
+
+.era-chip.active {
+  background: var(--gold);
+  border-color: var(--gold-bright);
+  color: #16130d;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Elementos Cartográficos sobre o Mapa (Rótulos, Pinos e Fluxo Animado)
+   ========================================================================== */
+
+/* Nome dos impérios antigos em serifada clássica sobre o mapa */
+.territory-map-label {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.territory-map-label span {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fdf6e3;
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.92),
+    0 0 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Rótulos sutis de países atuais (estilo anotação de cartógrafo) */
+.modern-country-label {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+.modern-country-label span {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #2b2114;
+  text-shadow:
+    0 0 3px rgba(244, 236, 218, 0.92),
+    0 0 6px rgba(244, 236, 218, 0.75);
+}
+
+/* Marcadores personalizados (Cidade, Batalha e Sítio Arqueológico) */
+.atlas-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.atlas-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.pin-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  transition: transform 0.15s ease;
+}
+
+.atlas-pin:hover .pin-symbol {
+  transform: scale(1.22);
+}
+
+.pin-city {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  border: 2px solid #ffffff;
+}
+
+.pin-site {
+  width: 11px;
+  height: 11px;
+  background: #34d399;
+  border: 2px solid #ffffff;
+  transform: rotate(45deg);
+}
+
+.atlas-pin:hover .pin-site {
+  transform: rotate(45deg) scale(1.22);
+}
+
+.pin-battle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c81e1e;
+  border: 2px solid #fef3c7;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pin-label {
+  margin-top: 3px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(15, 18, 24, 0.84);
+  border: 1px solid rgba(217, 169, 78, 0.35);
+  color: #f6efe0;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Setas e fluxo animado de rotas comerciais e invasões */
+.campaign-arrow-icon {
+  background: transparent;
+  border: none;
+}
+
+@keyframes atlasFlow {
+  from { stroke-dashoffset: 36; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.animated-campaign-line {
+  animation: atlasFlow 1.4s linear infinite;
+}
+
+.animated-trade-line {
+  animation: atlasFlow 2.4s linear infinite;
+}
+
+/* Tooltips do Leaflet no mesmo estilo escuro/dourado */
+.leaflet-tooltip {
+  background: var(--bg-glass-strong);
+  color: var(--text-primary);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-atlas);
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Responsividade (telas menores)
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .search-wrapper {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .layers-panel {
+    top: 126px;
+    bottom: 146px;
+    width: 215px;
+  }
+
+  .leaflet-top.leaflet-left {
+    top: 126px;
+    left: 238px;
+  }
+
+  .detail-panel {
+    top: 126px;
+    left: 14px;
+    right: 14px;
+    bottom: 146px;
+    width: auto;
+  }
+}

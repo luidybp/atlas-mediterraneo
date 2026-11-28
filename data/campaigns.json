@@ -1,0 +1,128 @@
+[
+  {
+    "id": "expedicao-troia",
+    "tipo": "campanha_militar",
+    "nome": "Expedição Grega a Troia",
+    "anoInicio": -1250,
+    "anoFim": -1180,
+    "cor": "#ef4444",
+    "wikiSlug": "Guerra_de_Troia",
+    "wikiSlugEn": "Trojan_War",
+    "resumoLocal": "Travessia naval da coalizão micênica a partir do porto de Áulis pelo Mar Egeu rumo a Troia.",
+    "coordenadas": [
+      [22.76, 37.73],
+      [23.63, 38.43],
+      [24.90, 39.20],
+      [26.24, 39.96]
+    ]
+  },
+  {
+    "id": "invasao-persa-grecia",
+    "tipo": "campanha_militar",
+    "nome": "Invasão Persa de Xerxes I",
+    "anoInicio": -490,
+    "anoFim": -475,
+    "cor": "#f97316",
+    "wikiSlug": "Guerras_Médicas",
+    "wikiSlugEn": "Greco-Persian_Wars",
+    "resumoLocal": "Avanço do Império Persa atravessando o Helesponto pelo norte do Egeu até as Termópilas e Atenas.",
+    "coordenadas": [
+      [28.00, 38.50],
+      [26.40, 40.20],
+      [24.50, 40.80],
+      [22.54, 38.80],
+      [23.73, 37.98]
+    ]
+  },
+  {
+    "id": "campanha-alexandre",
+    "tipo": "campanha_militar",
+    "nome": "Conquista de Alexandre, o Grande",
+    "anoInicio": -336,
+    "anoFim": -323,
+    "cor": "#a855f7",
+    "wikiSlug": "Alexandre,_o_Grande",
+    "wikiSlugEn": "Alexander_the_Great",
+    "resumoLocal": "Marcha da Macedônia sobre a Anatólia, o Egito e o coração do Império Persa rumo ao Leste.",
+    "coordenadas": [
+      [22.52, 40.76],
+      [26.40, 40.20],
+      [35.80, 36.80],
+      [29.92, 31.20],
+      [36.30, 33.50],
+      [43.25, 36.36]
+    ]
+  },
+  {
+    "id": "anibal-alpes",
+    "tipo": "campanha_militar",
+    "nome": "Marcha de Aníbal (2ª Guerra Púnica)",
+    "anoInicio": -218,
+    "anoFim": -202,
+    "cor": "#dc2626",
+    "wikiSlug": "Segunda_Guerra_Púnica",
+    "wikiSlugEn": "Second_Punic_War",
+    "resumoLocal": "Travessia cartaginesa da Península Ibérica e dos Alpes para atacar o coração da República Romana.",
+    "coordenadas": [
+      [-0.98, 37.60],
+      [2.17, 41.38],
+      [4.80, 44.50],
+      [7.68, 45.07],
+      [12.50, 43.10],
+      [16.15, 41.30]
+    ]
+  },
+  {
+    "id": "roma-conquista-grecia",
+    "tipo": "campanha_militar",
+    "nome": "Avanço Romano sobre Macedônia e Grécia",
+    "anoInicio": -200,
+    "anoFim": -146,
+    "cor": "#e11d48",
+    "wikiSlug": "Guerras_Macedônicas",
+    "wikiSlugEn": "Macedonian_Wars",
+    "resumoLocal": "Travessia das legiões pelo Mar Adriático derrotando a Macedônia e a Liga Acaica até a queda de Corinto.",
+    "coordenadas": [
+      [17.94, 40.63],
+      [19.45, 41.32],
+      [22.50, 40.30],
+      [22.88, 37.91]
+    ]
+  },
+  {
+    "id": "reconquista-justiniano",
+    "tipo": "campanha_militar",
+    "nome": "Campanhas de Justiniano I (Belisário)",
+    "anoInicio": 533,
+    "anoFim": 560,
+    "cor": "#eab308",
+    "wikiSlug": "Justiniano_I",
+    "wikiSlugEn": "Justinian_I",
+    "resumoLocal": "Expedições bizantinas partidas de Constantinopla para reconquistar o Norte da África e a Itália.",
+    "coordenadas": [
+      [28.98, 41.01],
+      [22.00, 36.20],
+      [10.32, 36.85],
+      [14.25, 40.85],
+      [12.50, 41.90]
+    ]
+  },
+  {
+    "id": "expansao-otomana-1453",
+    "tipo": "campanha_militar",
+    "nome": "Expansão Otomana sobre Constantinopla e Balcãs",
+    "anoInicio": 1440,
+    "anoFim": 1566,
+    "cor": "#10b981",
+    "wikiSlug": "Império_Otomano",
+    "wikiSlugEn": "Ottoman_Empire",
+    "resumoLocal": "Ofensiva otomana da Anatólia sobre Constantinopla (1453) seguindo pelos Balcãs rumo à Europa Central.",
+    "coordenadas": [
+      [30.50, 39.80],
+      [28.98, 41.01],
+      [24.75, 42.14],
+      [20.46, 44.81],
+      [19.04, 47.49]
+    ]
+  }
+]

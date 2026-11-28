@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Império de Alexandre, o Grande",
+        "anoInicio": -336,
+        "anoFim": -301,
+        "cor": "#8b5cf6",
+        "wikiSlug": "Império_Macedônico",
+        "wikiSlugEn": "Macedonia_(ancient_kingdom)",
+        "resumoLocal": "Império helenístico formado em apenas 13 anos da Macedônia até o Egito, Pérsia e fronteira da Índia.",
+        "centro": [34.0, 36.0]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[20.5, 41.8], [30.0, 41.8], [48.0, 42.0], [48.0, 26.0], [32.0, 24.0], [28.0, 31.5], [35.0, 35.8], [25.0, 35.0], [20.5, 38.0], [20.5, 41.8]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "República Romana (Península Itálica)",
+        "anoInicio": -350,
+        "anoFim": -201,
+        "cor": "#ef4444",
+        "wikiSlug": "República_Romana",
+        "wikiSlugEn": "Roman_Republic",
+        "resumoLocal": "Roma consolida o controle sobre a Península Itálica e inicia o confronto com Cartago.",
+        "centro": [13.5, 41.5]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[9.5, 44.2], [14.5, 43.0], [18.2, 40.0], [15.5, 37.8], [11.5, 41.5], [9.5, 44.2]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Cartago",
+        "anoInicio": -350,
+        "anoFim": -201,
+        "cor": "#14b8a6",
+        "wikiSlug": "Cartago",
+        "wikiSlugEn": "Ancient_Carthage",
+        "resumoLocal": "Principal rival ocidental de Roma, controlando o Norte da África, Sardenha, oeste da Sicília e sul da Ibéria.",
+        "centro": [4.0, 36.2]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-6.5, 38.0], [11.8, 37.8], [14.5, 33.0], [-6.5, 34.5], [-6.5, 38.0]]]
+      }
+    }
+  ]
+}

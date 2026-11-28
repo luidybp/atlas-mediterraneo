@@ -1,0 +1,462 @@
+import { CONFIG } from "./config.js";
+
+export class MapEngine {
+  constructor(containerId, onEntitySelect) {
+    this.containerId = containerId;
+    this.onEntitySelect = onEntitySelect;
+    this.map = null;
+
+    this.modernPane = null;
+    this.territoryLabelPane = null;
+    this.modernOverlayLayer = null;
+    this.modernLoaded = false;
+    this.modernLoading = false;
+    this.modernOpacity = CONFIG.MODERN_OVERLAY.defaultOpacity;
+
+    this.layers = {
+      territories: null,
+      territoryLabels: null,
+      tradeRoutes: null,
+      campaigns: null,
+      cities: null
+    };
+  }
+
+  init() {
+    if (typeof L === "undefined") {
+      throw new Error("Leaflet (L) não encontrado. Inclua o script do Leaflet no index.html.");
+    }
+
+    this.map = L.map(this.containerId, {
+      center: CONFIG.MAP.center,
+      zoom: CONFIG.MAP.zoom,
+      minZoom: CONFIG.MAP.minZoom,
+      maxZoom: CONFIG.MAP.maxZoom,
+      maxBounds: CONFIG.MAP.maxBounds,
+      zoomControl: true
+    });
+
+    L.tileLayer(CONFIG.TILES.physical.url, {
+      attribution: CONFIG.TILES.physical.attribution
+    }).addTo(this.map);
+
+    // Pane dos territórios atuais (sutil, sem bloquear cliques)
+    this.modernPane = this.map.createPane("modernReferencePane");
+    this.modernPane.style.zIndex = "425";
+    this.modernPane.style.pointerEvents = "none";
+    this.modernPane.style.opacity = String(this.modernOpacity);
+
+    // Pane para nomes serifados dos impérios antigos
+    this.territoryLabelPane = this.map.createPane("territoryLabelPane");
+    this.territoryLabelPane.style.zIndex = "440";
+    this.territoryLabelPane.style.pointerEvents = "none";
+
+    this.modernOverlayLayer = L.layerGroup();
+
+    this.layers.territories     = L.layerGroup().addTo(this.map);
+    this.layers.territoryLabels = L.layerGroup().addTo(this.map);
+    this.layers.tradeRoutes     = L.layerGroup().addTo(this.map);
+    this.layers.campaigns       = L.layerGroup().addTo(this.map);
+    this.layers.cities          = L.layerGroup().addTo(this.map);
+  }
+
+  toggleModernOverlay(enabled) {
+    if (!this.map || !this.modernOverlayLayer) return;
+
+    if (enabled) {
+      if (!this.modernLoaded && !this.modernLoading) {
+        this.#loadModernOverlay();
+      }
+      if (!this.map.hasLayer(this.modernOverlayLayer)) {
+        this.modernOverlayLayer.addTo(this.map);
+      }
+    } else if (this.map.hasLayer(this.modernOverlayLayer)) {
+      this.map.removeLayer(this.modernOverlayLayer);
+    }
+  }
+
+  setModernOverlayOpacity(opacity) {
+    const clamped = Math.max(0, Math.min(1, Number(opacity)));
+    this.modernOpacity = clamped;
+    if (this.modernPane) {
+      this.modernPane.style.opacity = String(clamped);
+    }
+  }
+
+  async #loadModernOverlay() {
+    this.modernLoading = true;
+    const { geoJsonUrl, bounds } = CONFIG.MODERN_OVERLAY;
+
+    try {
+      const response = await fetch(geoJsonUrl);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const geojson = await response.json();
+
+      const regionNames =
+        typeof Intl !== "undefined" && Intl.DisplayNames
+          ? new Intl.DisplayNames(["pt-BR"], { type: "region" })
+          : null;
+
+      const filteredFeatures = [];
+      const labelMarkers = [];
+
+      for (const feature of geojson.features || []) {
+        const labelPoint = this.#extractLabelPoint(feature, bounds);
+        if (!labelPoint) continue;
+
+        filteredFeatures.push(feature);
+
+        const countryName = this.#resolvePortugueseName(feature.properties || {}, regionNames);
+        if (countryName) {
+          const icon = L.divIcon({
+            className: "modern-country-label",
+            iconSize: [0, 0],
+            html: `<span>${countryName}</span>`
+          });
+
+          labelMarkers.push(
+            L.marker(labelPoint, {
+              icon,
+              interactive: false,
+              keyboard: false,
+              pane: "modernReferencePane"
+            })
+          );
+        }
+      }
+
+      const bordersLayer = L.geoJSON(
+        { type: "FeatureCollection", features: filteredFeatures },
+        {
+          pane: "modernReferencePane",
+          interactive: false,
+          style: {
+            color: "#3b2c1a",
+            weight: 1.1,
+            opacity: 0.75,
+            dashArray: "4, 5",
+            fillOpacity: 0
+          }
+        }
+      );
+
+      this.modernOverlayLayer.clearLayers();
+      bordersLayer.addTo(this.modernOverlayLayer);
+      labelMarkers.forEach(marker => marker.addTo(this.modernOverlayLayer));
+      this.modernLoaded = true;
+    } catch (err) {
+      console.warn("[MapEngine] Fallback para tiles de fronteiras da Esri:", err);
+      this.modernOverlayLayer.clearLayers();
+      L.tileLayer(CONFIG.TILES.modernFallback.url, {
+        attribution: CONFIG.TILES.modernFallback.attribution,
+        pane: "modernReferencePane"
+      }).addTo(this.modernOverlayLayer);
+      this.modernLoaded = true;
+    } finally {
+      this.modernLoading = false;
+    }
+  }
+
+  #resolvePortugueseName(props, regionNames) {
+    if (props.NAME_PT || props.name_pt) {
+      return props.NAME_PT || props.name_pt;
+    }
+
+    const iso = [props.ISO_A2_EH, props.ISO_A2, props.iso_a2_eh, props.iso_a2].find(
+      code => typeof code === "string" && /^[A-Z]{2}$/.test(code)
+    );
+
+    if (iso && regionNames) {
+      try {
+        return regionNames.of(iso);
+      } catch {
+        // segue para fallback
+      }
+    }
+
+    return props.ADMIN || props.NAME || props.name || "";
+  }
+
+  #extractLabelPoint(feature, bounds) {
+    const props = feature.properties || {};
+    const labelY = Number(props.LABEL_Y ?? props.label_y);
+    const labelX = Number(props.LABEL_X ?? props.label_x);
+
+    if (
+      Number.isFinite(labelY) &&
+      Number.isFinite(labelX) &&
+      labelX >= bounds.minLon &&
+      labelX <= bounds.maxLon &&
+      labelY >= bounds.minLat &&
+      labelY <= bounds.maxLat
+    ) {
+      return [labelY, labelX];
+    }
+
+    const geom = feature.geometry;
+    if (!geom) return null;
+
+    const rings =
+      geom.type === "Polygon"
+        ? [geom.coordinates[0]]
+        : geom.type === "MultiPolygon"
+          ? geom.coordinates.map(poly => poly[0])
+          : [];
+
+    let bestBox = null;
+    let bestArea = -1;
+
+    for (const ring of rings) {
+      if (!ring?.length) continue;
+      let minLon = Infinity;
+      let maxLon = -Infinity;
+      let minLat = Infinity;
+      let maxLat = -Infinity;
+
+      for (const [lon, lat] of ring) {
+        if (lon < minLon) minLon = lon;
+        if (lon > maxLon) maxLon = lon;
+        if (lat < minLat) minLat = lat;
+        if (lat > maxLat) maxLat = lat;
+      }
+
+      const overlaps =
+        maxLon >= bounds.minLon &&
+        minLon <= bounds.maxLon &&
+        maxLat >= bounds.minLat &&
+        minLat <= bounds.maxLat;
+
+      if (!overlaps) continue;
+      const area = (maxLon - minLon) * (maxLat - minLat);
+      if (area > bestArea) {
+        bestArea = area;
+        bestBox = { minLon, maxLon, minLat, maxLat };
+      }
+    }
+
+    if (!bestBox) return null;
+    return [
+      (bestBox.minLat + bestBox.maxLat) / 2,
+      (bestBox.minLon + bestBox.maxLon) / 2
+    ];
+  }
+
+  render(snapshot) {
+    this.#renderTerritories(snapshot.territories);
+    this.#renderTradeRoutes(snapshot.tradeRoutes);
+    this.#renderCampaigns(snapshot.campaigns);
+    this.#renderCities(snapshot.cities);
+  }
+
+  #renderTerritories(featureCollection) {
+    this.layers.territories.clearLayers();
+    this.layers.territoryLabels.clearLayers();
+    if (!featureCollection?.features?.length) return;
+
+    const geoLayer = L.geoJSON(featureCollection, {
+      style: feature => {
+        const color = feature.properties?.cor || CONFIG.COLORS.territoryDefault;
+        return {
+          color,
+          weight: 2,
+          opacity: 0.85,
+          fillColor: color,
+          fillOpacity: 0.30
+        };
+      },
+      onEachFeature: (feature, layer) => {
+        const props = feature.properties || {};
+        layer.bindTooltip(props.nome || "Território", { sticky: true });
+        layer.on("mouseover", () => layer.setStyle({ fillOpacity: 0.46, weight: 2.6 }));
+        layer.on("mouseout", () => geoLayer.resetStyle(layer));
+        layer.on("click", () => {
+          this.onEntitySelect({ ...props, tipo: "territorio" });
+        });
+
+        // Rótulo clássico serifado impresso no centro do império
+        if (props.nome) {
+          let latLng = null;
+          if (Array.isArray(props.centro) && props.centro.length === 2) {
+            latLng = [props.centro[1], props.centro[0]];
+          } else {
+            const center = layer.getBounds().getCenter();
+            latLng = [center.lat, center.lng];
+          }
+
+          const cleanLabel = props.nome.replace(/\s*\([^)]*\)/g, "");
+          const labelIcon = L.divIcon({
+            className: "territory-map-label",
+            iconSize: [0, 0],
+            html: `<span>${cleanLabel}</span>`
+          });
+
+          L.marker(latLng, {
+            icon: labelIcon,
+            interactive: false,
+            keyboard: false,
+            pane: "territoryLabelPane"
+          }).addTo(this.layers.territoryLabels);
+        }
+      }
+    });
+
+    geoLayer.addTo(this.layers.territories);
+  }
+
+  #renderTradeRoutes(routes) {
+    this.layers.tradeRoutes.clearLayers();
+
+    routes.forEach(route => {
+      if (!route.coordenadas || route.coordenadas.length < 2) return;
+      const rawLatLngs = route.coordenadas.map(([lon, lat]) => [lat, lon]);
+      const smoothLatLngs = this.#smoothRoute(rawLatLngs);
+      const color = CONFIG.COLORS.trade[route.recurso] || CONFIG.COLORS.trade.padrao;
+
+      const line = L.polyline(smoothLatLngs, {
+        color,
+        weight: 2.6,
+        opacity: 0.86,
+        dashArray: "6, 8",
+        className: "animated-trade-line"
+      });
+
+      line.bindTooltip(`${route.nome} (${route.recurso || "comércio"})`, { sticky: true });
+      line.on("click", () => this.onEntitySelect(route));
+      line.addTo(this.layers.tradeRoutes);
+    });
+  }
+
+  #renderCampaigns(campaigns) {
+    this.layers.campaigns.clearLayers();
+
+    campaigns.forEach(camp => {
+      if (!camp.coordenadas || camp.coordenadas.length < 2) return;
+      const rawLatLngs = camp.coordenadas.map(([lon, lat]) => [lat, lon]);
+      const smoothLatLngs = this.#smoothRoute(rawLatLngs);
+      const color = camp.cor || CONFIG.COLORS.campaign;
+
+      // Sombra discreta para dar destaque de mapa de campanha
+      L.polyline(smoothLatLngs, {
+        color: "#000000",
+        weight: 5.5,
+        opacity: 0.35,
+        interactive: false
+      }).addTo(this.layers.campaigns);
+
+      const line = L.polyline(smoothLatLngs, {
+        color,
+        weight: 3.2,
+        opacity: 0.94,
+        dashArray: "10, 6",
+        className: "animated-campaign-line"
+      });
+
+      line.bindTooltip(`⚔️ ${camp.nome}`, { sticky: true });
+      line.on("click", () => this.onEntitySelect(camp));
+      line.addTo(this.layers.campaigns);
+
+      const prev = smoothLatLngs[smoothLatLngs.length - 2];
+      const end = smoothLatLngs[smoothLatLngs.length - 1];
+      const angleDeg = this.#bearingDegrees(prev, end);
+
+      const arrowIcon = L.divIcon({
+        className: "campaign-arrow-icon",
+        iconSize: [20, 20],
+        iconAnchor: [10, 10],
+        html: `<svg width="20" height="20" viewBox="0 0 24 24" style="transform: rotate(${angleDeg}deg); filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));">
+                 <polygon points="12,1 22,22 12,16 2,22" fill="${color}" stroke="#fef3c7" stroke-width="1.6"/>
+               </svg>`
+      });
+
+      const arrowMarker = L.marker(end, { icon: arrowIcon });
+      arrowMarker.bindTooltip(`⚔️ ${camp.nome}`);
+      arrowMarker.on("click", () => this.onEntitySelect(camp));
+      arrowMarker.addTo(this.layers.campaigns);
+    });
+  }
+
+  #renderCities(cities) {
+    this.layers.cities.clearLayers();
+
+    cities.forEach(item => {
+      if (!item.coordenadas || item.coordenadas.length < 2) return;
+      const [lon, lat] = item.coordenadas;
+
+      let symbolHtml = `<span class="pin-symbol pin-city"></span>`;
+      if (item.tipo === "batalha") {
+        symbolHtml = `<span class="pin-symbol pin-battle">⚔</span>`;
+      } else if (item.tipo === "sitio") {
+        symbolHtml = `<span class="pin-symbol pin-site"></span>`;
+      }
+
+      const icon = L.divIcon({
+        className: "atlas-marker-wrapper",
+        iconSize: [0, 0],
+        html: `<div class="atlas-pin">
+                 ${symbolHtml}
+                 <span class="pin-label">${item.nome}</span>
+               </div>`
+      });
+
+      const marker = L.marker([lat, lon], { icon });
+      const tooltipText = item.nomeAtual ? `${item.nome} — ${item.nomeAtual}` : item.nome;
+      marker.bindTooltip(tooltipText, { direction: "top", offset: [0, -14] });
+      marker.on("click", () => this.onEntitySelect(item));
+      marker.addTo(this.layers.cities);
+    });
+  }
+
+  // Suaviza trajetórias (Chaikin) para linhas de guerra e comércio parecerem arcos de mapa antigo
+  #smoothRoute(points) {
+    if (points.length < 2) return points;
+
+    // Para trajetos com apenas 2 pontos, cria uma curvatura suave no meio
+    if (points.length === 2) {
+      const [lat1, lon1] = points[0];
+      const [lat2, lon2] = points[1];
+      const midLat = (lat1 + lat2) / 2;
+      const midLon = (lon1 + lon2) / 2;
+      const dLat = lat2 - lat1;
+      const dLon = lon2 - lon1;
+      const curvePoint = [midLat + dLon * 0.14, midLon - dLat * 0.14];
+      return this.#smoothRoute([points[0], curvePoint, points[1]]);
+    }
+
+    let current = points;
+    for (let iter = 0; iter < 2; iter++) {
+      const next = [current[0]];
+      for (let i = 0; i < current.length - 1; i++) {
+        const [latA, lonA] = current[i];
+        const [latB, lonB] = current[i + 1];
+        next.push([latA * 0.75 + latB * 0.25, lonA * 0.75 + lonB * 0.25]);
+        next.push([latA * 0.25 + latB * 0.75, lonA * 0.25 + lonB * 0.75]);
+      }
+      next.push(current[current.length - 1]);
+      current = next;
+    }
+    return current;
+  }
+
+  focusOn(coordenadas, zoom = 7) {
+    if (!this.map || !coordenadas) return;
+
+    const point = Array.isArray(coordenadas[0])
+      ? coordenadas[Math.floor(coordenadas.length / 2)]
+      : coordenadas;
+
+    const [lon, lat] = point;
+    if (typeof lat === "number" && typeof lon === "number") {
+      this.map.flyTo([lat, lon], zoom, { duration: 0.9 });
+    }
+  }
+
+  #bearingDegrees([lat1, lon1], [lat2, lon2]) {
+    const rad = Math.PI / 180;
+    const dLon = (lon2 - lon1) * rad;
+    const y = Math.sin(dLon) * Math.cos(lat2 * rad);
+    const x =
+      Math.cos(lat1 * rad) * Math.sin(lat2 * rad) -
+      Math.sin(lat1 * rad) * Math.cos(lat2 * rad) * Math.cos(dLon);
+    return (Math.atan2(y, x) * 180) / Math.PI;
+  }
+}

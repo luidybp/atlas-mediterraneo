@@ -1,0 +1,83 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Grécia Micênica (Aqueus)",
+        "anoInicio": -1600,
+        "anoFim": -1100,
+        "cor": "#3b82f6",
+        "wikiSlug": "Civilização_micênica",
+        "wikiSlugEn": "Mycenaean_Greece",
+        "resumoLocal": "Primeira civilização falante de grego, associada aos reinos que marcharam contra Troia.",
+        "centro": [22.8, 37.8]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+  [20.0, 40.0],
+  [24.8, 39.6],
+  [25.8, 37.5],
+  [26.8, 35.8],
+  [26.8, 34.5],
+  [23.2, 34.5],
+  [21.5, 36.2],
+  [20.0, 38.4],
+  [20.0, 40.0]
+]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Império Hitita",
+        "anoInicio": -1650,
+        "anoFim": -1180,
+        "cor": "#ef4444",
+        "wikiSlug": "Hititas",
+        "wikiSlugEn": "Hittites",
+        "resumoLocal": "Superpotência da Anatólia rival do Egito; mantinha relação de vassalagem com Wilusa (Troia).",
+        "centro": [33.0, 39.0]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[26.0, 40.4], [37.5, 41.5], [38.5, 36.2], [30.0, 36.2], [26.2, 38.2], [26.0, 40.4]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Egito (Império Novo)",
+        "anoInicio": -1550,
+        "anoFim": -1070,
+        "cor": "#f59e0b",
+        "wikiSlug": "Império_Novo",
+        "wikiSlugEn": "New_Kingdom_of_Egypt",
+        "resumoLocal": "Auge imperial egípcio sob Ramsés II e Ramsés III, estendendo-se até o Levante.",
+        "centro": [32.0, 29.0]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[28.5, 31.6], [35.6, 34.4], [36.2, 31.0], [33.5, 24.0], [29.0, 24.0], [28.5, 31.6]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Reino de Alasiya (Chipre)",
+        "anoInicio": -1600,
+        "anoFim": -1050,
+        "cor": "#14b8a6",
+        "wikiSlug": "Alasiya",
+        "wikiSlugEn": "Alashiya",
+        "resumoLocal": "Principal exportador de cobre do Mediterrâneo Oriental na Idade do Bronze.",
+        "centro": [33.3, 35.1]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[32.1, 35.3], [34.7, 35.7], [34.2, 34.5], [32.2, 34.6], [32.1, 35.3]]]
+      }
+    }
+  ]
+}

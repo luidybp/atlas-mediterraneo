@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Histórico Interativo do Mediterrâneo</title>
+
+  <!-- Fontes clássica (Cinzel) + interface (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Estilo próprio do projeto -->
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Mapa em tela cheia + vinheta de mapa antigo -->
+  <main class="workspace">
+    <div id="map" aria-label="Mapa histórico do Mar Mediterrâneo"></div>
+    <div class="map-vignette" aria-hidden="true"></div>
+
+    <!-- Barra superior flutuante em três blocos -->
+    <header class="topbar">
+      <div class="brand-card">
+        <div class="brand-title-row">
+          <h1>Atlas Mediterrâneo</h1>
+          <span class="version-badge">V1.0</span>
+        </div>
+        <p class="brand-subtitle">7000 a.C. — 1922 d.C. · Wikipédia PT-BR</p>
+      </div>
+
+      <div class="search-wrapper">
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar império, cidade, guerra ou rota (ex: Troia, Portugal, Aníbal)..."
+          autocomplete="off"
+        />
+        <ul id="search-results" class="search-results hidden"></ul>
+      </div>
+
+      <details class="json-drawer">
+        <summary>Expandir / JSON</summary>
+        <div class="json-drawer-content">
+          <label for="json-import-input">Injetar entidade (JSON):</label>
+          <textarea
+            id="json-import-input"
+            rows="5"
+            placeholder='{"tipo":"cidade","nome":"Cartago","anoInicio":-814,"anoFim":-146,"wikiSlug":"Cartago","coordenadas":[10.32,36.85]}'
+          ></textarea>
+          <div class="json-actions">
+            <button type="button" id="btn-import-json">Adicionar ao mapa</button>
+            <button type="button" id="btn-export-json">Exportar dataset</button>
+          </div>
+        </div>
+      </details>
+    </header>
+
+    <!-- Painel flutuante esquerdo: Camadas, Filtros e Legenda -->
+    <section class="layers-panel" aria-label="Camadas e filtros">
+      <div class="panel-header">
+        <h2>Camadas &amp; Filtros</h2>
+      </div>
+
+      <div class="panel-body">
+        <p class="section-kicker">Camadas Históricas</p>
+
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-territories" checked />
+          <span class="swatch swatch-territory"></span>
+          <span>Territórios &amp; Impérios</span>
+        </label>
+
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-cities" checked />
+          <span class="swatch swatch-city"></span>
+          <span>Cidades, Sítios &amp; Batalhas</span>
+        </label>
+
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-campaigns" checked />
+          <span class="swatch swatch-campaign"></span>
+          <span>Guerras &amp; Setas Militares</span>
+        </label>
+
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-trade" checked />
+          <span class="swatch swatch-trade"></span>
+          <span>Rotas Comerciais</span>
+        </label>
+
+        <div class="trade-subfilters">
+          <label class="resource-pill">
+            <input type="checkbox" name="trade-resource" value="graos" checked />
+            <span>Grãos</span>
+          </label>
+          <label class="resource-pill">
+            <input type="checkbox" name="trade-resource" value="metais" checked />
+            <span>Metais</span>
+          </label>
+          <label class="resource-pill">
+            <input type="checkbox" name="trade-resource" value="especiarias" checked />
+            <span>Especiarias</span>
+          </label>
+        </div>
+
+        <hr />
+        <p class="section-kicker">Referência Moderna</p>
+
+        <label class="layer-toggle">
+          <input type="checkbox" id="layer-modern" checked />
+          <span>Territórios Atuais (sutil)</span>
+        </label>
+
+        <div class="modern-overlay-controls">
+          <label for="modern-opacity">
+            Opacidade: <span id="modern-opacity-value">40%</span>
+          </label>
+          <input
+            type="range"
+            id="modern-opacity"
+            min="10"
+            max="100"
+            value="40"
+            aria-label="Opacidade dos territórios atuais"
+          />
+        </div>
+
+        <hr />
+        <p class="section-kicker">Legenda Cartográfica</p>
+        <div class="cartographic-legend">
+          <span><i class="leg-dot leg-city"></i> Cidade</span>
+          <span><i class="leg-diamond leg-site"></i> Sítio Arq.</span>
+          <span><i class="leg-dot leg-battle"></i> Batalha</span>
+          <span><i class="leg-line leg-invasion"></i> Invasão</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel lateral direito: Inspetor Wikipédia -->
+    <aside id="detail-panel" class="detail-panel hidden" aria-live="polite">
+      <div class="panel-header">
+        <h2>Inspetor Wikipédia</h2>
+        <button type="button" id="detail-close" class="detail-close" aria-label="Fechar painel">&times;</button>
+      </div>
+      <div class="detail-body">
+        <p id="detail-meta" class="detail-meta"></p>
+        <h3 id="detail-title"></h3>
+        <img id="detail-image" class="detail-image" alt="" style="display: none;" />
+        <p id="detail-extract" class="detail-extract"></p>
+        <a
+          id="detail-link"
+          class="detail-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="display: none;"
+        >
+          Ler artigo completo na Wikipédia
+        </a>
+      </div>
+    </aside>
+
+    <!-- Rodapé flutuante translúcido: Linha do Tempo -->
+    <footer class="timeline-bar">
+      <div class="timeline-header">
+        <div class="timeline-readout">
+          <strong id="year-display">1200 a.C.</strong>
+          <span id="era-display">Era de Troia</span>
+        </div>
+
+        <div class="timeline-controls">
+          <button type="button" id="btn-play">Play</button>
+          <label for="speed-select" class="sr-only">Velocidade</label>
+          <select id="speed-select">
+            <option value="1" selected>1x</option>
+            <option value="2">2x</option>
+            <option value="4">4x</option>
+          </select>
+        </div>
+      </div>
+
+      <input
+        type="range"
+        id="timeline-slider"
+        min="0"
+        max="1000"
+        value="280"
+        aria-label="Linha do tempo histórica"
+      />
+
+      <div id="era-buttons" class="era-buttons"></div>
+    </footer>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Ponto de entrada modular -->
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

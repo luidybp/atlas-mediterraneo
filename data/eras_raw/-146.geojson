@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "República Romana (Domínio de Cartago e Grécia)",
+        "anoInicio": -200,
+        "anoFim": -1,
+        "cor": "#dc2626",
+        "wikiSlug": "República_Romana",
+        "wikiSlugEn": "Roman_Republic",
+        "resumoLocal": "Após destruir Cartago e Corinto em 146 a.C., Roma se torna a potência dominante de todo o Mediterrâneo.",
+        "centro": [12.0, 41.0]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[-9.0, 42.5], [2.0, 43.5], [16.0, 45.5], [26.5, 41.2], [27.0, 36.5], [18.0, 39.0], [11.5, 37.5], [10.0, 34.0], [-6.0, 36.0], [-9.0, 38.0], [-9.0, 42.5]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Egito Ptolemaico",
+        "anoInicio": -305,
+        "anoFim": -30,
+        "cor": "#f59e0b",
+        "wikiSlug": "Reino_Ptolemaico",
+        "wikiSlugEn": "Ptolemaic_Kingdom",
+        "resumoLocal": "Reino helenístico fundado por Ptolomeu (general de Alexandre) e governado por Cleópatra até a anexação por Augusto.",
+        "centro": [29.5, 28.5]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[24.0, 32.0], [34.5, 31.5], [34.0, 24.0], [25.0, 24.0], [24.0, 32.0]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nome": "Império Selêucida",
+        "anoInicio": -312,
+        "anoFim": -63,
+        "cor": "#a855f7",
+        "wikiSlug": "Império_Selêucida",
+        "wikiSlugEn": "Seleucid_Empire",
+        "resumoLocal": "Reino sucessor de Alexandre no Oriente Próximo, enfraquecido após conflitos com Roma.",
+        "centro": [40.0, 35.0]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[35.0, 38.5], [45.0, 38.0], [46.0, 31.0], [35.5, 32.0], [35.0, 38.5]]]
+      }
+    }
+  ]
+}
