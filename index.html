@@ -35,16 +35,16 @@
       <div class="brand-card">
         <div class="brand-title-row">
           <h1>Atlas Mediterrâneo</h1>
-          <span class="version-badge">V1.0</span>
+          <span class="version-badge">V2.0</span>
         </div>
-        <p class="brand-subtitle">7000 a.C. — 1922 d.C. · Wikipédia PT-BR</p>
+        <p class="brand-subtitle">7000 a.C. — 1922 d.C. · 33 Eras · Wikipédia PT-BR</p>
       </div>
 
       <div class="search-wrapper">
         <input
           type="search"
           id="search-input"
-          placeholder="Buscar império, cidade, guerra ou rota (ex: Troia, Portugal, Aníbal)..."
+          placeholder="Buscar império, cidade, monumento, batalha ou rota (ex: Portugal, Veneza, Al-Andalus, Lepanto)..."
           autocomplete="off"
         />
         <ul id="search-results" class="search-results hidden"></ul>
@@ -57,7 +57,7 @@
           <textarea
             id="json-import-input"
             rows="5"
-            placeholder='{"tipo":"cidade","nome":"Cartago","anoInicio":-814,"anoFim":-146,"wikiSlug":"Cartago","coordenadas":[10.32,36.85]}'
+            placeholder='{"tipo":"monumento","nome":"Torre de Belém","anoInicio":1519,"anoFim":1922,"wikiSlug":"Torre_de_Belém","coordenadas":[-9.21,38.69]}'
           ></textarea>
           <div class="json-actions">
             <button type="button" id="btn-import-json">Adicionar ao mapa</button>
@@ -74,24 +74,44 @@
       </div>
 
       <div class="panel-body">
-        <p class="section-kicker">Camadas Históricas</p>
+        <p class="section-kicker">Territórios</p>
 
         <label class="layer-toggle">
           <input type="checkbox" id="layer-territories" checked />
           <span class="swatch swatch-territory"></span>
-          <span>Territórios &amp; Impérios</span>
+          <span>Impérios &amp; Reinos</span>
         </label>
 
-        <label class="layer-toggle">
-          <input type="checkbox" id="layer-cities" checked />
-          <span class="swatch swatch-city"></span>
-          <span>Cidades, Sítios &amp; Batalhas</span>
-        </label>
+        <p class="section-kicker">Pontos Históricos</p>
+        <div class="point-subfilters">
+          <label class="point-pill">
+            <input type="checkbox" id="layer-cities" checked />
+            <i class="leg-dot leg-city"></i>
+            <span>Cidades</span>
+          </label>
+          <label class="point-pill">
+            <input type="checkbox" id="layer-sites" checked />
+            <i class="leg-diamond leg-site"></i>
+            <span>Sítios</span>
+          </label>
+          <label class="point-pill">
+            <input type="checkbox" id="layer-battles" checked />
+            <i class="leg-dot leg-battle"></i>
+            <span>Batalhas</span>
+          </label>
+          <label class="point-pill">
+            <input type="checkbox" id="layer-monuments" checked />
+            <i class="leg-star">★</i>
+            <span>Monumentos</span>
+          </label>
+        </div>
+
+        <p class="section-kicker">Guerras &amp; Comércio</p>
 
         <label class="layer-toggle">
           <input type="checkbox" id="layer-campaigns" checked />
           <span class="swatch swatch-campaign"></span>
-          <span>Guerras &amp; Setas Militares</span>
+          <span>Campanhas Militares</span>
         </label>
 
         <label class="layer-toggle">
@@ -103,15 +123,28 @@
         <div class="trade-subfilters">
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="graos" checked />
+            <span class="res-dot" style="background:#eab308"></span>
             <span>Grãos</span>
           </label>
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="metais" checked />
+            <span class="res-dot" style="background:#38bdf8"></span>
             <span>Metais</span>
           </label>
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="especiarias" checked />
+            <span class="res-dot" style="background:#c084fc"></span>
             <span>Especiarias</span>
+          </label>
+          <label class="resource-pill">
+            <input type="checkbox" name="trade-resource" value="vinho_azeite" checked />
+            <span class="res-dot" style="background:#84cc16"></span>
+            <span>Vinho/Azeite</span>
+          </label>
+          <label class="resource-pill">
+            <input type="checkbox" name="trade-resource" value="luxo" checked />
+            <span class="res-dot" style="background:#f43f5e"></span>
+            <span>Luxo/Púrpura</span>
           </label>
         </div>
 
@@ -143,20 +176,25 @@
           <span><i class="leg-dot leg-city"></i> Cidade</span>
           <span><i class="leg-diamond leg-site"></i> Sítio Arq.</span>
           <span><i class="leg-dot leg-battle"></i> Batalha</span>
-          <span><i class="leg-line leg-invasion"></i> Invasão</span>
+          <span><i class="leg-star">★</i> Monumento</span>
+          <span><i class="leg-line leg-invasion"></i> Campanha</span>
+          <span><i class="leg-line leg-trade"></i> Rota</span>
         </div>
+        <p class="zoom-hint">Dica: aproxime o zoom para ver cidades secundárias e reinos menores.</p>
       </div>
     </section>
 
     <!-- Painel lateral direito: Inspetor Wikipédia -->
     <aside id="detail-panel" class="detail-panel hidden" aria-live="polite">
       <div class="panel-header">
-        <h2>Inspetor Wikipédia</h2>
+        <h2>Inspetor Histórico</h2>
         <button type="button" id="detail-close" class="detail-close" aria-label="Fechar painel">&times;</button>
       </div>
       <div class="detail-body">
         <p id="detail-meta" class="detail-meta"></p>
         <h3 id="detail-title"></h3>
+        <div id="detail-facts" class="detail-facts hidden"></div>
+        <p id="detail-local-card" class="detail-local-card hidden"></p>
         <img id="detail-image" class="detail-image" alt="" style="display: none;" />
         <p id="detail-extract" class="detail-extract"></p>
         <a
@@ -177,7 +215,8 @@
       <div class="timeline-header">
         <div class="timeline-readout">
           <strong id="year-display">1200 a.C.</strong>
-          <span id="era-display">Era de Troia</span>
+          <span id="era-display">Era de Troia &amp; Colapso do Bronze</span>
+          <small id="active-summary" class="active-summary"></small>
         </div>
 
         <div class="timeline-controls">
@@ -196,7 +235,7 @@
         id="timeline-slider"
         min="0"
         max="1000"
-        value="280"
+        value="145"
         aria-label="Linha do tempo histórica"
       />
 

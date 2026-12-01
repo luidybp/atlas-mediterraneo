@@ -5,15 +5,17 @@ export class DataRegistry {
     this.cities = [];
     this.campaigns = [];
     this.tradeRoutes = [];
+    this.territoriesIndex = [];
     this.eraCache = new Map(); // eraId -> FeatureCollection
     this.customEntities = [];
   }
 
   async loadCoreData() {
     const endpoints = [
-      { key: "cities",      url: "./data/cities.json" },
-      { key: "campaigns",   url: "./data/campaigns.json" },
-      { key: "tradeRoutes", url: "./data/trade_routes.json" }
+      { key: "cities",           url: "./data/cities.json" },
+      { key: "campaigns",        url: "./data/campaigns.json" },
+      { key: "tradeRoutes",      url: "./data/trade_routes.json" },
+      { key: "territoriesIndex", url: "./data/territories_index.json" }
     ];
 
     const results = await Promise.allSettled(
@@ -45,11 +47,11 @@ export class DataRegistry {
 
   async loadEraTerritories(year) {
     const entry = this.resolveEraEntry(year);
-    if (!entry) return { type: "FeatureCollection", features: [] };
+    if (!entry) return { entry: null, data: { type: "FeatureCollection", features: [] } };
 
     const data = await this.#fetchEraFile(entry);
     this.#preloadAdjacentEras(entry.id);
-    return data;
+    return { entry, data };
   }
 
   async #fetchEraFile(entry) {
@@ -89,21 +91,35 @@ export class DataRegistry {
     return year >= start && year <= end;
   }
 
+  #isPointTypeVisible(tipo, filters) {
+    if (tipo === "cidade") return filters.showCities !== false;
+    if (tipo === "sitio") return filters.showSites !== false;
+    if (tipo === "batalha") return filters.showBattles !== false;
+    if (tipo === "monumento") return filters.showMonuments !== false;
+    return filters.showCities !== false;
+  }
+
   async getActiveSnapshot(year, filters) {
-    const eraGeo = filters.showTerritories
-      ? await this.loadEraTerritories(year)
-      : { type: "FeatureCollection", features: [] };
+    let eraEntry = this.resolveEraEntry(year);
+    let eraGeo = { type: "FeatureCollection", features: [] };
+
+    if (filters.showTerritories) {
+      const loaded = await this.loadEraTerritories(year);
+      eraEntry = loaded.entry;
+      eraGeo = loaded.data;
+    }
 
     const territories = {
       type: "FeatureCollection",
-      features: (eraGeo.features || []).filter(f =>
-        this.isActiveInYear(f.properties || {}, year)
-      )
+      features: filters.showTerritories
+        ? (eraGeo.features || []).filter(f => this.isActiveInYear(f.properties || {}, year))
+        : []
     };
 
-    const allCities = [
+    const pointTypes = new Set(["cidade", "batalha", "sitio", "monumento"]);
+    const allPoints = [
       ...this.cities,
-      ...this.customEntities.filter(e => e.tipo === "cidade" || e.tipo === "batalha" || e.tipo === "sitio")
+      ...this.customEntities.filter(e => pointTypes.has(e.tipo))
     ];
 
     const allCampaigns = [
@@ -116,9 +132,9 @@ export class DataRegistry {
       ...this.customEntities.filter(e => e.tipo === "rota_comercial")
     ];
 
-    const activeCities = filters.showCities
-      ? allCities.filter(c => this.isActiveInYear(c, year))
-      : [];
+    const activeCities = allPoints.filter(
+      p => this.#isPointTypeVisible(p.tipo, filters) && this.isActiveInYear(p, year)
+    );
 
     const activeCampaigns = filters.showCampaigns
       ? allCampaigns.filter(c => this.isActiveInYear(c, year))
@@ -127,13 +143,14 @@ export class DataRegistry {
     const activeTrade = filters.showTrade
       ? allTrade.filter(r => {
           if (!this.isActiveInYear(r, year)) return false;
-          if (!filters.tradeResources || filters.tradeResources.length === 0) return true;
+          if (!filters.tradeResources || filters.tradeResources.length === 0) return false;
           return filters.tradeResources.includes(r.recurso);
         })
       : [];
 
     return {
       year,
+      eraId: filters.showTerritories ? (eraEntry?.id || null) : "hidden",
       territories,
       cities: activeCities,
       campaigns: activeCampaigns,
@@ -141,39 +158,48 @@ export class DataRegistry {
     };
   }
 
+  #normalizeText(str) {
+    return (str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+  }
+
   search(query) {
-    const q = (query || "").trim().toLowerCase();
+    const q = this.#normalizeText((query || "").trim());
     if (q.length < 2) return [];
 
     const pool = [
+      ...this.territoriesIndex,
       ...this.cities,
       ...this.campaigns,
       ...this.tradeRoutes,
       ...this.customEntities
     ];
 
-    // Inclui também territórios já carregados no cache
-    for (const geo of this.eraCache.values()) {
-      for (const f of geo.features || []) {
-        if (f.properties?.nome) {
-          pool.push({
-            ...f.properties,
-            tipo: "territorio",
-            coordenadas: f.properties.centro || null
-          });
-        }
-      }
-    }
-
-    return pool
-      .filter(item => {
-        const haystack = [item.nome, item.nomeAtual, item.resumoLocal, item.recurso]
+    const scored = [];
+    for (const item of pool) {
+      const nameNorm = this.#normalizeText(item.nome);
+      const haystack = this.#normalizeText(
+        [item.nome, item.nomeAtual, item.resumoLocal, item.protagonistas, item.recurso]
           .filter(Boolean)
           .join(" ")
-          .toLowerCase();
-        return haystack.includes(q);
-      })
-      .slice(0, 12);
+      );
+
+      if (!haystack.includes(q)) continue;
+
+      let score = 1;
+      if (nameNorm === q) score = 100;
+      else if (nameNorm.startsWith(q)) score = 60;
+      else if (nameNorm.includes(q)) score = 30;
+      if (item.tipo === "territorio") score += 4;
+      if (item.importancia === 1) score += 5;
+
+      scored.push({ item, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score || (a.item.nome || "").localeCompare(b.item.nome || ""));
+    return scored.slice(0, 16).map(s => s.item);
   }
 
   registerCustomEntity(entity) {
@@ -182,6 +208,7 @@ export class DataRegistry {
     }
     const normalized = {
       id: entity.id || `custom_${Date.now()}`,
+      importancia: entity.importancia ?? 1,
       anoInicio: entity.anoInicio ?? -1200,
       anoFim: entity.anoFim ?? 1922,
       ...entity

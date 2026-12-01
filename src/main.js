@@ -10,11 +10,14 @@ const appState = {
   filters: {
     showTerritories: true,
     showCities: true,
+    showSites: true,
+    showBattles: true,
+    showMonuments: true,
     showCampaigns: true,
     showTrade: true,
     showModernOverlay: CONFIG.MODERN_OVERLAY.defaultEnabled,
     modernOverlayOpacity: CONFIG.MODERN_OVERLAY.defaultOpacity,
-    tradeResources: ["graos", "metais", "especiarias"]
+    tradeResources: ["graos", "metais", "especiarias", "vinho_azeite", "luxo"]
   }
 };
 
@@ -24,14 +27,18 @@ async function bootstrap() {
   const timeline = new TimelineEngine(CONFIG.INITIAL_YEAR);
 
   let ui = null;
+  let renderSeq = 0;
 
   const mapEngine = new MapEngine("map", entity => {
     ui?.showEntityDetails(entity);
   });
 
   const refreshMap = async () => {
+    const seq = ++renderSeq;
     const snapshot = await registry.getActiveSnapshot(appState.year, appState.filters);
+    if (seq !== renderSeq) return; // Descarta respostas antigas durante Play/arraste rápido
     mapEngine.render(snapshot);
+    ui?.updateActiveCounts(snapshot);
   };
 
   ui = new UIController({
@@ -56,7 +63,7 @@ async function bootstrap() {
     refreshMap();
   });
 
-  // Carrega JSONs base e renderiza estado inicial (1200 a.C.)
+  // Carrega JSONs base + índice global de territórios e renderiza estado inicial (1200 a.C.)
   await registry.loadCoreData();
 
   ui.updateTimelineDisplay({

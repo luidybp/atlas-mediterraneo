@@ -11,6 +11,7 @@ export class UIController {
     this.onStateChange = onStateChange;
 
     this.dom = {};
+    this.detailReqSeq = 0;
   }
 
   init() {
@@ -24,12 +25,16 @@ export class UIController {
       slider: document.getElementById("timeline-slider"),
       yearLabel: document.getElementById("year-display"),
       eraLabel: document.getElementById("era-display"),
+      activeSummary: document.getElementById("active-summary"),
       playBtn: document.getElementById("btn-play"),
       speedSelect: document.getElementById("speed-select"),
       eraButtons: document.getElementById("era-buttons"),
 
       chkTerritories: document.getElementById("layer-territories"),
       chkCities: document.getElementById("layer-cities"),
+      chkSites: document.getElementById("layer-sites"),
+      chkBattles: document.getElementById("layer-battles"),
+      chkMonuments: document.getElementById("layer-monuments"),
       chkCampaigns: document.getElementById("layer-campaigns"),
       chkTrade: document.getElementById("layer-trade"),
       chkModern: document.getElementById("layer-modern"),
@@ -43,6 +48,8 @@ export class UIController {
       detailPanel: document.getElementById("detail-panel"),
       detailTitle: document.getElementById("detail-title"),
       detailMeta: document.getElementById("detail-meta"),
+      detailFacts: document.getElementById("detail-facts"),
+      detailLocalCard: document.getElementById("detail-local-card"),
       detailImage: document.getElementById("detail-image"),
       detailExtract: document.getElementById("detail-extract"),
       detailLink: document.getElementById("detail-link"),
@@ -90,7 +97,7 @@ export class UIController {
       }
     });
 
-    // Camadas
+    // Camadas e filtros independentes
     const bindToggle = (el, key) => {
       el?.addEventListener("change", e => {
         this.state.filters[key] = e.target.checked;
@@ -100,6 +107,9 @@ export class UIController {
 
     bindToggle(this.dom.chkTerritories, "showTerritories");
     bindToggle(this.dom.chkCities, "showCities");
+    bindToggle(this.dom.chkSites, "showSites");
+    bindToggle(this.dom.chkBattles, "showBattles");
+    bindToggle(this.dom.chkMonuments, "showMonuments");
     bindToggle(this.dom.chkCampaigns, "showCampaigns");
     bindToggle(this.dom.chkTrade, "showTrade");
 
@@ -141,9 +151,15 @@ export class UIController {
       });
     });
 
-    // Busca global
+    // Busca global (todas as 33 eras + pontos + campanhas + rotas)
     this.dom.searchInput?.addEventListener("input", e => {
       this.#renderSearchResults(this.registry.search(e.target.value));
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrapper")) {
+        this.dom.searchResults?.classList.add("hidden");
+      }
     });
 
     // Fechar painel lateral
@@ -167,24 +183,76 @@ export class UIController {
     });
   }
 
+  updateActiveCounts(snapshot) {
+    if (!this.dom.activeSummary) return;
+    const t = snapshot.territories?.features?.length || 0;
+    const p = snapshot.cities?.length || 0;
+    const c = snapshot.campaigns?.length || 0;
+    const r = snapshot.tradeRoutes?.length || 0;
+    this.dom.activeSummary.textContent = `${t} territórios · ${p} pontos · ${c} guerras · ${r} rotas`;
+  }
+
   async showEntityDetails(entity) {
     if (!this.dom.detailPanel) return;
+
+    const seq = ++this.detailReqSeq;
 
     this.dom.detailPanel.classList.remove("hidden");
     this.dom.detailTitle.textContent = entity.nome || "Sem título";
 
     const periodo = `${TimelineEngine.formatYear(entity.anoInicio)} — ${TimelineEngine.formatYear(entity.anoFim)}`;
-    const tipoLabel = (entity.tipo || "registro").replace("_", " ");
+    const tipoLabel = CONFIG.TYPE_LABELS[entity.tipo] || (entity.tipo || "registro").replace("_", " ");
     this.dom.detailMeta.textContent = `${tipoLabel} · ${periodo}`;
-    this.dom.detailExtract.textContent = "Carregando resumo da Wikipédia...";
+
+    // Fatos rápidos estruturados
+    if (this.dom.detailFacts) {
+      const facts = [];
+      if (entity.nomeAtual) {
+        facts.push(`<div><strong>Local atual:</strong> ${entity.nomeAtual}</div>`);
+      }
+      if (entity.protagonistas) {
+        facts.push(`<div><strong>Protagonistas:</strong> ${entity.protagonistas}</div>`);
+      }
+      if (entity.recurso) {
+        const resLabel = CONFIG.TRADE_RESOURCE_LABELS[entity.recurso] || entity.recurso;
+        facts.push(`<div><strong>Comércio:</strong> ${resLabel}</div>`);
+      }
+      if (facts.length > 0) {
+        this.dom.detailFacts.innerHTML = facts.join("");
+        this.dom.detailFacts.classList.remove("hidden");
+      } else {
+        this.dom.detailFacts.innerHTML = "";
+        this.dom.detailFacts.classList.add("hidden");
+      }
+    }
+
+    // Síntese curada do Atlas (sempre imediata, mesmo offline)
+    if (this.dom.detailLocalCard) {
+      if (entity.resumoLocal) {
+        this.dom.detailLocalCard.textContent = entity.resumoLocal;
+        this.dom.detailLocalCard.classList.remove("hidden");
+      } else {
+        this.dom.detailLocalCard.textContent = "";
+        this.dom.detailLocalCard.classList.add("hidden");
+      }
+    }
+
+    this.dom.detailExtract.textContent = "Consultando artigo na Wikipédia...";
     this.dom.detailImage.style.display = "none";
     this.dom.detailLink.style.display = "none";
 
     const wikiData = await this.wiki.fetchSummary(entity);
+    if (seq !== this.detailReqSeq) return;
 
-    this.dom.detailExtract.textContent = wikiData.extract;
+    if (wikiData.source === "local") {
+      this.dom.detailExtract.textContent =
+        "Artigo completo da Wikipédia indisponível no momento (modo offline ou slug não encontrado).";
+    } else {
+      this.dom.detailExtract.textContent = wikiData.extract;
+    }
+
     if (wikiData.lang === "en") {
-      this.dom.detailMeta.textContent += " · (Fallback Wikipédia EN)";
+      this.dom.detailMeta.textContent += " · (Wikipédia EN)";
     }
 
     if (wikiData.thumbnail) {
@@ -208,22 +276,43 @@ export class UIController {
       return;
     }
 
+    const badgeMap = {
+      territorio: "Império",
+      cidade: "Cidade",
+      sitio: "Sítio",
+      batalha: "Batalha",
+      monumento: "Monumento",
+      campanha_militar: "Guerra",
+      rota_comercial: "Rota"
+    };
+
     results.forEach(item => {
       const li = document.createElement("li");
-      li.textContent = `${item.nome} (${TimelineEngine.formatYear(item.anoInicio)})`;
+      const badge = badgeMap[item.tipo] || "Item";
+      const targetYear = typeof item.anoDestaque === "number" ? item.anoDestaque : item.anoInicio;
+      const yearText = TimelineEngine.formatYear(targetYear);
+
+      li.innerHTML = `
+        <span class="search-badge search-badge-${item.tipo || "default"}">${badge}</span>
+        <span class="search-item-name">${item.nome}</span>
+        <span class="search-item-year">${yearText}</span>
+      `;
+
       li.addEventListener("click", () => {
         this.dom.searchResults.classList.add("hidden");
         this.dom.searchInput.value = item.nome;
 
-        if (typeof item.anoInicio === "number") {
+        if (typeof targetYear === "number") {
           this.timeline.pause();
-          this.timeline.setYear(item.anoInicio);
+          this.timeline.setYear(targetYear);
         }
         if (item.coordenadas) {
-          this.mapEngine.focusOn(item.coordenadas, 7);
+          const targetZoom = item.tipo === "territorio" ? 5 : 7;
+          this.mapEngine.focusOn(item.coordenadas, targetZoom);
         }
         this.showEntityDetails(item);
       });
+
       this.dom.searchResults.appendChild(li);
     });
 

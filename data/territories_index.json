@@ -1,0 +1,5822 @@
+[
+  {
+    "nome": "Pastores Nômades do Saara",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Deserto_do_Saara",
+    "wikiSlugEn": "Sahara",
+    "resumoLocal": "Comunidades pastoris e caravaneiras que conectavam o Mediterrâneo à África Subsaariana.",
+    "anoInicio": -2400,
+    "anoFim": -141,
+    "anoDestaque": -2000,
+    "coordenadas": [
+      9.506,
+      28.687
+    ]
+  },
+  {
+    "nome": "Império Romano",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Império_Romano",
+    "wikiSlugEn": "Roman_Empire",
+    "resumoLocal": "Único império a unificar todas as margens do Mediterrâneo (Mare Nostrum), da Lusitânia à Mesopotâmia.",
+    "anoInicio": -30,
+    "anoFim": 250,
+    "anoDestaque": 100,
+    "coordenadas": [
+      3.432,
+      44.105
+    ]
+  },
+  {
+    "nome": "Império Otomano",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Império_Otomano",
+    "wikiSlugEn": "Ottoman_Empire",
+    "resumoLocal": "Grande império transcontinental (1299–1922) que dominou Anatólia, Balcãs, Levante, Egito e Norte da África.",
+    "anoInicio": 1361,
+    "anoFim": 1918,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      3.216,
+      32.319
+    ]
+  },
+  {
+    "nome": "Tribos Nômades do Saara",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Deserto_do_Saara",
+    "wikiSlugEn": "Sahara",
+    "resumoLocal": "Povos caravaneiros das rotas transaarianas.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      7.702,
+      27.243
+    ]
+  },
+  {
+    "nome": "Califado Abássida",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Califado_Abássida",
+    "wikiSlugEn": "Abbasid_Caliphate",
+    "resumoLocal": "Califado sediado em Bagdá, motor da Idade de Ouro Islâmica nas ciências, astronomia e comércio.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      43.157,
+      31.399
+    ]
+  },
+  {
+    "nome": "Império Romano do Oriente (Bizantino)",
+    "tipo": "territorio",
+    "cor": "#7e22ce",
+    "wikiSlug": "Império_Bizantino",
+    "wikiSlugEn": "Byzantine_Empire",
+    "resumoLocal": "Continuidade oriental de Roma sediada em Constantinopla, guardiã do Mediterrâneo Oriental.",
+    "anoInicio": 361,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      36.755,
+      33.361
+    ]
+  },
+  {
+    "nome": "Império Romano do Ocidente",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Império_Romano_do_Ocidente",
+    "wikiSlugEn": "Western_Roman_Empire",
+    "resumoLocal": "Metade ocidental após a divisão definitiva de 395 d.C., abrangendo Itália, Hispânia, Gália e Norte da África.",
+    "anoInicio": 361,
+    "anoFim": 540,
+    "anoDestaque": 400,
+    "coordenadas": [
+      3.445,
+      44.12
+    ]
+  },
+  {
+    "nome": "Povos Tuaregues",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Tuaregues",
+    "wikiSlugEn": "Tuareg_people",
+    "resumoLocal": "Povos berberes nômades do Saara central, condutores das rotas do ouro e do sal.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      14.378,
+      25.613
+    ]
+  },
+  {
+    "nome": "Império Persa Aquemênida",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Império_Aquemênida",
+    "wikiSlugEn": "Achaemenid_Empire",
+    "resumoLocal": "Primeiro grande império transcontinental da Antiguidade, de Ciro e Dario até as Guerras Médicas.",
+    "anoInicio": -580,
+    "anoFim": -351,
+    "anoDestaque": -500,
+    "coordenadas": [
+      46.857,
+      32.39
+    ]
+  },
+  {
+    "nome": "Cimérios",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Cimérios",
+    "wikiSlugEn": "Cimmerians",
+    "resumoLocal": "Povo nômade do norte do Mar Negro que invadiu a Anatólia na Idade do Ferro.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      43.973,
+      46.628
+    ]
+  },
+  {
+    "nome": "Império Russo",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Império_Russo",
+    "wikiSlugEn": "Russian_Empire",
+    "resumoLocal": "Potência do Mar Negro que disputou os Estreitos e os Balcãs com o Império Otomano.",
+    "anoInicio": 1789,
+    "anoFim": 1918,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      45.198,
+      47.091
+    ]
+  },
+  {
+    "nome": "Argélia",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Argélia",
+    "wikiSlugEn": "Algeria",
+    "resumoLocal": "Território magrebino no Mediterrâneo Ocidental.",
+    "anoInicio": 1911,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      1.646,
+      29.112
+    ]
+  },
+  {
+    "nome": "Império de Alexandre, o Grande",
+    "tipo": "territorio",
+    "cor": "#9333ea",
+    "wikiSlug": "Alexandre,_o_Grande",
+    "wikiSlugEn": "Alexander_the_Great",
+    "resumoLocal": "Império macedônico que unificou Grécia, Egito, Levante e Pérsia, inaugurando a Era Helenística.",
+    "anoInicio": -350,
+    "anoFim": -311,
+    "anoDestaque": -323,
+    "coordenadas": [
+      47.546,
+      31.616
+    ]
+  },
+  {
+    "nome": "Rússia Soviética / URSS",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "União_Soviética",
+    "wikiSlugEn": "Soviet_Union",
+    "resumoLocal": "Estado soviético surgido após a Revolução Russa de 1917.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      42.613,
+      45.636
+    ]
+  },
+  {
+    "nome": "Cultura dos Campos de Urnas",
+    "tipo": "territorio",
+    "cor": "#92400e",
+    "wikiSlug": "Cultura_dos_Campos_de_Urnas",
+    "wikiSlugEn": "Urnfield_culture",
+    "resumoLocal": "Cultura da Idade do Bronze Tardio na Europa Central.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      5.774,
+      45.5
+    ]
+  },
+  {
+    "nome": "Cultura Yamnaya",
+    "tipo": "territorio",
+    "cor": "#9a3412",
+    "wikiSlug": "Cultura_Yamna",
+    "wikiSlugEn": "Yamnaya_culture",
+    "resumoLocal": "Pastores das estepes pônticas ligados à difusão das línguas indo-europeias.",
+    "anoInicio": -3500,
+    "anoFim": -2401,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      39.025,
+      48.429
+    ]
+  },
+  {
+    "nome": "Império Almorávida",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Almorávidas",
+    "wikiSlugEn": "Almoravid_dynasty",
+    "resumoLocal": "Império berbere do Magrebe e de Al-Andalus que controlava as rotas transaarianas do ouro.",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      -6.323,
+      28.687
+    ]
+  },
+  {
+    "nome": "Canato Cazar",
+    "tipo": "territorio",
+    "cor": "#0891b2",
+    "wikiSlug": "Cazares",
+    "wikiSlugEn": "Khazars",
+    "resumoLocal": "Canato comercial das estepes entre o Mar Negro e o Mar Cáspio.",
+    "anoInicio": 541,
+    "anoFim": 1060,
+    "anoDestaque": 800,
+    "coordenadas": [
+      43.653,
+      46.458
+    ]
+  },
+  {
+    "nome": "Califado Fatímida",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Califado_Fatímida",
+    "wikiSlugEn": "Fatimid_Caliphate",
+    "resumoLocal": "Califado xiita que fundou o Cairo e controlou o Norte da África, Sicília, Egito e Levante.",
+    "anoInicio": 921,
+    "anoFim": 1160,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      24.364,
+      29.108
+    ]
+  },
+  {
+    "nome": "Sultanato Aiúbida (Saladino)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Império_Aiúbida",
+    "wikiSlugEn": "Ayyubid_dynasty",
+    "resumoLocal": "Dinastia fundada por Saladino que unificou Egito e Síria e retomou Jerusalém em 1187.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      24.364,
+      29.108
+    ]
+  },
+  {
+    "nome": "Citas (Mar Negro)",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Citas",
+    "wikiSlugEn": "Scythians",
+    "resumoLocal": "Povos cavaleiros das estepes do norte do Mar Negro, parceiros comerciais das colônias gregas.",
+    "anoInicio": -240,
+    "anoFim": 250,
+    "anoDestaque": -200,
+    "coordenadas": [
+      44.752,
+      46.626
+    ]
+  },
+  {
+    "nome": "Califado Omíada",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Califado_Omíada",
+    "wikiSlugEn": "Umayyad_Caliphate",
+    "resumoLocal": "Primeiro grande califado hereditário (Damasco), que integrou Levante, Egito, Norte da África e Península Ibérica.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      27.658,
+      30.231
+    ]
+  },
+  {
+    "nome": "Tribos Eslavas",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Eslavos",
+    "wikiSlugEn": "Slavs",
+    "resumoLocal": "Comunidades eslavas da Alta Idade Média.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      20.321,
+      46.803
+    ]
+  },
+  {
+    "nome": "Canatos Cumanos",
+    "tipo": "territorio",
+    "cor": "#0e7490",
+    "wikiSlug": "Cumanos",
+    "wikiSlugEn": "Cumania",
+    "resumoLocal": "Canatos nômades ao norte do Mar Negro.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      43.722,
+      46.338
+    ]
+  },
+  {
+    "nome": "Povos Semitas do Levante",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Semitas",
+    "wikiSlugEn": "Semitic_people",
+    "resumoLocal": "Comunidades semitas urbanas e pastoris distribuídas entre o Levante e a Mesopotâmia.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      42.152,
+      27.65
+    ]
+  },
+  {
+    "nome": "Horda de Ouro",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Horda_de_Ouro",
+    "wikiSlugEn": "Golden_Horde",
+    "resumoLocal": "Canato mongol do norte do Mar Negro.",
+    "anoInicio": 1261,
+    "anoFim": 1515,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      40.221,
+      47.874
+    ]
+  },
+  {
+    "nome": "Império Romano (Itália e África — Maximiano)",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Maximiano",
+    "wikiSlugEn": "Maximian",
+    "resumoLocal": "Domínio ocidental central (Itália, África e Hispânia) sob o augusto Maximiano.",
+    "anoInicio": 251,
+    "anoFim": 360,
+    "anoDestaque": 300,
+    "coordenadas": [
+      -4.652,
+      39.714
+    ]
+  },
+  {
+    "nome": "Império Romano (Oriente — Diocleciano)",
+    "tipo": "territorio",
+    "cor": "#991b1b",
+    "wikiSlug": "Diocleciano",
+    "wikiSlugEn": "Diocletian",
+    "resumoLocal": "Metade oriental da Tetrarquia governada por Diocleciano a partir de Nicomédia.",
+    "anoInicio": 251,
+    "anoFim": 360,
+    "anoDestaque": 300,
+    "coordenadas": [
+      36.267,
+      32.32
+    ]
+  },
+  {
+    "nome": "Líbia Italiana",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Líbia_Italiana",
+    "wikiSlugEn": "Italian_Libya",
+    "resumoLocal": "Colônia italiana conquistada ao Império Otomano em 1911–1912.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      17.39,
+      27.069
+    ]
+  },
+  {
+    "nome": "Ilcanato (Mongóis da Pérsia)",
+    "tipo": "territorio",
+    "cor": "#6d28d9",
+    "wikiSlug": "Ilcanato",
+    "wikiSlugEn": "Ilkhanate",
+    "resumoLocal": "Canato mongol sediado na Pérsia que governou do Cáucaso à Anatólia e Mesopotâmia.",
+    "anoInicio": 1261,
+    "anoFim": 1360,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      46.985,
+      32.45
+    ]
+  },
+  {
+    "nome": "Império Timúrida (Tamerlão)",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Império_Timúrida",
+    "wikiSlugEn": "Timurid_Empire",
+    "resumoLocal": "Império centro-asiático de Tamerlão que derrotou os otomanos em Ancara (1402).",
+    "anoInicio": 1361,
+    "anoFim": 1452,
+    "anoDestaque": 1400,
+    "coordenadas": [
+      46.985,
+      32.45
+    ]
+  },
+  {
+    "nome": "Blue Horde",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Blue_Horde",
+    "wikiSlugEn": "Blue_Horde",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Blue Horde).",
+    "anoInicio": 1361,
+    "anoFim": 1452,
+    "anoDestaque": 1400,
+    "coordenadas": [
+      39.691,
+      47.736
+    ]
+  },
+  {
+    "nome": "Tribos Berberes",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Berberes",
+    "wikiSlugEn": "Berbers",
+    "resumoLocal": "Confederações berberes do Magrebe.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      -6.596,
+      26.702
+    ]
+  },
+  {
+    "nome": "Império Carolíngio (Carlos Magno)",
+    "tipo": "territorio",
+    "cor": "#1d4ed8",
+    "wikiSlug": "Império_Carolíngio",
+    "wikiSlugEn": "Carolingian_Empire",
+    "resumoLocal": "Império fundado por Carlos Magno em 800, unificando França, Itália setentrional, Alemanha e Marca Hispânica.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      6.36,
+      47.103
+    ]
+  },
+  {
+    "nome": "Confederação Cumana-Quipchaque",
+    "tipo": "territorio",
+    "cor": "#0e7490",
+    "wikiSlug": "Cumanos",
+    "wikiSlugEn": "Cumania",
+    "resumoLocal": "Confederação túrquica das estepes ao norte do Mar Negro.",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      47.174,
+      47.612
+    ]
+  },
+  {
+    "nome": "Sultanato Mameluco (Egito e Síria)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Sultanato_Mameluco",
+    "wikiSlugEn": "Mamluk_Sultanate",
+    "resumoLocal": "Potência militar do Cairo que deteve os mongóis, encerrou os Estados Cruzados e controlou o comércio de especiarias.",
+    "anoInicio": 1261,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      23.695,
+      29.671
+    ]
+  },
+  {
+    "nome": "República Romana",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "República_Romana",
+    "wikiSlugEn": "Roman_Republic",
+    "resumoLocal": "Estado romano em expansão acelerada que unificou a Itália e venceu Cartago e os reinos helenísticos.",
+    "anoInicio": -580,
+    "anoFim": -31,
+    "anoDestaque": -100,
+    "coordenadas": [
+      -4.223,
+      40.426
+    ]
+  },
+  {
+    "nome": "Confederação Aq Qoyunlu",
+    "tipo": "territorio",
+    "cor": "#0369a1",
+    "wikiSlug": "Confederação_do_Carneiro_Branco",
+    "wikiSlugEn": "Aq_Qoyunlu",
+    "resumoLocal": "Confederação turcomana da Anatólia Oriental, Mesopotâmia e Irã ocidental.",
+    "anoInicio": 1453,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      45.234,
+      35.297
+    ]
+  },
+  {
+    "nome": "Líbia",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Líbia",
+    "wikiSlugEn": "Libya",
+    "resumoLocal": "Região costeira da Tripolitânia e Cirenaica.",
+    "anoInicio": 1911,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      18.877,
+      27.337
+    ]
+  },
+  {
+    "nome": "Império Persa",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Império_Persa",
+    "wikiSlugEn": "Persia",
+    "resumoLocal": "Império iraniano com forte influência sobre a Mesopotâmia, o Cáucaso e o comércio oriental.",
+    "anoInicio": 361,
+    "anoFim": 1918,
+    "anoDestaque": 400,
+    "coordenadas": [
+      45.585,
+      34.651
+    ]
+  },
+  {
+    "nome": "Czarado da Rússia (Moscóvia)",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Czarado_da_Rússia",
+    "wikiSlugEn": "Tsardom_of_Russia",
+    "resumoLocal": "Estado russo em ascensão em direção ao Mar Negro.",
+    "anoInicio": 1571,
+    "anoFim": 1788,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      45.102,
+      48.837
+    ]
+  },
+  {
+    "nome": "Povos Árabes",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Árabes",
+    "wikiSlugEn": "Arabs",
+    "resumoLocal": "Povos árabes do Levante e da Península Arábica.",
+    "anoInicio": -240,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      43.167,
+      27.685
+    ]
+  },
+  {
+    "nome": "Tribos Árabes (Península Arábica)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Península_Arábica",
+    "wikiSlugEn": "Arabian_Peninsula",
+    "resumoLocal": "Tribos beduínas e caravaneiras da Arábia ligadas às rotas de incenso.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      43.354,
+      25.916
+    ]
+  },
+  {
+    "nome": "Império Sassânida (Pérsia)",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Império_Sassânida",
+    "wikiSlugEn": "Sasanian_Empire",
+    "resumoLocal": "Último grande império persa pré-islâmico, rival estratégico de Roma e Bizâncio por quatro séculos.",
+    "anoInicio": 461,
+    "anoFim": 755,
+    "anoDestaque": 500,
+    "coordenadas": [
+      45.585,
+      34.651
+    ]
+  },
+  {
+    "nome": "Império Selêucida",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Império_Selêucida",
+    "wikiSlugEn": "Seleucid_Empire",
+    "resumoLocal": "Maior dos reinos helenísticos sucessores de Alexandre, estendendo-se da Síria à Pérsia.",
+    "anoInicio": -310,
+    "anoFim": -31,
+    "anoDestaque": -200,
+    "coordenadas": [
+      44.053,
+      33.962
+    ]
+  },
+  {
+    "nome": "Sultanato de Négede (Arábia)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Négede",
+    "wikiSlugEn": "Sultanate_of_Nejd",
+    "resumoLocal": "Estado árabe central precursor da Arábia Saudita.",
+    "anoInicio": 1911,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      43.628,
+      27.704
+    ]
+  },
+  {
+    "nome": "Arábia",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Arábia",
+    "wikiSlugEn": "Arabia",
+    "resumoLocal": "Principados da Península Arábica.",
+    "anoInicio": 1860,
+    "anoFim": 1910,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      42.664,
+      27.9
+    ]
+  },
+  {
+    "nome": "Emirados Buídas",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Buídas",
+    "wikiSlugEn": "Buyid_dynasty",
+    "resumoLocal": "Dinastia iraniana que controlou a Pérsia e a Mesopotâmia nos séculos X e XI.",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      46.985,
+      32.45
+    ]
+  },
+  {
+    "nome": "Nogai Horde",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Nogai_Horde",
+    "wikiSlugEn": "Nogai_Horde",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Nogai Horde).",
+    "anoInicio": 1516,
+    "anoFim": 1788,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      45.355,
+      48.736
+    ]
+  },
+  {
+    "nome": "Cultura das Catacumbas",
+    "tipo": "territorio",
+    "cor": "#78716c",
+    "wikiSlug": "Cultura_das_catacumbas",
+    "wikiSlugEn": "Catacomb_culture",
+    "resumoLocal": "Cultura da Idade do Bronze ao norte do Mar Negro.",
+    "anoInicio": -2400,
+    "anoFim": -1651,
+    "anoDestaque": -2000,
+    "coordenadas": [
+      42.36,
+      44.692
+    ]
+  },
+  {
+    "nome": "Império Huno",
+    "tipo": "territorio",
+    "cor": "#57534e",
+    "wikiSlug": "Império_Huno",
+    "wikiSlugEn": "Huns",
+    "resumoLocal": "Confederação nômade liderada por Átila que acelerou as grandes migrações e a queda de Roma no Ocidente.",
+    "anoInicio": 361,
+    "anoFim": 460,
+    "anoDestaque": 400,
+    "coordenadas": [
+      35.593,
+      48.841
+    ]
+  },
+  {
+    "nome": "Povos Berberes (Amazigh)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Berberes",
+    "wikiSlugEn": "Berbers",
+    "resumoLocal": "Populações autóctones do Norte da África e do Magrebe.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      1.655,
+      32.835
+    ]
+  },
+  {
+    "nome": "Império Seljúcida",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Império_Seljúcida",
+    "wikiSlugEn": "Seljuk_Empire",
+    "resumoLocal": "Império turco-persa que abriu a Anatólia à presença turca após a Batalha de Manzicerta (1071).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      46.985,
+      32.45
+    ]
+  },
+  {
+    "nome": "República das Duas Nações (Polônia-Lituânia)",
+    "tipo": "territorio",
+    "cor": "#e11d48",
+    "wikiSlug": "República_das_Duas_Nações",
+    "wikiSlugEn": "Polish–Lithuanian_Commonwealth",
+    "resumoLocal": "Grande potência da Europa Oriental que bloqueou o avanço otomano em Viena (1683).",
+    "anoInicio": 1361,
+    "anoFim": 1660,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      31.069,
+      49.154
+    ]
+  },
+  {
+    "nome": "Sacro Império Romano-Germânico",
+    "tipo": "territorio",
+    "cor": "#eab308",
+    "wikiSlug": "Sacro_Império_Romano-Germânico",
+    "wikiSlugEn": "Holy_Roman_Empire",
+    "resumoLocal": "Confederação imperial da Europa Central e Norte da Itália, protagonista medieval e renascentista.",
+    "anoInicio": 921,
+    "anoFim": 1788,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      11.176,
+      47.504
+    ]
+  },
+  {
+    "nome": "Império Parta",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Império_Parta",
+    "wikiSlugEn": "Parthian_Empire",
+    "resumoLocal": "Grande rival oriental de Roma, controlador das rotas terrestres da seda entre a Mesopotâmia e a Ásia Central.",
+    "anoInicio": -30,
+    "anoFim": 360,
+    "anoDestaque": 300,
+    "coordenadas": [
+      45.585,
+      34.651
+    ]
+  },
+  {
+    "nome": "Marrocos",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Marrocos",
+    "wikiSlugEn": "Morocco",
+    "resumoLocal": "Sultanato do extremo ocidental do Magrebe, guardião do Estreito de Gibraltar.",
+    "anoInicio": 1261,
+    "anoFim": 1922,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      -5.227,
+      28.425
+    ]
+  },
+  {
+    "nome": "Pechenegues",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Pechenegues",
+    "wikiSlugEn": "Pechenegs",
+    "resumoLocal": "Povo seminômade túrquico das estepes pônticas, rival de Bizâncio e Kiev.",
+    "anoInicio": 921,
+    "anoFim": 1060,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      41.621,
+      48.734
+    ]
+  },
+  {
+    "nome": "Sármatas",
+    "tipo": "territorio",
+    "cor": "#0e7490",
+    "wikiSlug": "Sármatas",
+    "wikiSlugEn": "Sarmatians",
+    "resumoLocal": "Povos iranianos cavaleiros das estepes pônticas ao norte do Mar Negro.",
+    "anoInicio": -140,
+    "anoFim": -31,
+    "anoDestaque": -100,
+    "coordenadas": [
+      42.923,
+      45.315
+    ]
+  },
+  {
+    "nome": "Egito Antigo",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Egito_Antigo",
+    "wikiSlugEn": "Ancient_Egypt",
+    "resumoLocal": "Civilização do Vale do Nilo, potência agrícola, arquitetônica e comercial do Mediterrâneo Oriental.",
+    "anoInicio": -3500,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      29.565,
+      26.748
+    ]
+  },
+  {
+    "nome": "Cultura dos Vasos Funiliformes",
+    "tipo": "territorio",
+    "cor": "#78716c",
+    "wikiSlug": "Neolítico",
+    "wikiSlugEn": "Funnelbeaker_culture",
+    "resumoLocal": "Cultura neolítica da Europa Centro-Setentrional.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      16.182,
+      50.229
+    ]
+  },
+  {
+    "nome": "Império Bizantino",
+    "tipo": "territorio",
+    "cor": "#7e22ce",
+    "wikiSlug": "Império_Bizantino",
+    "wikiSlugEn": "Byzantine_Empire",
+    "resumoLocal": "Império Romano medieval sediado em Constantinopla, baluarte cultural, ortodoxo e naval por mil anos.",
+    "anoInicio": 756,
+    "anoFim": 1452,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      33.868,
+      38.31
+    ]
+  },
+  {
+    "nome": "Império Romano (Gália e Britânia — Constâncio)",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Constâncio_Cloro",
+    "wikiSlugEn": "Constantius_Chlorus",
+    "resumoLocal": "Prefeitura das Gálias e Britânia governada por Constâncio Cloro durante a Tetrarquia.",
+    "anoInicio": 251,
+    "anoFim": 360,
+    "anoDestaque": 300,
+    "coordenadas": [
+      2.907,
+      47.249
+    ]
+  },
+  {
+    "nome": "Império Austro-Húngaro",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Áustria-Hungria",
+    "wikiSlugEn": "Austria-Hungary",
+    "resumoLocal": "Monarquia dual da Europa Central e Adriático (1867–1918).",
+    "anoInicio": 1860,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      19.142,
+      46.792
+    ]
+  },
+  {
+    "nome": "Ryazan",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Ryazan",
+    "wikiSlugEn": "Ryazan",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Ryazan).",
+    "anoInicio": 1261,
+    "anoFim": 1515,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      29.983,
+      50.259
+    ]
+  },
+  {
+    "nome": "Império Austríaco",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Império_Austríaco",
+    "wikiSlugEn": "Austrian_Empire",
+    "resumoLocal": "Império dos Habsburgo com saída estratégica no Mar Adriático (Trieste e Veneza).",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      18.293,
+      46.997
+    ]
+  },
+  {
+    "nome": "Califado de Córdoba (Al-Andalus)",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Califado_de_Córdoba",
+    "wikiSlugEn": "Caliphate_of_Córdoba",
+    "resumoLocal": "Apogeu político, cultural e comercial de Al-Andalus, com Córdoba entre as maiores cidades do mundo.",
+    "anoInicio": 921,
+    "anoFim": 1060,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      -4.556,
+      39.007
+    ]
+  },
+  {
+    "nome": "Reino Franco",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Reino_Franco",
+    "wikiSlugEn": "Francia",
+    "resumoLocal": "Reino merovíngio na Gália que se consolidou como potência da Europa Ocidental.",
+    "anoInicio": 361,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      4.096,
+      46.893
+    ]
+  },
+  {
+    "nome": "Reino de Antígono",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Antígono_Monoftalmo",
+    "wikiSlugEn": "Antigonus_I_Monophthalmus",
+    "resumoLocal": "Domínio do general macedônio Antígono Monoftalmo na Anatólia e Levante durante as Guerras dos Diádocos.",
+    "anoInicio": -310,
+    "anoFim": -241,
+    "anoDestaque": -300,
+    "coordenadas": [
+      38.828,
+      35.496
+    ]
+  },
+  {
+    "nome": "Canato Avar",
+    "tipo": "territorio",
+    "cor": "#78716c",
+    "wikiSlug": "Ávaros_da_Eurásia",
+    "wikiSlugEn": "Pannonian_Avars",
+    "resumoLocal": "Confederação nômade na Panônia que cercou Constantinopla em 626.",
+    "anoInicio": 541,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      20.639,
+      44.52
+    ]
+  },
+  {
+    "nome": "Cultura da Cerâmica Cardial",
+    "tipo": "territorio",
+    "cor": "#c08457",
+    "wikiSlug": "Cerâmica_cardial",
+    "wikiSlugEn": "Cardium_pottery",
+    "resumoLocal": "Primeiros agricultores neolíticos a navegar e colonizar a costa norte e ocidental do Mediterrâneo.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      7.359,
+      44.457
+    ]
+  },
+  {
+    "nome": "África Ocidental Francesa",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "África_Ocidental_Francesa",
+    "wikiSlugEn": "French_West_Africa",
+    "resumoLocal": "Federação colonial francesa no oeste africano e Saara.",
+    "anoInicio": 1911,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      -7.502,
+      23.796
+    ]
+  },
+  {
+    "nome": "Império Cartaginês",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Cartago",
+    "wikiSlugEn": "Ancient_Carthage",
+    "resumoLocal": "Potência marítima fenício-púnica que dominou o Mediterrâneo Ocidental, Sicília, Sardenha e sul ibérico.",
+    "anoInicio": -580,
+    "anoFim": -141,
+    "anoDestaque": -323,
+    "coordenadas": [
+      -2.482,
+      33.557
+    ]
+  },
+  {
+    "nome": "Rus de Kiev",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Rus_de_Kiev",
+    "wikiSlugEn": "Kievan_Rus'",
+    "resumoLocal": "Federação eslava ligada a Constantinopla pela rota do Dniepre e Mar Negro.",
+    "anoInicio": 921,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      28.705,
+      50.191
+    ]
+  },
+  {
+    "nome": "Califado Almôada",
+    "tipo": "territorio",
+    "cor": "#166534",
+    "wikiSlug": "Califado_Almôada",
+    "wikiSlugEn": "Almohad_Caliphate",
+    "resumoLocal": "Império magrebino-andalusino que construiu a Giralda e enfrentou os reinos cristãos na Reconquista.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      -3.448,
+      33.517
+    ]
+  },
+  {
+    "nome": "Sultanato Háfsida (Túnis)",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Háfsidas",
+    "wikiSlugEn": "Hafsid_dynasty",
+    "resumoLocal": "Dinastia tunisiana que transformou Túnis em grande entreposto comercial com Aragão, Gênova e Veneza.",
+    "anoInicio": 1261,
+    "anoFim": 1515,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      5.136,
+      32.963
+    ]
+  },
+  {
+    "nome": "Império Romano (Balcãs — Galério)",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Galério",
+    "wikiSlugEn": "Galerius",
+    "resumoLocal": "Domínio balcânico-danubiano sob o césar Galério durante a Tetrarquia.",
+    "anoInicio": 251,
+    "anoFim": 360,
+    "anoDestaque": 300,
+    "coordenadas": [
+      22.899,
+      42.576
+    ]
+  },
+  {
+    "nome": "França",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "França",
+    "wikiSlugEn": "France",
+    "resumoLocal": "Potência atlântica e mediterrânea (Marselha, Toulon, Córsega) com papel central da Idade Média ao século XX.",
+    "anoInicio": 1261,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      2.129,
+      46.71
+    ]
+  },
+  {
+    "nome": "Reino Ostrogodo (Itália)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Reino_Ostrogótico",
+    "wikiSlugEn": "Ostrogothic_Kingdom",
+    "resumoLocal": "Reino liderado por Teodorico na Itália, Dalmácia e Provença antes da reconquista de Justiniano.",
+    "anoInicio": 361,
+    "anoFim": 640,
+    "anoDestaque": 500,
+    "coordenadas": [
+      11.983,
+      43.529
+    ]
+  },
+  {
+    "nome": "Reino Visigodo",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "Reino_Visigótico",
+    "wikiSlugEn": "Visigothic_Kingdom",
+    "resumoLocal": "Reino germânico que governou a Península Ibérica (incluindo Portugal) a partir de Toledo até 711.",
+    "anoInicio": 361,
+    "anoFim": 755,
+    "anoDestaque": 500,
+    "coordenadas": [
+      -2.014,
+      41.228
+    ]
+  },
+  {
+    "nome": "Emirate of Bin Shal'an",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Emirate_of_Bin_Shal'an",
+    "wikiSlugEn": "Emirate_of_Bin_Shal'an",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Emirate of Bin Shal'an).",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      46.677,
+      24.917
+    ]
+  },
+  {
+    "nome": "Emirado Aglábida (Ifríquia)",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Aglábidas",
+    "wikiSlugEn": "Aghlabids",
+    "resumoLocal": "Dinastia árabe na Tunísia que conquistou a Sicília e dominou o Mediterrâneo Central no século IX.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      6.456,
+      32.847
+    ]
+  },
+  {
+    "nome": "Celtiberos e Povos Ibéricos",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "Celtiberos",
+    "wikiSlugEn": "Celtiberians",
+    "resumoLocal": "Povos da Península Ibérica (iberos, celtiberos e lusitanos) que resistiram a Cartago e a Roma.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      -4.652,
+      39.714
+    ]
+  },
+  {
+    "nome": "Reino da França",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Reino_da_França",
+    "wikiSlugEn": "Kingdom_of_France",
+    "resumoLocal": "Monarquia francesa medieval e moderna.",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      2.131,
+      46.21
+    ]
+  },
+  {
+    "nome": "Egito Ptolemaico",
+    "tipo": "territorio",
+    "cor": "#eab308",
+    "wikiSlug": "Reino_Ptolemaico",
+    "wikiSlugEn": "Ptolemaic_Kingdom",
+    "resumoLocal": "Dinastia helenística sediada em Alexandria (de Ptolomeu I a Cleópatra VII), potência naval e científica.",
+    "anoInicio": -310,
+    "anoFim": -31,
+    "anoDestaque": -100,
+    "coordenadas": [
+      29.901,
+      28.477
+    ]
+  },
+  {
+    "nome": "Proto-Eslavos",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Eslavos",
+    "wikiSlugEn": "Early_Slavs",
+    "resumoLocal": "Comunidades eslavas antes da grande expansão nos Balcãs.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      21.512,
+      50.139
+    ]
+  },
+  {
+    "nome": "Dinastia Idríssida (Marrocos)",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Idríssidas",
+    "wikiSlugEn": "Idrisid_dynasty",
+    "resumoLocal": "Primeiro Estado islâmico independente do Marrocos, fundador da cidade de Fez.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -7.586,
+      31.022
+    ]
+  },
+  {
+    "nome": "República das Duas Nações",
+    "tipo": "territorio",
+    "cor": "#e11d48",
+    "wikiSlug": "República_das_Duas_Nações",
+    "wikiSlugEn": "Polish–Lithuanian_Commonwealth",
+    "resumoLocal": "União polaco-lituana nos séculos XVI–XVIII.",
+    "anoInicio": 1661,
+    "anoFim": 1788,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      24.485,
+      50.473
+    ]
+  },
+  {
+    "nome": "Ucrânia",
+    "tipo": "territorio",
+    "cor": "#eab308",
+    "wikiSlug": "Ucrânia",
+    "wikiSlugEn": "Ukraine",
+    "resumoLocal": "República Ucraniana no pós-Primeira Guerra Mundial.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      33.543,
+      49.268
+    ]
+  },
+  {
+    "nome": "Reino da Itália",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Reino_da_Itália_(1861–1946)",
+    "wikiSlugEn": "Kingdom_of_Italy",
+    "resumoLocal": "Itália unificada após o Risorgimento (1861), potência mediterrânea moderna.",
+    "anoInicio": -310,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      12.865,
+      42.404
+    ]
+  },
+  {
+    "nome": "Mandato Britânico da Mesopotâmia",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Mandato_Britânico_da_Mesopotâmia",
+    "wikiSlugEn": "Mandatory_Iraq",
+    "resumoLocal": "Território mesopotâmico sob administração britânica após a 1ª Guerra Mundial.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      42.26,
+      33.004
+    ]
+  },
+  {
+    "nome": "Império Espanhol (Espanha)",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Império_Espanhol",
+    "wikiSlugEn": "Spanish_Empire",
+    "resumoLocal": "Monarquia hispânica que dominou o Mediterrâneo Ocidental (Nápoles, Sicília, Milão) e liderou a Liga Santa em Lepanto.",
+    "anoInicio": 1516,
+    "anoFim": 1922,
+    "anoDestaque": 1600,
+    "coordenadas": [
+      -3.542,
+      39.794
+    ]
+  },
+  {
+    "nome": "Emirado de Córdoba (Al-Andalus)",
+    "tipo": "territorio",
+    "cor": "#10b981",
+    "wikiSlug": "Emirado_de_Córdoba",
+    "wikiSlugEn": "Emirate_of_Córdoba",
+    "resumoLocal": "Estado omíada independente na Península Ibérica, centro de florescimento urbano e científico em Al-Andalus.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -4.788,
+      39.489
+    ]
+  },
+  {
+    "nome": "Império Alemão",
+    "tipo": "territorio",
+    "cor": "#475569",
+    "wikiSlug": "Império_Alemão",
+    "wikiSlugEn": "German_Empire",
+    "resumoLocal": "Império unificado em 1871, aliado do Império Otomano e da Áustria-Hungria na 1ª Guerra Mundial.",
+    "anoInicio": 1911,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      9.224,
+      50.163
+    ]
+  },
+  {
+    "nome": "Irã / Pérsia",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Irã",
+    "wikiSlugEn": "Iran",
+    "resumoLocal": "Estado persa-iraniano moderno.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      48.938,
+      33.425
+    ]
+  },
+  {
+    "nome": "Reino da Hungria",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Reino_da_Hungria",
+    "wikiSlugEn": "Kingdom_of_Hungary",
+    "resumoLocal": "Reino da Europa Central com forte ligação ao Adriático e à resistência antiotomana.",
+    "anoInicio": 1061,
+    "anoFim": 1922,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      22.004,
+      46.702
+    ]
+  },
+  {
+    "nome": "Alemanha",
+    "tipo": "territorio",
+    "cor": "#475569",
+    "wikiSlug": "República_de_Weimar",
+    "wikiSlugEn": "Germany",
+    "resumoLocal": "Alemanha no pós-Primeira Guerra Mundial.",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      9.224,
+      50.163
+    ]
+  },
+  {
+    "nome": "Cultura Proto-Cita",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Citas",
+    "wikiSlugEn": "Scythians",
+    "resumoLocal": "Precursores dos citas nas estepes do Mar Negro.",
+    "anoInicio": -800,
+    "anoFim": -581,
+    "anoDestaque": -700,
+    "coordenadas": [
+      33.623,
+      47.62
+    ]
+  },
+  {
+    "nome": "Magiares (Húngaros)",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Húngaros",
+    "wikiSlugEn": "Hungarians",
+    "resumoLocal": "Povo que se estabeleceu na bacia dos Cárpatos e fundou a Hungria.",
+    "anoInicio": 641,
+    "anoFim": 1060,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      22.049,
+      47.126
+    ]
+  },
+  {
+    "nome": "Regência de Argel",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Regência_de_Argel",
+    "wikiSlugEn": "Regency_of_Algiers",
+    "resumoLocal": "Base corsária e naval otomana no Mediterrâneo Ocidental.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      3.148,
+      34.395
+    ]
+  },
+  {
+    "nome": "Império Hitita",
+    "tipo": "territorio",
+    "cor": "#92400e",
+    "wikiSlug": "Império_Hitita",
+    "wikiSlugEn": "Hittites",
+    "resumoLocal": "Grande potência indo-europeia da Anatólia central, rival do Egito pelo controle da Síria e Levante.",
+    "anoInicio": -2400,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      34.689,
+      37.238
+    ]
+  },
+  {
+    "nome": "Argélia Francesa",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Argélia_Francesa",
+    "wikiSlugEn": "French_Algeria",
+    "resumoLocal": "Colônia francesa no Norte da África (1830–1962).",
+    "anoInicio": 1860,
+    "anoFim": 1910,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      2.954,
+      33.918
+    ]
+  },
+  {
+    "nome": "Império Búlgaro",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Primeiro_Império_Búlgaro",
+    "wikiSlugEn": "First_Bulgarian_Empire",
+    "resumoLocal": "Potência eslavo-búlgara dos Balcãs, principal rival europeu do Império Bizantino.",
+    "anoInicio": 921,
+    "anoFim": 1452,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      23.428,
+      43.228
+    ]
+  },
+  {
+    "nome": "Reinos Arameus",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Arameus",
+    "wikiSlugEn": "Arameans",
+    "resumoLocal": "Principados comerciais da Síria cuja língua, o aramaico, tornou-se a língua franca do Oriente Próximo.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      40.091,
+      33.346
+    ]
+  },
+  {
+    "nome": "Négede (Arábia)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Négede",
+    "wikiSlugEn": "Nejd",
+    "resumoLocal": "Região central da Península Arábica.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      46.352,
+      23.569
+    ]
+  },
+  {
+    "nome": "Canato da Crimeia",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Canato_da_Crimeia",
+    "wikiSlugEn": "Crimean_Khanate",
+    "resumoLocal": "Estado tártaro no Mar Negro, vassalo estratégico do Império Otomano.",
+    "anoInicio": 1453,
+    "anoFim": 1660,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      34.858,
+      46.981
+    ]
+  },
+  {
+    "nome": "Reino da Polônia",
+    "tipo": "territorio",
+    "cor": "#e11d48",
+    "wikiSlug": "Reino_da_Polônia",
+    "wikiSlugEn": "Kingdom_of_Poland",
+    "resumoLocal": "Reino da Europa Centro-Oriental.",
+    "anoInicio": 921,
+    "anoFim": 1922,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      18.52,
+      50.601
+    ]
+  },
+  {
+    "nome": "Reino de Castela",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Reino_de_Castela",
+    "wikiSlugEn": "Kingdom_of_Castile",
+    "resumoLocal": "Principal potência da Reconquista ibérica, unida a Aragão pelos Reis Católicos.",
+    "anoInicio": 921,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      -4.387,
+      39.915
+    ]
+  },
+  {
+    "nome": "Reino Vândalo (Cartago)",
+    "tipo": "territorio",
+    "cor": "#9333ea",
+    "wikiSlug": "Reino_Vândalo",
+    "wikiSlugEn": "Vandal_Kingdom",
+    "resumoLocal": "Potência naval germânica sediada em Cartago que controlou o Norte da África, Sardenha, Córsega e Baleares.",
+    "anoInicio": 461,
+    "anoFim": 540,
+    "anoDestaque": 500,
+    "coordenadas": [
+      10.257,
+      33.361
+    ]
+  },
+  {
+    "nome": "Cultura de Chernoles",
+    "tipo": "territorio",
+    "cor": "#475569",
+    "wikiSlug": "Idade_do_Ferro",
+    "wikiSlugEn": "Chernoles_culture",
+    "resumoLocal": "Cultura proto-eslava da floresta-estepe ao norte do Mar Negro.",
+    "anoInicio": -800,
+    "anoFim": -581,
+    "anoDestaque": -700,
+    "coordenadas": [
+      28.379,
+      49.423
+    ]
+  },
+  {
+    "nome": "Sultanato Oatácida (Marrocos)",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Oatácidas",
+    "wikiSlugEn": "Wattasid_dynasty",
+    "resumoLocal": "Dinastia marroquina que disputou praças costeiras com Portugal e Espanha no século XVI.",
+    "anoInicio": 1453,
+    "anoFim": 1660,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      -6.058,
+      32.086
+    ]
+  },
+  {
+    "nome": "Romênia",
+    "tipo": "territorio",
+    "cor": "#eab308",
+    "wikiSlug": "Reino_da_Romênia",
+    "wikiSlugEn": "Kingdom_of_Romania",
+    "resumoLocal": "Estado danubiano e do Mar Negro nascido da união da Valáquia e Moldávia.",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      25.548,
+      46.403
+    ]
+  },
+  {
+    "nome": "Sultanato de Rum (Seljúcidas)",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Sultanato_de_Rum",
+    "wikiSlugEn": "Sultanate_of_Rum",
+    "resumoLocal": "Ramo anatólio dos seljúcidas, precursor direto dos beilicatos turcos e do Império Otomano.",
+    "anoInicio": 1261,
+    "anoFim": 1452,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      35.251,
+      39.143
+    ]
+  },
+  {
+    "nome": "Reino da Numídia",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Numídia",
+    "wikiSlugEn": "Numidia",
+    "resumoLocal": "Reino berbere no Norte da África (Argélia), célebre por sua cavalaria ligeira nas Guerras Púnicas.",
+    "anoInicio": -140,
+    "anoFim": -31,
+    "anoDestaque": -100,
+    "coordenadas": [
+      3.587,
+      34.702
+    ]
+  },
+  {
+    "nome": "Terceira Dinastia de Ur (Suméria)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Terceira_dinastia_de_Ur",
+    "wikiSlugEn": "Third_Dynasty_of_Ur",
+    "resumoLocal": "Império sumério no sul da Mesopotâmia, marcado por zigurates, leis escritas e amplo comércio.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      45.014,
+      32.552
+    ]
+  },
+  {
+    "nome": "Idade do Bronze Europeia",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Idade_do_Bronze",
+    "wikiSlugEn": "Bronze_Age_Europe",
+    "resumoLocal": "Redes culturais da Idade do Bronze na Europa.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      23.722,
+      51.251
+    ]
+  },
+  {
+    "nome": "Reino Ziânida (Tremecém)",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Ziânidas",
+    "wikiSlugEn": "Zayyanid_Kingdom_of_Tlemcen",
+    "resumoLocal": "Reino berbere no oeste da Argélia, elo entre o comércio do Saara e os portos mediterrâneos.",
+    "anoInicio": 1453,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      2.381,
+      34.763
+    ]
+  },
+  {
+    "nome": "Mandato Francês da Síria e Líbano",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Mandato_Francês_da_Síria_e_do_Líbano",
+    "wikiSlugEn": "Mandate_for_Syria_and_the_Lebanon",
+    "resumoLocal": "Território levantino sob mandato francês após 1920.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      38.596,
+      35.747
+    ]
+  },
+  {
+    "nome": "Caucasian Alans",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Caucasian_Alans",
+    "wikiSlugEn": "Caucasian_Alans",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Caucasian Alans).",
+    "anoInicio": 361,
+    "anoFim": 460,
+    "anoDestaque": 400,
+    "coordenadas": [
+      41.973,
+      45.076
+    ]
+  },
+  {
+    "nome": "Povos da Anatólia",
+    "tipo": "territorio",
+    "cor": "#9a3412",
+    "wikiSlug": "Anatólia",
+    "wikiSlugEn": "Ancient_Anatolia",
+    "resumoLocal": "Confederações anatólio-luvitas da Idade do Bronze no oeste e sul da Ásia Menor.",
+    "anoInicio": -2400,
+    "anoFim": -1651,
+    "anoDestaque": -2000,
+    "coordenadas": [
+      32.55,
+      38.362
+    ]
+  },
+  {
+    "nome": "Cidades Fenícias e Reinos do Levante",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Fenícios",
+    "wikiSlugEn": "Phoenicia",
+    "resumoLocal": "Portos fenícios (Tiro, Sídon, Biblos) e reinos sírio-hititas que criaram o alfabeto e navegaram até o Atlântico.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      48.916,
+      35.56
+    ]
+  },
+  {
+    "nome": "Reino de Urartu",
+    "tipo": "territorio",
+    "cor": "#9a3412",
+    "wikiSlug": "Urartu",
+    "wikiSlugEn": "Urartu",
+    "resumoLocal": "Reino montanhês em torno do Lago Van (Armênia histórica), rival metalúrgico da Assíria.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      44.921,
+      39.236
+    ]
+  },
+  {
+    "nome": "Numídia Ocidental (Sífax)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Sífax",
+    "wikiSlugEn": "Syphax",
+    "resumoLocal": "Reino númida dos massesílios na Argélia ocidental durante a Segunda Guerra Púnica.",
+    "anoInicio": -240,
+    "anoFim": -141,
+    "anoDestaque": -200,
+    "coordenadas": [
+      1.291,
+      34.453
+    ]
+  },
+  {
+    "nome": "Alanos",
+    "tipo": "territorio",
+    "cor": "#0891b2",
+    "wikiSlug": "Alanos",
+    "wikiSlugEn": "Alans",
+    "resumoLocal": "Povo iraniano das estepes do Cáucaso que migrou até a Península Ibérica e Norte da África.",
+    "anoInicio": 51,
+    "anoFim": 1160,
+    "anoDestaque": 100,
+    "coordenadas": [
+      44.141,
+      43.091
+    ]
+  },
+  {
+    "nome": "Principality of Galicia-Volhynia",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Principality_of_Galicia-Volhynia",
+    "wikiSlugEn": "Principality_of_Galicia-Volhynia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Principality of Galicia-Volhynia).",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      25.275,
+      49.348
+    ]
+  },
+  {
+    "nome": "Trácia (Reino Odrísio)",
+    "tipo": "territorio",
+    "cor": "#6d28d9",
+    "wikiSlug": "Trácia",
+    "wikiSlugEn": "Thrace",
+    "resumoLocal": "Território dos povos trácios nos Balcãs orientais, vizinho da Macedônia e do Helesponto.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      24.256,
+      42.9
+    ]
+  },
+  {
+    "nome": "Dácios",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Dácios",
+    "wikiSlugEn": "Dacians",
+    "resumoLocal": "Povos traco-dácios do baixo Danúbio.",
+    "anoInicio": -140,
+    "anoFim": -31,
+    "anoDestaque": -100,
+    "coordenadas": [
+      24.345,
+      45.022
+    ]
+  },
+  {
+    "nome": "Reino da Armênia",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Reino_da_Armênia",
+    "wikiSlugEn": "Kingdom_of_Armenia_(antiquity)",
+    "resumoLocal": "Antigo reino caucasiano entre Roma/Bizâncio e os impérios persa e parta; primeiro Estado cristão (301 d.C.).",
+    "anoInicio": -350,
+    "anoFim": 1922,
+    "anoDestaque": 300,
+    "coordenadas": [
+      45.037,
+      39.903
+    ]
+  },
+  {
+    "nome": "Império Angevino",
+    "tipo": "territorio",
+    "cor": "#e11d48",
+    "wikiSlug": "Império_Angevino",
+    "wikiSlugEn": "Angevin_Empire",
+    "resumoLocal": "Domínio dos Plantagenetas (Inglaterra e oeste da França) liderado por Ricardo Coração de Leão.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      -0.075,
+      46.21
+    ]
+  },
+  {
+    "nome": "Reino da Iugoslávia",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Reino_da_Iugoslávia",
+    "wikiSlugEn": "Kingdom_of_Yugoslavia",
+    "resumoLocal": "Reino dos Sérvios, Croatas e Eslovenos formado após a 1ª Guerra Mundial.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      18.958,
+      43.856
+    ]
+  },
+  {
+    "nome": "Reino da Mauritânia",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Mauritânia_(antiguidade)",
+    "wikiSlugEn": "Mauretania",
+    "resumoLocal": "Reino berbere no extremo oeste do Norte da África (Marrocos e Argélia ocidental).",
+    "anoInicio": -240,
+    "anoFim": -31,
+    "anoDestaque": -100,
+    "coordenadas": [
+      -4.834,
+      33.23
+    ]
+  },
+  {
+    "nome": "Astrakhan Khanate",
+    "tipo": "territorio",
+    "cor": "#06b6d4",
+    "wikiSlug": "Astrakhan_Khanate",
+    "wikiSlugEn": "Astrakhan_Khanate",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Astrakhan Khanate).",
+    "anoInicio": 1516,
+    "anoFim": 1570,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      43.194,
+      44.093
+    ]
+  },
+  {
+    "nome": "Sultanato Otomano",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Império_Otomano",
+    "wikiSlugEn": "Ottoman_Empire",
+    "resumoLocal": "Estado otomano na fase final após a Primeira Guerra Mundial (até 1922).",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      34.085,
+      40.106
+    ]
+  },
+  {
+    "nome": "Coroa de Aragão",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "Coroa_de_Aragão",
+    "wikiSlugEn": "Crown_of_Aragon",
+    "resumoLocal": "Talassocracia ibérica que controlou Catalunha, Valência, Baleares, Sardenha, Sicília e Nápoles.",
+    "anoInicio": 921,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      -1.019,
+      39.929
+    ]
+  },
+  {
+    "nome": "Cidades-Estado Gregas",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Grécia_Antiga",
+    "wikiSlugEn": "Ancient_Greece",
+    "resumoLocal": "Pólis gregas (Atenas, Esparta, Corinto, Siracusa) e colônias que espalharam filosofia, comércio e marinha pelo Mediterrâneo.",
+    "anoInicio": -1100,
+    "anoFim": -241,
+    "anoDestaque": -500,
+    "coordenadas": [
+      21.618,
+      39.23
+    ]
+  },
+  {
+    "nome": "Ilírios",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Ilírios",
+    "wikiSlugEn": "Illyrians",
+    "resumoLocal": "Tribos e reinos da costa oriental do Mar Adriático, célebres pela navegação e pirataria antiga.",
+    "anoInicio": -1650,
+    "anoFim": -351,
+    "anoDestaque": -1000,
+    "coordenadas": [
+      18.293,
+      43.529
+    ]
+  },
+  {
+    "nome": "Povos Celtas (Gália e Europa)",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Celtas",
+    "wikiSlugEn": "Celts",
+    "resumoLocal": "Conjunto de povos indo-europeus da Europa Ocidental e Central, ligados à cultura de La Tène.",
+    "anoInicio": -350,
+    "anoFim": -31,
+    "anoDestaque": -200,
+    "coordenadas": [
+      -1.12,
+      51.514
+    ]
+  },
+  {
+    "nome": "English territory",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "English_territory",
+    "wikiSlugEn": "English_territory",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (English territory).",
+    "anoInicio": 1261,
+    "anoFim": 1452,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      -1.12,
+      51.514
+    ]
+  },
+  {
+    "nome": "Búlgaros",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Protobúlgaros",
+    "wikiSlugEn": "Bulgars",
+    "resumoLocal": "Povo seminômade fundador do Primeiro Império Búlgaro.",
+    "anoInicio": 541,
+    "anoFim": 920,
+    "anoDestaque": 700,
+    "coordenadas": [
+      33.873,
+      46.601
+    ]
+  },
+  {
+    "nome": "Cultura Lusaciana",
+    "tipo": "territorio",
+    "cor": "#78716c",
+    "wikiSlug": "Cultura_lusaciana",
+    "wikiSlugEn": "Lusatian_culture",
+    "resumoLocal": "Cultura da Idade do Bronze e Ferro na Europa Central.",
+    "anoInicio": -800,
+    "anoFim": -581,
+    "anoDestaque": -700,
+    "coordenadas": [
+      18.55,
+      52.026
+    ]
+  },
+  {
+    "nome": "Reino da Capadócia",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Capadócia",
+    "wikiSlugEn": "Cappadocia",
+    "resumoLocal": "Reino interior da Anatólia central, encruzilhada entre o mundo helenístico, persa e romano.",
+    "anoInicio": -350,
+    "anoFim": -241,
+    "anoDestaque": -323,
+    "coordenadas": [
+      35.155,
+      40.265
+    ]
+  },
+  {
+    "nome": "Reino de Macúria",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Macúria",
+    "wikiSlugEn": "Makuria",
+    "resumoLocal": "Reino núbio medieval que manteve o tratado de paz (Baqt) com o Egito por séculos.",
+    "anoInicio": 461,
+    "anoFim": 1260,
+    "anoDestaque": 800,
+    "coordenadas": [
+      32.573,
+      22.661
+    ]
+  },
+  {
+    "nome": "Reino da Prússia",
+    "tipo": "territorio",
+    "cor": "#334155",
+    "wikiSlug": "Reino_da_Prússia",
+    "wikiSlugEn": "Kingdom_of_Prussia",
+    "resumoLocal": "Potência militar alemã protagonista no século XIX.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      16.395,
+      51.42
+    ]
+  },
+  {
+    "nome": "Cultura Campaniforme",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Cultura_campaniforme",
+    "wikiSlugEn": "Bell_Beaker_culture",
+    "resumoLocal": "Rede cultural da Idade do Cobre e Bronze Inicial que conectou Portugal, Ibéria e Europa Ocidental.",
+    "anoInicio": -2400,
+    "anoFim": -1651,
+    "anoDestaque": -2000,
+    "coordenadas": [
+      -2.09,
+      51.827
+    ]
+  },
+  {
+    "nome": "Hejaz (Arábia Ocidental)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Hejaz",
+    "wikiSlugEn": "Hejaz",
+    "resumoLocal": "Região costeira do Mar Vermelho com as cidades sagradas de Meca e Medina.",
+    "anoInicio": 541,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      38.185,
+      25.425
+    ]
+  },
+  {
+    "nome": "Culturas da Idade do Ferro (Europa Oriental)",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Idade_do_Ferro",
+    "wikiSlugEn": "Iron_Age_Europe",
+    "resumoLocal": "Comunidades da Idade do Ferro na Europa Centro-Oriental.",
+    "anoInicio": -580,
+    "anoFim": 250,
+    "anoDestaque": -500,
+    "coordenadas": [
+      21.044,
+      50.896
+    ]
+  },
+  {
+    "nome": "Média Atropatene",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Atropatene",
+    "wikiSlugEn": "Atropatene",
+    "resumoLocal": "Reino iraniano no atual Azerbaijão, preservado após a conquista de Alexandre.",
+    "anoInicio": -350,
+    "anoFim": -241,
+    "anoDestaque": -323,
+    "coordenadas": [
+      46.322,
+      38.074
+    ]
+  },
+  {
+    "nome": "Bulgária",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Bulgária",
+    "wikiSlugEn": "Bulgaria",
+    "resumoLocal": "Estado búlgaro nos Balcãs, com litoral no Mar Negro e histórica rivalidade com Bizâncio e os otomanos.",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      24.982,
+      42.029
+    ]
+  },
+  {
+    "nome": "Reino da Frígia",
+    "tipo": "territorio",
+    "cor": "#c2410c",
+    "wikiSlug": "Frígia",
+    "wikiSlugEn": "Phrygia",
+    "resumoLocal": "Reino anatólio da Idade do Ferro centrado em Górdio, famoso na lenda do rei Midas.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      29.571,
+      39.528
+    ]
+  },
+  {
+    "nome": "Other Rus Principalities",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Other_Rus_Principalities",
+    "wikiSlugEn": "Other_Rus_Principalities",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Other Rus Principalities).",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      31.214,
+      51.54
+    ]
+  },
+  {
+    "nome": "Búlgaros do Danúbio",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Primeiro_Império_Búlgaro",
+    "wikiSlugEn": "First_Bulgarian_Empire",
+    "resumoLocal": "Canato búlgaro estabelecido ao sul do Danúbio no século VII.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      26.628,
+      45.661
+    ]
+  },
+  {
+    "nome": "Império Safávida (Pérsia)",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Império_Safávida",
+    "wikiSlugEn": "Safavid_Iran",
+    "resumoLocal": "Dinastia persa da Idade Moderna, grande rival oriental do Império Otomano.",
+    "anoInicio": 1516,
+    "anoFim": 1788,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      50.759,
+      32.233
+    ]
+  },
+  {
+    "nome": "Império Britânico (Reino Unido)",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Império_Britânico",
+    "wikiSlugEn": "United_Kingdom_of_Great_Britain_and_Ireland",
+    "resumoLocal": "Potência naval que controlou Gibraltar, Malta, Chipre e o Canal de Suez no Mediterrâneo.",
+    "anoInicio": 1789,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      -1.12,
+      51.514
+    ]
+  },
+  {
+    "nome": "Império Assírio",
+    "tipo": "territorio",
+    "cor": "#7f1d1d",
+    "wikiSlug": "Assíria",
+    "wikiSlugEn": "Assyria",
+    "resumoLocal": "Potência militar mesopotâmica que dominou do Crescente Fértil ao Levante e ao Egito.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      43.286,
+      35.767
+    ]
+  },
+  {
+    "nome": "Reinos Mauros (Berberes)",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Mauros",
+    "wikiSlugEn": "Mauri",
+    "resumoLocal": "Reinos romano-berberes da Mauritânia na Antiguidade Tardia.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      -3.291,
+      33.618
+    ]
+  },
+  {
+    "nome": "White Horde",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "White_Horde",
+    "wikiSlugEn": "White_Horde",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (White Horde).",
+    "anoInicio": 1361,
+    "anoFim": 1515,
+    "anoDestaque": 1400,
+    "coordenadas": [
+      50.742,
+      50.055
+    ]
+  },
+  {
+    "nome": "Tchecoslováquia",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Checoslováquia",
+    "wikiSlugEn": "Czechoslovakia",
+    "resumoLocal": "República formada em 1918 após a queda do Império Austro-Húngaro.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      15.831,
+      49.475
+    ]
+  },
+  {
+    "nome": "Inglaterra e Irlanda",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Reino_da_Inglaterra",
+    "wikiSlugEn": "Kingdom_of_England",
+    "resumoLocal": "Coroa inglesa nos séculos XVI–XVII.",
+    "anoInicio": 1516,
+    "anoFim": 1788,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      -1.12,
+      51.514
+    ]
+  },
+  {
+    "nome": "Reino da Inglaterra",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Reino_da_Inglaterra",
+    "wikiSlugEn": "Kingdom_of_England",
+    "resumoLocal": "Monarquia inglesa com atuação nas Cruzadas e no comércio europeu.",
+    "anoInicio": 921,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      -1.12,
+      51.514
+    ]
+  },
+  {
+    "nome": "Reino de Ouarsenis",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Berberes",
+    "wikiSlugEn": "Kingdom_of_the_Ouarsenis",
+    "resumoLocal": "Principado romano-berbere no Norte da África.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      1.496,
+      34.367
+    ]
+  },
+  {
+    "nome": "Reino Nabateu (Petra)",
+    "tipo": "territorio",
+    "cor": "#c2410c",
+    "wikiSlug": "Reino_Nabateu",
+    "wikiSlugEn": "Nabataean_Kingdom",
+    "resumoLocal": "Reino árabe das caravanas sediado em Petra, controlador do comércio de incenso e especiarias.",
+    "anoInicio": -310,
+    "anoFim": 250,
+    "anoDestaque": -300,
+    "coordenadas": [
+      36.393,
+      28.454
+    ]
+  },
+  {
+    "nome": "Principados Lombardos",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Lombardos",
+    "wikiSlugEn": "Lombards",
+    "resumoLocal": "Ducados lombardos na Península Itálica (Pávia, Spoleto e Benevento).",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      9.572,
+      45.299
+    ]
+  },
+  {
+    "nome": "Reino da Macedônia e Liga Helênica",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Reino_da_Macedônia",
+    "wikiSlugEn": "Macedonia_(ancient_kingdom)",
+    "resumoLocal": "Monarquia macedônica sucessora de Filipe II e Alexandre que liderou a Grécia helenística.",
+    "anoInicio": -240,
+    "anoFim": -141,
+    "anoDestaque": -200,
+    "coordenadas": [
+      21.618,
+      39.23
+    ]
+  },
+  {
+    "nome": "Cultura de Milograd",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Idade_do_Ferro",
+    "wikiSlugEn": "Milograd_culture",
+    "resumoLocal": "Cultura da Idade do Ferro no leste europeu.",
+    "anoInicio": -800,
+    "anoFim": 250,
+    "anoDestaque": -700,
+    "coordenadas": [
+      25.614,
+      52.225
+    ]
+  },
+  {
+    "nome": "Tunísia",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Tunísia",
+    "wikiSlugEn": "Tunisia",
+    "resumoLocal": "Território histórico de Cartago e Ifríquia no Mediterrâneo Central.",
+    "anoInicio": 1911,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      8.937,
+      33.722
+    ]
+  },
+  {
+    "nome": "Reino da Grécia",
+    "tipo": "territorio",
+    "cor": "#0ea5e9",
+    "wikiSlug": "Reino_da_Grécia",
+    "wikiSlugEn": "Kingdom_of_Greece",
+    "resumoLocal": "Estado grego moderno independente do Império Otomano desde 1830.",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      21.568,
+      39.273
+    ]
+  },
+  {
+    "nome": "Burgúndios",
+    "tipo": "territorio",
+    "cor": "#7e22ce",
+    "wikiSlug": "Burgúndios",
+    "wikiSlugEn": "Burgundians",
+    "resumoLocal": "Povo germânico estabelecido no vale do Ródano.",
+    "anoInicio": 361,
+    "anoFim": 540,
+    "anoDestaque": 500,
+    "coordenadas": [
+      6.035,
+      46.118
+    ]
+  },
+  {
+    "nome": "Sudão Anglo-Egípcio",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Sudão_Anglo-Egípcio",
+    "wikiSlugEn": "Anglo-Egyptian_Sudan",
+    "resumoLocal": "Condomínio britânico-egípcio no vale do Nilo.",
+    "anoInicio": 1911,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      28.532,
+      21.407
+    ]
+  },
+  {
+    "nome": "Reinos de Israel e Judá",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Reino_de_Israel",
+    "wikiSlugEn": "Kingdom_of_Israel_(united_monarchy)",
+    "resumoLocal": "Reinos hebreus da Idade do Ferro no Levante meridional, centrados em Jerusalém e Samaria.",
+    "anoInicio": -1100,
+    "anoFim": -581,
+    "anoDestaque": -1000,
+    "coordenadas": [
+      35.969,
+      32.692
+    ]
+  },
+  {
+    "nome": "Reino da Dácia",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Dácia",
+    "wikiSlugEn": "Dacia",
+    "resumoLocal": "Reino dos dácios nos Cárpatos e norte do Danúbio (Romênia), conquistado por Trajano em 106 d.C.",
+    "anoInicio": -30,
+    "anoFim": 250,
+    "anoDestaque": -1,
+    "coordenadas": [
+      24.267,
+      45.849
+    ]
+  },
+  {
+    "nome": "Azerbaijan",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Azerbaijan",
+    "wikiSlugEn": "Azerbaijan",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Azerbaijan).",
+    "anoInicio": 1911,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      46.592,
+      40.098
+    ]
+  },
+  {
+    "nome": "Neustria",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Neustria",
+    "wikiSlugEn": "Neustria",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Neustria).",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      0.322,
+      49.017
+    ]
+  },
+  {
+    "nome": "Reino de Lisímaco",
+    "tipo": "territorio",
+    "cor": "#4338ca",
+    "wikiSlug": "Lisímaco",
+    "wikiSlugEn": "Lysimachus",
+    "resumoLocal": "Reino helenístico da Trácia e Ásia Menor ocidental fundado pelo diádoco Lisímaco.",
+    "anoInicio": -310,
+    "anoFim": -241,
+    "anoDestaque": -300,
+    "coordenadas": [
+      26.4,
+      42.81
+    ]
+  },
+  {
+    "nome": "Macedônia de Cassandro",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Cassandro",
+    "wikiSlugEn": "Cassander",
+    "resumoLocal": "Domínio macedônio na Grécia governado por Cassandro após a fragmentação do império de Alexandre.",
+    "anoInicio": -310,
+    "anoFim": -241,
+    "anoDestaque": -300,
+    "coordenadas": [
+      21.005,
+      40.448
+    ]
+  },
+  {
+    "nome": "Reino do Aurès",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Aurès",
+    "wikiSlugEn": "Kingdom_of_the_Aurès",
+    "resumoLocal": "Reino berbere montanhês na Argélia que resistiu a vândalos, bizantinos e omíadas.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      6.031,
+      34.766
+    ]
+  },
+  {
+    "nome": "Principality of Kyiv",
+    "tipo": "territorio",
+    "cor": "#06b6d4",
+    "wikiSlug": "Principality_of_Kyiv",
+    "wikiSlugEn": "Principality_of_Kyiv",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Principality of Kyiv).",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      29.8,
+      50.043
+    ]
+  },
+  {
+    "nome": "Império Babilônico",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Babilônia",
+    "wikiSlugEn": "Babylonia",
+    "resumoLocal": "Grande civilização da Mesopotâmia célebre por Hamurabi, Nabucodonosor e astronomia avançada.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      46.676,
+      32.79
+    ]
+  },
+  {
+    "nome": "Volga Bulgars",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Volga_Bulgars",
+    "wikiSlugEn": "Volga_Bulgars",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Volga Bulgars).",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      47.214,
+      52.299
+    ]
+  },
+  {
+    "nome": "Maan",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Maan",
+    "wikiSlugEn": "Maan",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Maan).",
+    "anoInicio": -240,
+    "anoFim": -31,
+    "anoDestaque": -200,
+    "coordenadas": [
+      39.746,
+      23.336
+    ]
+  },
+  {
+    "nome": "Reino de Leão",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Reino_de_Leão",
+    "wikiSlugEn": "Kingdom_of_León",
+    "resumoLocal": "Reino cristão do noroeste ibérico do qual se destacou o Condado Portucalense.",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      -6.787,
+      42.099
+    ]
+  },
+  {
+    "nome": "Sudão",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Sudão",
+    "wikiSlugEn": "Sudan",
+    "resumoLocal": "Território do alto Nilo ao sul do Egito.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      30.989,
+      21.407
+    ]
+  },
+  {
+    "nome": "Reino Suevo (Galaécia)",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Reino_Suevo",
+    "wikiSlugEn": "Kingdom_of_the_Suebi",
+    "resumoLocal": "Primeiro reino germânico medieval da Europa, sediado em Braga (norte de Portugal e Galiza).",
+    "anoInicio": 461,
+    "anoFim": 540,
+    "anoDestaque": 500,
+    "coordenadas": [
+      -7.08,
+      41.675
+    ]
+  },
+  {
+    "nome": "Comunidades Ibaditas (Magrebe)",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Ibadismo",
+    "wikiSlugEn": "Ibadi_Islam",
+    "resumoLocal": "Comunidades ibaditas dos oásis do Magrebe.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      0.021,
+      31.599
+    ]
+  },
+  {
+    "nome": "Confederação Barguata",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Barguatas",
+    "wikiSlugEn": "Barghawata",
+    "resumoLocal": "Confederação berbere independente na costa atlântica do Marrocos.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      -7.25,
+      32.339
+    ]
+  },
+  {
+    "nome": "Rio do Ouro (Saara Espanhol)",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Saara_Espanhol",
+    "wikiSlugEn": "Río_de_Oro",
+    "resumoLocal": "Colônia espanhola no litoral atlântico do Saara.",
+    "anoInicio": 1911,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      -13.503,
+      23.45
+    ]
+  },
+  {
+    "nome": "Sérvia",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Sérvia",
+    "wikiSlugEn": "Serbia",
+    "resumoLocal": "Reino medieval e Estado balcânico moderno.",
+    "anoInicio": 921,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      21.451,
+      43.035
+    ]
+  },
+  {
+    "nome": "Hail",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Hail",
+    "wikiSlugEn": "Hail",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Hail).",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      41.043,
+      26.364
+    ]
+  },
+  {
+    "nome": "Áustria",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Áustria",
+    "wikiSlugEn": "Austria",
+    "resumoLocal": "República da Áustria formada após o desmembramento do Império Austro-Húngaro.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      14.723,
+      47.669
+    ]
+  },
+  {
+    "nome": "Condado de Toulouse (Occitânia)",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Condado_de_Toulouse",
+    "wikiSlugEn": "County_of_Toulouse",
+    "resumoLocal": "Principado occitano do sul da França e litoral mediterrâneo (Languedoc).",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      2.27,
+      43.945
+    ]
+  },
+  {
+    "nome": "Grécia Micênica (Aqueus)",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Civilização_micênica",
+    "wikiSlugEn": "Mycenaean_Greece",
+    "resumoLocal": "Primeira civilização grega da Idade do Bronze, centrada em Micenas, Pilos, Tirinto e Tebas.",
+    "anoInicio": -1650,
+    "anoFim": -1101,
+    "anoDestaque": -1200,
+    "coordenadas": [
+      23.036,
+      38.425
+    ]
+  },
+  {
+    "nome": "Reino do Bósforo (Crimeia)",
+    "tipo": "territorio",
+    "cor": "#0369a1",
+    "wikiSlug": "Reino_do_Bósforo",
+    "wikiSlugEn": "Bosporan_Kingdom",
+    "resumoLocal": "Reino greco-cita na Crimeia, grande exportador de trigo para Atenas e o Mediterrâneo.",
+    "anoInicio": -350,
+    "anoFim": 250,
+    "anoDestaque": -323,
+    "coordenadas": [
+      39.045,
+      46.728
+    ]
+  },
+  {
+    "nome": "Reino da Sicília",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Reino_da_Sicília",
+    "wikiSlugEn": "Kingdom_of_Sicily",
+    "resumoLocal": "Reino insular multicultural (normando, suábio, aragonês) no coração geográfico do Mediterrâneo.",
+    "anoInicio": 1261,
+    "anoFim": 1788,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      15.861,
+      40.295
+    ]
+  },
+  {
+    "nome": "Reino das Duas Sicílias",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Reino_das_Duas_Sicílias",
+    "wikiSlugEn": "Kingdom_of_the_Two_Sicilies",
+    "resumoLocal": "Maior Estado italiano pré-unificação, reunindo Nápoles e a ilha da Sicília.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      15.861,
+      40.295
+    ]
+  },
+  {
+    "nome": "Reino da Baviera",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Reino_da_Baviera",
+    "wikiSlugEn": "Kingdom_of_Bavaria",
+    "resumoLocal": "Estado alemão meridional.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      11.733,
+      48.908
+    ]
+  },
+  {
+    "nome": "Reino de Portugal",
+    "tipo": "territorio",
+    "cor": "#1d4ed8",
+    "wikiSlug": "Reino_de_Portugal",
+    "wikiSlugEn": "Kingdom_of_Portugal",
+    "resumoLocal": "Nação ibérica fundada em 1143, pioneira nas navegações atlânticas, na cartografia e na rota marítima para a Índia.",
+    "anoInicio": 1161,
+    "anoFim": 1922,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      -8.24,
+      39.561
+    ]
+  },
+  {
+    "nome": "Reino de Nobácia",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Nobácia",
+    "wikiSlugEn": "Nobatia",
+    "resumoLocal": "Reino cristão núbio ao sul do Egito.",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      32.103,
+      22.612
+    ]
+  },
+  {
+    "nome": "Polanes",
+    "tipo": "territorio",
+    "cor": "#84cc16",
+    "wikiSlug": "Polanes",
+    "wikiSlugEn": "Polanes",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Polanes).",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      18.748,
+      51.488
+    ]
+  },
+  {
+    "nome": "Beilicato de Túnis",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "História_da_Tunísia",
+    "wikiSlugEn": "Beylik_of_Tunis",
+    "resumoLocal": "Província autônoma otomana no Mediterrâneo Central.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      9.616,
+      35.005
+    ]
+  },
+  {
+    "nome": "Turingians",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Turingians",
+    "wikiSlugEn": "Turingians",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Turingians).",
+    "anoInicio": 461,
+    "anoFim": 540,
+    "anoDestaque": 500,
+    "coordenadas": [
+      9.412,
+      50.237
+    ]
+  },
+  {
+    "nome": "Império Elamita",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Elão",
+    "wikiSlugEn": "Elam",
+    "resumoLocal": "Antiga civilização no sudoeste do Irã, vizinha e rival da Suméria, Babilônia e Assíria.",
+    "anoInicio": -7000,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      50.615,
+      30.349
+    ]
+  },
+  {
+    "nome": "Reino da Sicília (Hohenstaufen)",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Reino_da_Sicília",
+    "wikiSlugEn": "Kingdom_of_Sicily",
+    "resumoLocal": "Reino do sul da Itália e Sicília sob Frederico II, centro intelectual e naval do Mediterrâneo.",
+    "anoInicio": 1161,
+    "anoFim": 1260,
+    "anoDestaque": 1200,
+    "coordenadas": [
+      16.145,
+      39.898
+    ]
+  },
+  {
+    "nome": "Cultura de Stentinello",
+    "tipo": "territorio",
+    "cor": "#b4784c",
+    "wikiSlug": "Sicília",
+    "wikiSlugEn": "Stentinello_culture",
+    "resumoLocal": "Cultura neolítica do sul da Itália e Sicília ligada às redes marítimas da obsidiana.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      15.862,
+      40.206
+    ]
+  },
+  {
+    "nome": "Principado da Sérvia (Ráscia)",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Ráscia",
+    "wikiSlugEn": "Grand_Principality_of_Serbia",
+    "resumoLocal": "Núcleo medieval do Estado sérvio nos Balcãs.",
+    "anoInicio": 1261,
+    "anoFim": 1360,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      19.417,
+      43.141
+    ]
+  },
+  {
+    "nome": "Reino da Bósnia",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Reino_da_Bósnia",
+    "wikiSlugEn": "Kingdom_of_Bosnia",
+    "resumoLocal": "Estado balcânico medieval entre a Croácia, a Sérvia e o Adriático.",
+    "anoInicio": 1361,
+    "anoFim": 1452,
+    "anoDestaque": 1400,
+    "coordenadas": [
+      19.417,
+      43.141
+    ]
+  },
+  {
+    "nome": "Saara Espanhol",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Saara_Espanhol",
+    "wikiSlugEn": "Spanish_Sahara",
+    "resumoLocal": "Território colonial espanhol na costa atlântica do Saara.",
+    "anoInicio": 1911,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      -11.275,
+      26.432
+    ]
+  },
+  {
+    "nome": "Western Gokturk Khaganate",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Western_Gokturk_Khaganate",
+    "wikiSlugEn": "Western_Gokturk_Khaganate",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Western Gokturk Khaganate).",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      49.369,
+      47.075
+    ]
+  },
+  {
+    "nome": "Numídia Oriental (Massinissa)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Massinissa",
+    "wikiSlugEn": "Masinissa",
+    "resumoLocal": "Reino númida aliado decisivo de Roma contra Cartago na Batalha de Zama.",
+    "anoInicio": -240,
+    "anoFim": -141,
+    "anoDestaque": -200,
+    "coordenadas": [
+      6.988,
+      34.736
+    ]
+  },
+  {
+    "nome": "Cantia",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Cantia",
+    "wikiSlugEn": "Cantia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Cantia).",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      -0.725,
+      51.857
+    ]
+  },
+  {
+    "nome": "Boihaenum",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Boihaenum",
+    "wikiSlugEn": "Boihaenum",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Boihaenum).",
+    "anoInicio": -30,
+    "anoFim": 250,
+    "anoDestaque": -1,
+    "coordenadas": [
+      17.694,
+      48.725
+    ]
+  },
+  {
+    "nome": "Reino das Astúrias",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Reino_das_Astúrias",
+    "wikiSlugEn": "Kingdom_of_Asturias",
+    "resumoLocal": "Primeiro reino cristão do norte ibérico após 711, ponto de partida da Reconquista.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -5.566,
+      43.073
+    ]
+  },
+  {
+    "nome": "Borgonha",
+    "tipo": "territorio",
+    "cor": "#7e22ce",
+    "wikiSlug": "Reino_da_Borgonha",
+    "wikiSlugEn": "Kingdom_of_Burgundy",
+    "resumoLocal": "Reino e ducado histórico no vale do Ródano.",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      6.808,
+      45.942
+    ]
+  },
+  {
+    "nome": "Reino da Geórgia",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Reino_da_Geórgia",
+    "wikiSlugEn": "Kingdom_of_Georgia",
+    "resumoLocal": "Reino caucasiano medieval.",
+    "anoInicio": 641,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      43.701,
+      42.362
+    ]
+  },
+  {
+    "nome": "Reino de Méroe",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Méroe",
+    "wikiSlugEn": "Meroë",
+    "resumoLocal": "Centro real cuxita no Sudão antigo, famoso pelas pirâmides núbias e metalurgia do ferro.",
+    "anoInicio": -580,
+    "anoFim": 460,
+    "anoDestaque": -500,
+    "coordenadas": [
+      32.121,
+      22.106
+    ]
+  },
+  {
+    "nome": "Blêmios (Deserto Oriental)",
+    "tipo": "territorio",
+    "cor": "#92400e",
+    "wikiSlug": "Blêmios",
+    "wikiSlugEn": "Blemmyes",
+    "resumoLocal": "Povo nômade núbio entre o Alto Egito e o Mar Vermelho.",
+    "anoInicio": -580,
+    "anoFim": 755,
+    "anoDestaque": -500,
+    "coordenadas": [
+      34.883,
+      22.661
+    ]
+  },
+  {
+    "nome": "Principado da Valáquia",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Valáquia",
+    "wikiSlugEn": "Wallachia",
+    "resumoLocal": "Principado romeno ao norte do Danúbio, fronteira da cristandade frente aos otomanos.",
+    "anoInicio": 1361,
+    "anoFim": 1452,
+    "anoDestaque": 1400,
+    "coordenadas": [
+      25.411,
+      44.936
+    ]
+  },
+  {
+    "nome": "French Equatorial Africa",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "French_Equatorial_Africa",
+    "wikiSlugEn": "French_Equatorial_Africa",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (French Equatorial Africa).",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      16.752,
+      22.193
+    ]
+  },
+  {
+    "nome": "Habsburg Netherlands",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Habsburg_Netherlands",
+    "wikiSlugEn": "Habsburg_Netherlands",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Habsburg Netherlands).",
+    "anoInicio": 1516,
+    "anoFim": 1660,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      4.392,
+      51.185
+    ]
+  },
+  {
+    "nome": "Reinos Hurritas / Mitani",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Mitani",
+    "wikiSlugEn": "Mitanni",
+    "resumoLocal": "Confederação hurrita no norte da Mesopotâmia e Síria, renomada pela cavalaria de carros de guerra.",
+    "anoInicio": -7000,
+    "anoFim": -1651,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      43.708,
+      37.175
+    ]
+  },
+  {
+    "nome": "Canaã (Cidades Cananeias)",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Canaã",
+    "wikiSlugEn": "Canaan",
+    "resumoLocal": "Rede de cidades-estado costeiras e comerciais do Levante, precursoras diretas dos fenícios.",
+    "anoInicio": -2400,
+    "anoFim": -1651,
+    "anoDestaque": -2000,
+    "coordenadas": [
+      35.806,
+      32.472
+    ]
+  },
+  {
+    "nome": "Reino da Lídia",
+    "tipo": "territorio",
+    "cor": "#eab308",
+    "wikiSlug": "Lídia",
+    "wikiSlugEn": "Lydia",
+    "resumoLocal": "Reino anatólio sediado em Sardes, inventor das primeiras moedas cunhadas da história.",
+    "anoInicio": -800,
+    "anoFim": -581,
+    "anoDestaque": -700,
+    "coordenadas": [
+      28.668,
+      38.45
+    ]
+  },
+  {
+    "nome": "Reino da Sardenha",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Reino_da_Sardenha",
+    "wikiSlugEn": "Kingdom_of_Sardinia",
+    "resumoLocal": "Reino mediterrâneo da Sardenha e Piemonte.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      7.859,
+      45.035
+    ]
+  },
+  {
+    "nome": "Mercia",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Mercia",
+    "wikiSlugEn": "Mercia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mercia).",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -1.797,
+      51.512
+    ]
+  },
+  {
+    "nome": "Severians",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Severians",
+    "wikiSlugEn": "Severians",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Severians).",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      31.414,
+      50.328
+    ]
+  },
+  {
+    "nome": "Albânia Caucasiana",
+    "tipo": "territorio",
+    "cor": "#0891b2",
+    "wikiSlug": "Albânia_Caucasiana",
+    "wikiSlugEn": "Caucasian_Albania",
+    "resumoLocal": "Antigo reino caucasiano entre a Armênia e o Mar Cáspio.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      47.148,
+      41.164
+    ]
+  },
+  {
+    "nome": "Culturas Neolíticas/Ferro do Leste",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Idade_do_Ferro",
+    "wikiSlugEn": "Iron_Age_Europe",
+    "resumoLocal": "Comunidades agrícolas da Europa Oriental.",
+    "anoInicio": -580,
+    "anoFim": 250,
+    "anoDestaque": -500,
+    "coordenadas": [
+      33.684,
+      51.796
+    ]
+  },
+  {
+    "nome": "Reino de Jerusalém (Estados Cruzados)",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Reino_de_Jerusalém",
+    "wikiSlugEn": "Kingdom_of_Jerusalem",
+    "resumoLocal": "Estados latinos fundados no Levante após a Primeira Cruzada (1099): Jerusalém, Antioquia, Trípoli e Edessa.",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      35.967,
+      33.558
+    ]
+  },
+  {
+    "nome": "Luxemburgo",
+    "tipo": "territorio",
+    "cor": "#38bdf8",
+    "wikiSlug": "Luxemburgo",
+    "wikiSlugEn": "Luxembourg",
+    "resumoLocal": "Ducado europeu entre França e Alemanha.",
+    "anoInicio": 1661,
+    "anoFim": 1922,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      4.142,
+      50.494
+    ]
+  },
+  {
+    "nome": "Reino Odrísio da Trácia",
+    "tipo": "territorio",
+    "cor": "#6d28d9",
+    "wikiSlug": "Reino_Odrísio",
+    "wikiSlugEn": "Odrysian_kingdom",
+    "resumoLocal": "União das tribos trácias sob um poderoso reino aliado e rival de Atenas e da Macedônia.",
+    "anoInicio": -30,
+    "anoFim": 50,
+    "anoDestaque": -1,
+    "coordenadas": [
+      26.308,
+      41.673
+    ]
+  },
+  {
+    "nome": "Anglo-Saxons",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Anglo-Saxons",
+    "wikiSlugEn": "Anglo-Saxons",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Anglo-Saxons).",
+    "anoInicio": 461,
+    "anoFim": 540,
+    "anoDestaque": 500,
+    "coordenadas": [
+      -0.529,
+      51.822
+    ]
+  },
+  {
+    "nome": "Reino de Nápoles",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Reino_de_Nápoles",
+    "wikiSlugEn": "Kingdom_of_Naples",
+    "resumoLocal": "Reino do sul da Itália, eixo estratégico entre Aragão, Espanha e o Mediterrâneo Central.",
+    "anoInicio": 1516,
+    "anoFim": 1788,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      15.861,
+      40.295
+    ]
+  },
+  {
+    "nome": "Andronovo",
+    "tipo": "territorio",
+    "cor": "#84cc16",
+    "wikiSlug": "Andronovo",
+    "wikiSlugEn": "Andronovo",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Andronovo).",
+    "anoInicio": -2400,
+    "anoFim": -1651,
+    "anoDestaque": -2000,
+    "coordenadas": [
+      51.574,
+      49.837
+    ]
+  },
+  {
+    "nome": "Sabirs",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Sabirs",
+    "wikiSlugEn": "Sabirs",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Sabirs).",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      40.589,
+      45.453
+    ]
+  },
+  {
+    "nome": "Beilicato de Aidim",
+    "tipo": "territorio",
+    "cor": "#0369a1",
+    "wikiSlug": "Beilicatos_da_Anatólia",
+    "wikiSlugEn": "Aydinids",
+    "resumoLocal": "Principado marítimo turco na costa do Mar Egeu antes da unificação otomana.",
+    "anoInicio": 1361,
+    "anoFim": 1452,
+    "anoDestaque": 1400,
+    "coordenadas": [
+      28.874,
+      37.5
+    ]
+  },
+  {
+    "nome": "Tartessos (Sul Ibérico)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Tartessos",
+    "wikiSlugEn": "Tartessos",
+    "resumoLocal": "Rica civilização metalúrgica do sudoeste ibérico (Andaluzia e sul de Portugal), parceira comercial dos fenícios.",
+    "anoInicio": -1100,
+    "anoFim": -581,
+    "anoDestaque": -1000,
+    "coordenadas": [
+      -6.746,
+      37.355
+    ]
+  },
+  {
+    "nome": "Condado Normando da Sicília",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "Reino_da_Sicília",
+    "wikiSlugEn": "County_of_Sicily",
+    "resumoLocal": "Domínio normando na Sicília e sul da Itália, síntese única das culturas latina, bizantina e árabe.",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      16.458,
+      39.479
+    ]
+  },
+  {
+    "nome": "Saxões",
+    "tipo": "territorio",
+    "cor": "#475569",
+    "wikiSlug": "Saxões",
+    "wikiSlugEn": "Saxons",
+    "resumoLocal": "Confederação germânica do norte da Europa.",
+    "anoInicio": 461,
+    "anoFim": 755,
+    "anoDestaque": 500,
+    "coordenadas": [
+      7.379,
+      51.929
+    ]
+  },
+  {
+    "nome": "Cultura de La Almagra",
+    "tipo": "territorio",
+    "cor": "#a86b42",
+    "wikiSlug": "Pré-história_da_Península_Ibérica",
+    "wikiSlugEn": "Prehistoric_Iberia",
+    "resumoLocal": "Cultura neolítica da Andaluzia e sul ibérico marcada pela cerâmica polida vermelha.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      -4.292,
+      37.069
+    ]
+  },
+  {
+    "nome": "Período de Ubaid (Mesopotâmia)",
+    "tipo": "territorio",
+    "cor": "#b8860b",
+    "wikiSlug": "Período_de_Ubaid",
+    "wikiSlugEn": "Ubaid_period",
+    "resumoLocal": "Primeiras grandes aldeias irrigadas e templos monumentais da Mesopotâmia.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      44.9,
+      32.327
+    ]
+  },
+  {
+    "nome": "Tripolitânia (Líbia)",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Tripolitânia",
+    "wikiSlugEn": "Ottoman_Tripolitania",
+    "resumoLocal": "Região costeira líbia integrada ao Império Otomano até a guerra ítalo-turca de 1911.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      14.596,
+      31.418
+    ]
+  },
+  {
+    "nome": "Cultura de Amuq (Levante)",
+    "tipo": "territorio",
+    "cor": "#c88a4b",
+    "wikiSlug": "Levante_(geografia)",
+    "wikiSlugEn": "Amuq",
+    "resumoLocal": "Povoamentos neolíticos e calcolíticos no vale do Orontes, entre a Síria e a Anatólia.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      37.388,
+      36.148
+    ]
+  },
+  {
+    "nome": "Povos Bascos",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Bascos",
+    "wikiSlugEn": "Basques",
+    "resumoLocal": "Povo pré-indo-europeu dos Pireneus ocidentais.",
+    "anoInicio": 461,
+    "anoFim": 540,
+    "anoDestaque": 500,
+    "coordenadas": [
+      -2.857,
+      42.795
+    ]
+  },
+  {
+    "nome": "Celtic kingdoms",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Celtic_kingdoms",
+    "wikiSlugEn": "Celtic_kingdoms",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Celtic kingdoms).",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      -8.392,
+      52.232
+    ]
+  },
+  {
+    "nome": "Principado da Moldávia",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Principado_da_Moldávia",
+    "wikiSlugEn": "Moldavia",
+    "resumoLocal": "Principado medieval entre os Cárpatos e o Mar Negro.",
+    "anoInicio": 1361,
+    "anoFim": 1452,
+    "anoDestaque": 1400,
+    "coordenadas": [
+      28.785,
+      46.634
+    ]
+  },
+  {
+    "nome": "Czechs",
+    "tipo": "territorio",
+    "cor": "#f97316",
+    "wikiSlug": "Czechs",
+    "wikiSlugEn": "Czechs",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Czechs).",
+    "anoInicio": 641,
+    "anoFim": 920,
+    "anoDestaque": 700,
+    "coordenadas": [
+      14.464,
+      49.842
+    ]
+  },
+  {
+    "nome": "Reino de Cuxe (Núbia)",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Reino_de_Cuxe",
+    "wikiSlugEn": "Kingdom_of_Kush",
+    "resumoLocal": "Civilização núbia no alto Nilo que chegou a governar o Egito na 25ª Dinastia.",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      32.376,
+      22.209
+    ]
+  },
+  {
+    "nome": "White Russia",
+    "tipo": "territorio",
+    "cor": "#84cc16",
+    "wikiSlug": "White_Russia",
+    "wikiSlugEn": "White_Russia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (White Russia).",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      29.535,
+      52.145
+    ]
+  },
+  {
+    "nome": "Karasuk culture",
+    "tipo": "territorio",
+    "cor": "#06b6d4",
+    "wikiSlug": "Karasuk_culture",
+    "wikiSlugEn": "Karasuk_culture",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Karasuk culture).",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      51.408,
+      48.855
+    ]
+  },
+  {
+    "nome": "República de Veneza",
+    "tipo": "territorio",
+    "cor": "#e11d48",
+    "wikiSlug": "República_de_Veneza",
+    "wikiSlugEn": "Republic_of_Venice",
+    "resumoLocal": "Sereníssima república marítima que dominou o Adriático, Creta, Chipre e o comércio de especiarias com o Levante.",
+    "anoInicio": 921,
+    "anoFim": 1788,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      12.356,
+      45.934
+    ]
+  },
+  {
+    "nome": "Bósnia e Herzegovina",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Bósnia_e_Herzegovina",
+    "wikiSlugEn": "Bosnia_and_Herzegovina",
+    "resumoLocal": "Região balcânica disputada entre o Império Otomano e a Áustria-Hungria.",
+    "anoInicio": 1860,
+    "anoFim": 1910,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      18.062,
+      43.819
+    ]
+  },
+  {
+    "nome": "Cultura de Nacada (Pré-Dinástico)",
+    "tipo": "territorio",
+    "cor": "#d9a441",
+    "wikiSlug": "Cultura_de_Nacada",
+    "wikiSlugEn": "Naqada",
+    "resumoLocal": "Cultura pré-dinástica do Alto Egito que lançou as bases da unificação faraônica.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      32.507,
+      24.612
+    ]
+  },
+  {
+    "nome": "Cirenaica",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Cirenaica",
+    "wikiSlugEn": "Cyrenaica",
+    "resumoLocal": "Região grega no leste da Líbia centrada em Cirene, exportadora do valioso sílfio.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      21.43,
+      31.536
+    ]
+  },
+  {
+    "nome": "Cultura Masuriana Oriental",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Idade_do_Ferro",
+    "wikiSlugEn": "Iron_Age_Europe",
+    "resumoLocal": "Cultura regional do norte europeu.",
+    "anoInicio": -580,
+    "anoFim": 250,
+    "anoDestaque": -500,
+    "coordenadas": [
+      23.125,
+      52.348
+    ]
+  },
+  {
+    "nome": "Ducados Lombardos",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Lombardos",
+    "wikiSlugEn": "Lombards",
+    "resumoLocal": "Ducados lombardos do centro-sul da Itália, entre Bizâncio e o Império Carolíngio.",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      15.288,
+      41.153
+    ]
+  },
+  {
+    "nome": "Império Cartaginês (Inicial)",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Cartago",
+    "wikiSlugEn": "Ancient_Carthage",
+    "resumoLocal": "Colônia fenícia fundada em 814 a.C. na Tunísia que começava a liderar o Mediterrâneo Ocidental.",
+    "anoInicio": -800,
+    "anoFim": -581,
+    "anoDestaque": -700,
+    "coordenadas": [
+      9.351,
+      36.249
+    ]
+  },
+  {
+    "nome": "Suíça",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Suíça",
+    "wikiSlugEn": "Switzerland",
+    "resumoLocal": "Confederação alpina neutra.",
+    "anoInicio": 1789,
+    "anoFim": 1922,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.341,
+      46.776
+    ]
+  },
+  {
+    "nome": "Estados Papais",
+    "tipo": "territorio",
+    "cor": "#facc15",
+    "wikiSlug": "Estados_Papais",
+    "wikiSlugEn": "Papal_States",
+    "resumoLocal": "Domínio temporal do Papado em Roma e na Itália central (756–1870).",
+    "anoInicio": 756,
+    "anoFim": 1859,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      12.989,
+      43.176
+    ]
+  },
+  {
+    "nome": "Duchy of Swabia",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Duchy_of_Swabia",
+    "wikiSlugEn": "Duchy_of_Swabia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Duchy of Swabia).",
+    "anoInicio": 921,
+    "anoFim": 1060,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      8.587,
+      47.622
+    ]
+  },
+  {
+    "nome": "Reino da Judeia",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Judeia",
+    "wikiSlugEn": "Judea",
+    "resumoLocal": "Reino asmoneu e herodiano na região da Palestina, integrado posteriormente ao Império Romano.",
+    "anoInicio": -30,
+    "anoFim": 50,
+    "anoDestaque": -1,
+    "coordenadas": [
+      36.736,
+      31.808
+    ]
+  },
+  {
+    "nome": "Moravians",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Moravians",
+    "wikiSlugEn": "Moravians",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Moravians).",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      17.545,
+      49.228
+    ]
+  },
+  {
+    "nome": "Reino da Cólquida",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Cólquida",
+    "wikiSlugEn": "Colchis",
+    "resumoLocal": "Antigo reino na costa oriental do Mar Negro (Geórgia), célebre na mitologia pelo Velocino de Ouro.",
+    "anoInicio": -350,
+    "anoFim": -241,
+    "anoDestaque": -323,
+    "coordenadas": [
+      42.737,
+      41.125
+    ]
+  },
+  {
+    "nome": "Frisians",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Frisians",
+    "wikiSlugEn": "Frisians",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Frisians).",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      5.942,
+      52.124
+    ]
+  },
+  {
+    "nome": "Confederação Suíça",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Antiga_Confederação_Suíça",
+    "wikiSlugEn": "Old_Swiss_Confederacy",
+    "resumoLocal": "Confederação dos cantões suíços.",
+    "anoInicio": 1453,
+    "anoFim": 1788,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      8.372,
+      46.836
+    ]
+  },
+  {
+    "nome": "Cultura de Únětice",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Cultura_de_Unetice",
+    "wikiSlugEn": "Unetice_culture",
+    "resumoLocal": "Importante centro metalúrgico da Idade do Bronze na Europa Central.",
+    "anoInicio": -2400,
+    "anoFim": -1651,
+    "anoDestaque": -2000,
+    "coordenadas": [
+      11.013,
+      52.142
+    ]
+  },
+  {
+    "nome": "Nemay",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Nemay",
+    "wikiSlugEn": "Nemay",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Nemay).",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      26.076,
+      52.565
+    ]
+  },
+  {
+    "nome": "Boii",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Boii",
+    "wikiSlugEn": "Boii",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Boii).",
+    "anoInicio": -580,
+    "anoFim": -351,
+    "anoDestaque": -500,
+    "coordenadas": [
+      10.934,
+      44.512
+    ]
+  },
+  {
+    "nome": "Hunos",
+    "tipo": "territorio",
+    "cor": "#57534e",
+    "wikiSlug": "Hunos",
+    "wikiSlugEn": "Huns",
+    "resumoLocal": "Povos cavaleiros das estepes que avançaram sobre o Danúbio e o Mar Negro.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      46.54,
+      43.127
+    ]
+  },
+  {
+    "nome": "República de Florença",
+    "tipo": "territorio",
+    "cor": "#c026d3",
+    "wikiSlug": "República_de_Florença",
+    "wikiSlugEn": "Republic_of_Florence",
+    "resumoLocal": "Berço do Renascimento italiano e potência bancária sob a família Médici.",
+    "anoInicio": 1516,
+    "anoFim": 1660,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      11.228,
+      43.61
+    ]
+  },
+  {
+    "nome": "Bélgica",
+    "tipo": "territorio",
+    "cor": "#eab308",
+    "wikiSlug": "Bélgica",
+    "wikiSlugEn": "Belgium",
+    "resumoLocal": "Reino da Bélgica independente desde 1830.",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      4.812,
+      50.484
+    ]
+  },
+  {
+    "nome": "Reino da Dardânia",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Dardânia_(Europa)",
+    "wikiSlugEn": "Dardani",
+    "resumoLocal": "Reino balcânico ao norte da Macedônia, ponte estratégica entre o Adriático e o Danúbio.",
+    "anoInicio": -240,
+    "anoFim": -141,
+    "anoDestaque": -200,
+    "coordenadas": [
+      22.068,
+      42.394
+    ]
+  },
+  {
+    "nome": "Irlanda",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Irlanda",
+    "wikiSlugEn": "Irlanda",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Irlanda).",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -8.392,
+      52.232
+    ]
+  },
+  {
+    "nome": "Reino da Sardenha-Piemonte",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Reino_da_Sardenha",
+    "wikiSlugEn": "Kingdom_of_Sardinia",
+    "resumoLocal": "Monarquia da Casa de Saboia que unificou a Itália em 1861.",
+    "anoInicio": 1661,
+    "anoFim": 1788,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      7.333,
+      45.15
+    ]
+  },
+  {
+    "nome": "Cultura de Dimini (Tessália)",
+    "tipo": "territorio",
+    "cor": "#d49b54",
+    "wikiSlug": "Dimini",
+    "wikiSlugEn": "Dimini",
+    "resumoLocal": "Comunidades neolíticas fortificadas na Tessália, precursoras das sociedades do Egeu.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      22.138,
+      37.825
+    ]
+  },
+  {
+    "nome": "Reino Himiarita",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Reino_Himiarita",
+    "wikiSlugEn": "Himyarite_Kingdom",
+    "resumoLocal": "Reino do sul da Arábia ligado ao comércio marítimo do Mar Vermelho.",
+    "anoInicio": -30,
+    "anoFim": 540,
+    "anoDestaque": -1,
+    "coordenadas": [
+      40.29,
+      21.809
+    ]
+  },
+  {
+    "nome": "Povos Eslavos",
+    "tipo": "territorio",
+    "cor": "#4f46e5",
+    "wikiSlug": "Eslavos",
+    "wikiSlugEn": "Slavs",
+    "resumoLocal": "Expansão dos povos eslavos pela Europa Oriental e Balcãs.",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      14.52,
+      46.226
+    ]
+  },
+  {
+    "nome": "Reino Unido dos Países Baixos",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "Reino_Unido_dos_Países_Baixos",
+    "wikiSlugEn": "United_Kingdom_of_the_Netherlands",
+    "resumoLocal": "Reino formado após o Congresso de Viena (1815–1830).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      5.058,
+      51.85
+    ]
+  },
+  {
+    "nome": "Países Baixos",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "Países_Baixos",
+    "wikiSlugEn": "Netherlands",
+    "resumoLocal": "Potência marítima e comercial europeia.",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      5.058,
+      51.85
+    ]
+  },
+  {
+    "nome": "República Holandesa",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "República_das_Sete_Províncias_Unidas_dos_Países_Baixos",
+    "wikiSlugEn": "Dutch_Republic",
+    "resumoLocal": "Potência mercantil holandesa com presença naval no Mediterrâneo.",
+    "anoInicio": 1571,
+    "anoFim": 1788,
+    "anoDestaque": 1600,
+    "coordenadas": [
+      5.058,
+      51.85
+    ]
+  },
+  {
+    "nome": "Marrocos Espanhol",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Protetorado_Espanhol_de_Marrocos",
+    "wikiSlugEn": "Spanish_protectorate_in_Morocco",
+    "resumoLocal": "Protetorado espanhol no norte do Marrocos junto ao Estreito de Gibraltar.",
+    "anoInicio": 1911,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      -4.404,
+      34.792
+    ]
+  },
+  {
+    "nome": "Ducado de Saboia",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Ducado_de_Saboia",
+    "wikiSlugEn": "Duchy_of_Savoy",
+    "resumoLocal": "Estado alpino-mediterrâneo cuja dinastia liderou a unificação italiana (Risorgimento).",
+    "anoInicio": 1516,
+    "anoFim": 1660,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      7.354,
+      45.035
+    ]
+  },
+  {
+    "nome": "Reino de Navarra",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Reino_de_Navarra",
+    "wikiSlugEn": "Kingdom_of_Navarre",
+    "resumoLocal": "Antigo reino pirenaico entre a Península Ibérica e a França.",
+    "anoInicio": 921,
+    "anoFim": 1515,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      -1.662,
+      42.407
+    ]
+  },
+  {
+    "nome": "Cultura Ghassuliana (Levante)",
+    "tipo": "territorio",
+    "cor": "#d19c52",
+    "wikiSlug": "Calcolítico",
+    "wikiSlugEn": "Ghassulian",
+    "resumoLocal": "Sociedade calcolítica do Levante meridional, pioneira na metalurgia do cobre.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      35.852,
+      32.992
+    ]
+  },
+  {
+    "nome": "Cultura de La Tène (Celtas)",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Cultura_de_La_Tène",
+    "wikiSlugEn": "La_Tène_culture",
+    "resumoLocal": "Apogeu artístico e metalúrgico dos povos celtas da Idade do Ferro na Europa.",
+    "anoInicio": -800,
+    "anoFim": -581,
+    "anoDestaque": -700,
+    "coordenadas": [
+      3.323,
+      48.982
+    ]
+  },
+  {
+    "nome": "Civilização Etrusca",
+    "tipo": "territorio",
+    "cor": "#c2410c",
+    "wikiSlug": "Etruscos",
+    "wikiSlugEn": "Etruscan_civilization",
+    "resumoLocal": "Confederação de cidades na Toscana e Itália central que influenciou profundamente a fundação de Roma.",
+    "anoInicio": -580,
+    "anoFim": -351,
+    "anoDestaque": -500,
+    "coordenadas": [
+      11.462,
+      43.008
+    ]
+  },
+  {
+    "nome": "Reino de Hanôver",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Reino_de_Hanôver",
+    "wikiSlugEn": "Kingdom_of_Hanover",
+    "resumoLocal": "Estado do norte da Alemanha.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      9.7,
+      52.329
+    ]
+  },
+  {
+    "nome": "Croácia",
+    "tipo": "territorio",
+    "cor": "#2563eb",
+    "wikiSlug": "Reino_da_Croácia_(925–1102)",
+    "wikiSlugEn": "Kingdom_of_Croatia_(925–1102)",
+    "resumoLocal": "Reino da costa adriática entre Bizâncio, Veneza e Hungria.",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      15.875,
+      44.69
+    ]
+  },
+  {
+    "nome": "Gépidas",
+    "tipo": "territorio",
+    "cor": "#9a3412",
+    "wikiSlug": "Gépidas",
+    "wikiSlugEn": "Gepids",
+    "resumoLocal": "Reino germânico na bacia do Danúbio nos séculos V–VI.",
+    "anoInicio": 361,
+    "anoFim": 460,
+    "anoDestaque": 400,
+    "coordenadas": [
+      25.585,
+      50.42
+    ]
+  },
+  {
+    "nome": "Vêneto / Veneza",
+    "tipo": "territorio",
+    "cor": "#e11d48",
+    "wikiSlug": "República_de_Veneza",
+    "wikiSlugEn": "Republic_of_Venice",
+    "resumoLocal": "Território marítimo veneziano no alto Adriático.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      12.388,
+      45.902
+    ]
+  },
+  {
+    "nome": "Ducado de Milão",
+    "tipo": "territorio",
+    "cor": "#0284c7",
+    "wikiSlug": "Ducado_de_Milão",
+    "wikiSlugEn": "Duchy_of_Milan",
+    "resumoLocal": "Rico Estado do norte da Itália disputado entre França, Espanha e Áustria.",
+    "anoInicio": 1516,
+    "anoFim": 1788,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      8.993,
+      45.458
+    ]
+  },
+  {
+    "nome": "Cultura da Cerâmica Estriada",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Idade_do_Ferro",
+    "wikiSlugEn": "Brushed_Pottery_culture",
+    "resumoLocal": "Cultura da Idade do Ferro na Europa Oriental.",
+    "anoInicio": -580,
+    "anoFim": 250,
+    "anoDestaque": -500,
+    "coordenadas": [
+      26.471,
+      52.506
+    ]
+  },
+  {
+    "nome": "Albânia",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Albânia",
+    "wikiSlugEn": "Albania",
+    "resumoLocal": "Nação adriática independente do Império Otomano em 1912.",
+    "anoInicio": 1911,
+    "anoFim": 1922,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      20.076,
+      41.112
+    ]
+  },
+  {
+    "nome": "Emirado Nacérida de Granada",
+    "tipo": "territorio",
+    "cor": "#10b981",
+    "wikiSlug": "Reino_Nacérida_de_Granada",
+    "wikiSlugEn": "Emirate_of_Granada",
+    "resumoLocal": "Último reduto islâmico na Península Ibérica, famoso pelo palácio da Alhambra (até 1492).",
+    "anoInicio": 1261,
+    "anoFim": 1452,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      -4.521,
+      36.785
+    ]
+  },
+  {
+    "nome": "Mandato Britânico da Palestina",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Mandato_Britânico_da_Palestina",
+    "wikiSlugEn": "Mandatory_Palestine",
+    "resumoLocal": "Território do Levante administrado pelo Reino Unido após a partilha otomana.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      34.881,
+      31.311
+    ]
+  },
+  {
+    "nome": "Ducado de Benevento",
+    "tipo": "territorio",
+    "cor": "#c2410c",
+    "wikiSlug": "Ducado_de_Benevento",
+    "wikiSlugEn": "Duchy_of_Benevento",
+    "resumoLocal": "Principado lombardo mais duradouro do sul da Itália.",
+    "anoInicio": 921,
+    "anoFim": 1260,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      14.801,
+      40.966
+    ]
+  },
+  {
+    "nome": "Prussians",
+    "tipo": "territorio",
+    "cor": "#dc2626",
+    "wikiSlug": "Prussians",
+    "wikiSlugEn": "Prussians",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Prussians).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      13.613,
+      52.674
+    ]
+  },
+  {
+    "nome": "Grão-Ducado da Toscana",
+    "tipo": "territorio",
+    "cor": "#c026d3",
+    "wikiSlug": "Grão-Ducado_da_Toscana",
+    "wikiSlugEn": "Grand_Duchy_of_Tuscany",
+    "resumoLocal": "Estado renascentista e moderno sediado em Florença, com o porto livre de Livorno.",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      11.362,
+      43.204
+    ]
+  },
+  {
+    "nome": "South Russia",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "South_Russia",
+    "wikiSlugEn": "South_Russia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (South Russia).",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
+    "coordenadas": [
+      34.081,
+      45.351
+    ]
+  },
+  {
+    "nome": "Armorica",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Armorica",
+    "wikiSlugEn": "Armorica",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Armorica).",
+    "anoInicio": 461,
+    "anoFim": 540,
+    "anoDestaque": 500,
+    "coordenadas": [
+      -3.201,
+      48.07
+    ]
+  },
+  {
+    "nome": "Ducado da Bretanha",
+    "tipo": "territorio",
+    "cor": "#475569",
+    "wikiSlug": "Ducado_da_Bretanha",
+    "wikiSlugEn": "Duchy_of_Brittany",
+    "resumoLocal": "Ducado celta-atlântico no oeste da França.",
+    "anoInicio": 756,
+    "anoFim": 1570,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -3.051,
+      48.14
+    ]
+  },
+  {
+    "nome": "Reino Lombardo",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Reino_Lombardo",
+    "wikiSlugEn": "Kingdom_of_the_Lombards",
+    "resumoLocal": "Reino germânico no norte e centro da Itália entre os séculos VI e VIII.",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      9.774,
+      45.931
+    ]
+  },
+  {
+    "nome": "Mordvinians",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Mordvinians",
+    "wikiSlugEn": "Mordvinians",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mordvinians).",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      51.151,
+      52.267
+    ]
+  },
+  {
+    "nome": "Império de Trebizonda",
+    "tipo": "territorio",
+    "cor": "#9333ea",
+    "wikiSlug": "Império_de_Trebizonda",
+    "wikiSlugEn": "Empire_of_Trebizond",
+    "resumoLocal": "Estado sucessor bizantino na costa sul do Mar Negro que sobreviveu até 1461.",
+    "anoInicio": 1261,
+    "anoFim": 1452,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      39.179,
+      40.745
+    ]
+  },
+  {
+    "nome": "Montenegro",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Montenegro",
+    "wikiSlugEn": "Montenegro",
+    "resumoLocal": "Principado montanhês do Adriático que resistiu ao domínio otomano.",
+    "anoInicio": 1860,
+    "anoFim": 1918,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      19.242,
+      42.772
+    ]
+  },
+  {
+    "nome": "Emirado da Sicília",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Emirado_da_Sicília",
+    "wikiSlugEn": "Emirate_of_Sicily",
+    "resumoLocal": "Estado islâmico na Sicília entre 831 e 1091, ponte cultural e agrícola entre o Magrebe e a Itália.",
+    "anoInicio": 921,
+    "anoFim": 1060,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      14.087,
+      37.515
+    ]
+  },
+  {
+    "nome": "Reino da Saxônia",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Reino_da_Saxônia",
+    "wikiSlugEn": "Kingdom_of_Saxony",
+    "resumoLocal": "Estado alemão da Europa Central.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      13.256,
+      50.907
+    ]
+  },
+  {
+    "nome": "Welsh",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Welsh",
+    "wikiSlugEn": "Welsh",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Welsh).",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -3.481,
+      52.371
+    ]
+  },
+  {
+    "nome": "Xirvão",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Xirvão",
+    "wikiSlugEn": "Shirvan",
+    "resumoLocal": "Reino histórico no Cáucaso oriental.",
+    "anoInicio": 921,
+    "anoFim": 1160,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      48.825,
+      40.327
+    ]
+  },
+  {
+    "nome": "Caçadores-Coletores",
+    "tipo": "territorio",
+    "cor": "#78716c",
+    "wikiSlug": "Mesolítico",
+    "wikiSlugEn": "Hunter-gatherer",
+    "resumoLocal": "Comunidades mesolíticas e neolíticas de caçadores-coletores e pescadores.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      9.077,
+      40.05
+    ]
+  },
+  {
+    "nome": "Sardenha",
+    "tipo": "territorio",
+    "cor": "#38bdf8",
+    "wikiSlug": "Sardenha",
+    "wikiSlugEn": "Sardinia",
+    "resumoLocal": "Segunda maior ilha do Mediterrâneo, disputada por fenícios, cartagineses, romanos, aragoneses e saboianos.",
+    "anoInicio": 921,
+    "anoFim": 1788,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      9.077,
+      40.05
+    ]
+  },
+  {
+    "nome": "Lithuania",
+    "tipo": "territorio",
+    "cor": "#f97316",
+    "wikiSlug": "Lithuania",
+    "wikiSlugEn": "Lithuania",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Lithuania).",
+    "anoInicio": 1261,
+    "anoFim": 1360,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      24.554,
+      52.544
+    ]
+  },
+  {
+    "nome": "Cidades-Estado Fenícias",
+    "tipo": "territorio",
+    "cor": "#9333ea",
+    "wikiSlug": "Fenícios",
+    "wikiSlugEn": "Phoenicia",
+    "resumoLocal": "Tiro, Sídon e Biblos — navegadores que difundiram o alfabeto e fundaram colônias até Cádis e Cartago.",
+    "anoInicio": -1100,
+    "anoFim": -581,
+    "anoDestaque": -1000,
+    "coordenadas": [
+      36.039,
+      34.343
+    ]
+  },
+  {
+    "nome": "Wilusa / Troia (Confederação Assuwa)",
+    "tipo": "territorio",
+    "cor": "#eab308",
+    "wikiSlug": "Troia",
+    "wikiSlugEn": "Wilusa",
+    "resumoLocal": "Estado luvita no noroeste da Anatólia (Trôade), vassalo estratégico do Império Hitita nos Dardanelos.",
+    "anoInicio": -1300,
+    "anoFim": -1101,
+    "anoDestaque": -1200,
+    "coordenadas": [
+      27.124,
+      39.77
+    ]
+  },
+  {
+    "nome": "Godos",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Godos",
+    "wikiSlugEn": "Goths",
+    "resumoLocal": "Povo germânico oriental que migrou do Mar Negro para o Mediterrâneo.",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      33.919,
+      45.573
+    ]
+  },
+  {
+    "nome": "Sabinos",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Sabinos",
+    "wikiSlugEn": "Sabines",
+    "resumoLocal": "Povo itálico dos Apeninos centrais historicamente entrelaçado com as origens de Roma.",
+    "anoInicio": -580,
+    "anoFim": -311,
+    "anoDestaque": -323,
+    "coordenadas": [
+      13.3,
+      42.224
+    ]
+  },
+  {
+    "nome": "Thuringia",
+    "tipo": "territorio",
+    "cor": "#84cc16",
+    "wikiSlug": "Thuringia",
+    "wikiSlugEn": "Thuringia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Thuringia).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      10.511,
+      50.597
+    ]
+  },
+  {
+    "nome": "Iranian pastoralists",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Iranian_pastoralists",
+    "wikiSlugEn": "Iranian_pastoralists",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Iranian pastoralists).",
+    "anoInicio": -1650,
+    "anoFim": -581,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      51.532,
+      43.961
+    ]
+  },
+  {
+    "nome": "Khiva Khanate",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Khiva_Khanate",
+    "wikiSlugEn": "Khiva_Khanate",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Khiva Khanate).",
+    "anoInicio": 1516,
+    "anoFim": 1788,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      51.532,
+      43.961
+    ]
+  },
+  {
+    "nome": "Oghuz",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Oghuz",
+    "wikiSlugEn": "Oghuz",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Oghuz).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      51.532,
+      43.961
+    ]
+  },
+  {
+    "nome": "Turan",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Turan",
+    "wikiSlugEn": "Turan",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Turan).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      51.532,
+      43.961
+    ]
+  },
+  {
+    "nome": "Kelteminar culture",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Kelteminar_culture",
+    "wikiSlugEn": "Kelteminar_culture",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Kelteminar culture).",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      51.532,
+      43.961
+    ]
+  },
+  {
+    "nome": "Akatziri",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Akatziri",
+    "wikiSlugEn": "Akatziri",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Akatziri).",
+    "anoInicio": 361,
+    "anoFim": 460,
+    "anoDestaque": 400,
+    "coordenadas": [
+      32.749,
+      47.095
+    ]
+  },
+  {
+    "nome": "Alamanos",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Alamanos",
+    "wikiSlugEn": "Alemanni",
+    "resumoLocal": "Confederação germânica do alto Reno.",
+    "anoInicio": 361,
+    "anoFim": 460,
+    "anoDestaque": 400,
+    "coordenadas": [
+      8.856,
+      48.701
+    ]
+  },
+  {
+    "nome": "Reino de Pérgamo",
+    "tipo": "territorio",
+    "cor": "#0891b2",
+    "wikiSlug": "Pérgamo",
+    "wikiSlugEn": "Pergamon",
+    "resumoLocal": "Reino helenístico da Ásia Menor famoso pela Biblioteca de Pérgamo, pelo pergaminho e aliança com Roma.",
+    "anoInicio": -240,
+    "anoFim": -141,
+    "anoDestaque": -200,
+    "coordenadas": [
+      26.977,
+      39.776
+    ]
+  },
+  {
+    "nome": "Syunik",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Syunik",
+    "wikiSlugEn": "Syunik",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Syunik).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      45.347,
+      39.798
+    ]
+  },
+  {
+    "nome": "Broërec",
+    "tipo": "territorio",
+    "cor": "#84cc16",
+    "wikiSlug": "Broërec",
+    "wikiSlugEn": "Broërec",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Broërec).",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      -3.523,
+      48.153
+    ]
+  },
+  {
+    "nome": "Grão-Ducado de Baden",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Grão-Ducado_de_Baden",
+    "wikiSlugEn": "Grand_Duchy_of_Baden",
+    "resumoLocal": "Estado alemão às margens do Reno.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.174,
+      48.667
+    ]
+  },
+  {
+    "nome": "República de Gênova",
+    "tipo": "territorio",
+    "cor": "#be123c",
+    "wikiSlug": "República_de_Gênova",
+    "wikiSlugEn": "Republic_of_Genoa",
+    "resumoLocal": "República marítima da Ligúria em rápida expansão naval durante as Cruzadas.",
+    "anoInicio": 1061,
+    "anoFim": 1788,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      7.947,
+      44.21
+    ]
+  },
+  {
+    "nome": "Ducado da Vascônia (Bascos)",
+    "tipo": "territorio",
+    "cor": "#b91c1c",
+    "wikiSlug": "Ducado_da_Vascônia",
+    "wikiSlugEn": "Duchy_of_Vasconia",
+    "resumoLocal": "Território basco nos Pireneus ocidentais.",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      -1.144,
+      43.886
+    ]
+  },
+  {
+    "nome": "Reino de Württemberg",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Reino_de_Württemberg",
+    "wikiSlugEn": "Kingdom_of_Württemberg",
+    "resumoLocal": "Estado do sudoeste alemão.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.958,
+      48.473
+    ]
+  },
+  {
+    "nome": "Muscat",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Muscat",
+    "wikiSlugEn": "Muscat",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Muscat).",
+    "anoInicio": 1453,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
+    "coordenadas": [
+      51.215,
+      24.811
+    ]
+  },
+  {
+    "nome": "Wessex",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Wessex",
+    "wikiSlugEn": "Wessex",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Wessex).",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      -0.871,
+      51.173
+    ]
+  },
+  {
+    "nome": "Kuwait",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Kuwait",
+    "wikiSlugEn": "Kuwait",
+    "resumoLocal": "Emirado no topo do Golfo Pérsico.",
+    "anoInicio": 1911,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      47.376,
+      29.082
+    ]
+  },
+  {
+    "nome": "Kakheti-Hereti",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Kakheti-Hereti",
+    "wikiSlugEn": "Kakheti-Hereti",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Kakheti-Hereti).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      46.533,
+      41.444
+    ]
+  },
+  {
+    "nome": "Pomerania",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Pomerania",
+    "wikiSlugEn": "Pomerania",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Pomerania).",
+    "anoInicio": 921,
+    "anoFim": 1060,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      12.621,
+      52.741
+    ]
+  },
+  {
+    "nome": "Dumnonia",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Dumnonia",
+    "wikiSlugEn": "Dumnonia",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Dumnonia).",
+    "anoInicio": 541,
+    "anoFim": 755,
+    "anoDestaque": 600,
+    "coordenadas": [
+      -3.98,
+      50.669
+    ]
+  },
+  {
+    "nome": "Dumonii",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Dumonii",
+    "wikiSlugEn": "Dumonii",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Dumonii).",
+    "anoInicio": -30,
+    "anoFim": 460,
+    "anoDestaque": -1,
+    "coordenadas": [
+      -4.035,
+      50.653
+    ]
+  },
+  {
+    "nome": "Tashir",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Tashir",
+    "wikiSlugEn": "Tashir",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Tashir).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      45.651,
+      40.703
+    ]
+  },
+  {
+    "nome": "Franche-Comté",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Franche-Comté",
+    "wikiSlugEn": "Franche-Comté",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Franche-Comté).",
+    "anoInicio": 1661,
+    "anoFim": 1788,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      6.174,
+      47.081
+    ]
+  },
+  {
+    "nome": "Artsakh",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Artsakh",
+    "wikiSlugEn": "Artsakh",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Artsakh).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      46.598,
+      39.852
+    ]
+  },
+  {
+    "nome": "Skirii",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Skirii",
+    "wikiSlugEn": "Skirii",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Skirii).",
+    "anoInicio": 361,
+    "anoFim": 460,
+    "anoDestaque": 400,
+    "coordenadas": [
+      30.294,
+      48.157
+    ]
+  },
+  {
+    "nome": "Songhai",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Songhai",
+    "wikiSlugEn": "Songhai",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Songhai).",
+    "anoInicio": 1516,
+    "anoFim": 1660,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      -1.865,
+      21.416
+    ]
+  },
+  {
+    "nome": "Electoral Hesse",
+    "tipo": "territorio",
+    "cor": "#7c3aed",
+    "wikiSlug": "Electoral_Hesse",
+    "wikiSlugEn": "Electoral_Hesse",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Electoral Hesse).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      9.227,
+      50.848
+    ]
+  },
+  {
+    "nome": "Cultura Masuriana Ocidental",
+    "tipo": "territorio",
+    "cor": "#64748b",
+    "wikiSlug": "Idade_do_Ferro",
+    "wikiSlugEn": "Iron_Age_Europe",
+    "resumoLocal": "Cultura regional do norte europeu.",
+    "anoInicio": -580,
+    "anoFim": 250,
+    "anoDestaque": -500,
+    "coordenadas": [
+      20.223,
+      52.75
+    ]
+  },
+  {
+    "nome": "Ducado de Módena",
+    "tipo": "territorio",
+    "cor": "#0e7490",
+    "wikiSlug": "Ducado_de_Módena_e_Reggio",
+    "wikiSlugEn": "Duchy_of_Modena_and_Reggio",
+    "resumoLocal": "Ducado italiano governado pela Casa d'Este.",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      10.74,
+      44.531
+    ]
+  },
+  {
+    "nome": "Samnitas",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Samnitas",
+    "wikiSlugEn": "Samnites",
+    "resumoLocal": "Confederação guerreira do sul da Itália que travou três grandes guerras contra a expansão romana.",
+    "anoInicio": -580,
+    "anoFim": -351,
+    "anoDestaque": -500,
+    "coordenadas": [
+      14.413,
+      41.583
+    ]
+  },
+  {
+    "nome": "Arrã",
+    "tipo": "territorio",
+    "cor": "#0e7490",
+    "wikiSlug": "Arrã",
+    "wikiSlugEn": "Arran_(Caucasus)",
+    "resumoLocal": "Região histórica caucasiana.",
+    "anoInicio": 921,
+    "anoFim": 1160,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      47.437,
+      40.256
+    ]
+  },
+  {
+    "nome": "Palatinate",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Palatinate",
+    "wikiSlugEn": "Palatinate",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Palatinate).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      7.701,
+      49.484
+    ]
+  },
+  {
+    "nome": "Maskat",
+    "tipo": "territorio",
+    "cor": "#ec4899",
+    "wikiSlug": "Maskat",
+    "wikiSlugEn": "Maskat",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Maskat).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      48.544,
+      41.271
+    ]
+  },
+  {
+    "nome": "Reino de Alasiya (Chipre)",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Alasiya",
+    "wikiSlugEn": "Alashiya",
+    "resumoLocal": "Grande fornecedor de cobre do Mediterrâneo Oriental na Idade do Bronze.",
+    "anoInicio": -1650,
+    "anoFim": -1101,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      33.254,
+      35.132
+    ]
+  },
+  {
+    "nome": "Grand Duchy of Hesse",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Grand_Duchy_of_Hesse",
+    "wikiSlugEn": "Grand_Duchy_of_Hesse",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Grand Duchy of Hesse).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.386,
+      49.722
+    ]
+  },
+  {
+    "nome": "Essex",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Essex",
+    "wikiSlugEn": "Essex",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Essex).",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      0.085,
+      51.822
+    ]
+  },
+  {
+    "nome": "Catar",
+    "tipo": "territorio",
+    "cor": "#0f766e",
+    "wikiSlug": "Catar",
+    "wikiSlugEn": "Qatar",
+    "resumoLocal": "Emirado do Golfo Pérsico.",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      51.217,
+      25.136
+    ]
+  },
+  {
+    "nome": "Leks",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Leks",
+    "wikiSlugEn": "Leks",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Leks).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      47.72,
+      41.421
+    ]
+  },
+  {
+    "nome": "Córsega",
+    "tipo": "territorio",
+    "cor": "#0ea5e9",
+    "wikiSlug": "Córsega",
+    "wikiSlugEn": "Corsica",
+    "resumoLocal": "Ilha estratégica do Mar Tirreno sob influência genovesa e depois francesa.",
+    "anoInicio": 921,
+    "anoFim": 1452,
+    "anoDestaque": 1000,
+    "coordenadas": [
+      9.022,
+      42.19
+    ]
+  },
+  {
+    "nome": "Pomeranian culture",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Pomeranian_culture",
+    "wikiSlugEn": "Pomeranian_culture",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Pomeranian culture).",
+    "anoInicio": -580,
+    "anoFim": 250,
+    "anoDestaque": -500,
+    "coordenadas": [
+      17.863,
+      52.815
+    ]
+  },
+  {
+    "nome": "Reino de Chipre",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Reino_do_Chipre",
+    "wikiSlugEn": "Kingdom_of_Cyprus",
+    "resumoLocal": "Ilha estratégica do Mediterrâneo Oriental, reino cruzado, base veneziana e depois província otomana/britânica.",
+    "anoInicio": 756,
+    "anoFim": 1515,
+    "anoDestaque": 800,
+    "coordenadas": [
+      33.27,
+      35.142
+    ]
+  },
+  {
+    "nome": "Civilização Minoica (Creta)",
+    "tipo": "territorio",
+    "cor": "#0ea5e9",
+    "wikiSlug": "Civilização_minoica",
+    "wikiSlugEn": "Minoan_civilization",
+    "resumoLocal": "Talassocracia da Idade do Bronze sediada em Creta (Cnossos), potência marítima e comercial do Egeu.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      24.643,
+      35.275
+    ]
+  },
+  {
+    "nome": "Creta",
+    "tipo": "territorio",
+    "cor": "#0ea5e9",
+    "wikiSlug": "Creta",
+    "wikiSlugEn": "Crete",
+    "resumoLocal": "Maior ilha da Grécia, berço minoico e bastião veneziano (Reino de Cândia) até 1669.",
+    "anoInicio": -310,
+    "anoFim": -241,
+    "anoDestaque": -300,
+    "coordenadas": [
+      24.643,
+      35.275
+    ]
+  },
+  {
+    "nome": "Ducado de Parma",
+    "tipo": "territorio",
+    "cor": "#0369a1",
+    "wikiSlug": "Ducado_de_Parma_e_Placência",
+    "wikiSlugEn": "Duchy_of_Parma",
+    "resumoLocal": "Ducado italiano da Emília.",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      9.715,
+      44.847
+    ]
+  },
+  {
+    "nome": "Reino da Bitínia",
+    "tipo": "territorio",
+    "cor": "#0e7490",
+    "wikiSlug": "Bitínia",
+    "wikiSlugEn": "Bithynia",
+    "resumoLocal": "Reino helenístico no noroeste da Anatólia às margens do Bósforo e do Mar Negro.",
+    "anoInicio": -310,
+    "anoFim": -241,
+    "anoDestaque": -300,
+    "coordenadas": [
+      30.075,
+      40.908
+    ]
+  },
+  {
+    "nome": "Trucial Oman",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Trucial_Oman",
+    "wikiSlugEn": "Trucial_Oman",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Trucial Oman).",
+    "anoInicio": 1860,
+    "anoFim": 1922,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      51.579,
+      23.92
+    ]
+  },
+  {
+    "nome": "Durdzuks",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Durdzuks",
+    "wikiSlugEn": "Durdzuks",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Durdzuks).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      46.718,
+      42.526
+    ]
+  },
+  {
+    "nome": "Khundzi",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Khundzi",
+    "wikiSlugEn": "Khundzi",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Khundzi).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      47.371,
+      42.38
+    ]
+  },
+  {
+    "nome": "British Protectorate",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "British_Protectorate",
+    "wikiSlugEn": "British_Protectorate",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (British Protectorate).",
+    "anoInicio": 1911,
+    "anoFim": 1918,
+    "anoDestaque": 1914,
+    "coordenadas": [
+      51.792,
+      23.421
+    ]
+  },
+  {
+    "nome": "Republic of the Seven Zenden",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Republic_of_the_Seven_Zenden",
+    "wikiSlugEn": "Republic_of_the_Seven_Zenden",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Republic of the Seven Zenden).",
+    "anoInicio": 1516,
+    "anoFim": 1788,
+    "anoDestaque": 1600,
+    "coordenadas": [
+      7.479,
+      46.165
+    ]
+  },
+  {
+    "nome": "Kent",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Kent",
+    "wikiSlugEn": "Kent",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Kent).",
+    "anoInicio": 756,
+    "anoFim": 920,
+    "anoDestaque": 800,
+    "coordenadas": [
+      0.744,
+      51.119
+    ]
+  },
+  {
+    "nome": "Republic of Kraków",
+    "tipo": "territorio",
+    "cor": "#06b6d4",
+    "wikiSlug": "Republic_of_Kraków",
+    "wikiSlugEn": "Republic_of_Kraków",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Republic of Kraków).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      19.499,
+      50.019
+    ]
+  },
+  {
+    "nome": "Goghtn",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Goghtn",
+    "wikiSlugEn": "Goghtn",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Goghtn).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      45.477,
+      39.234
+    ]
+  },
+  {
+    "nome": "Anhalt",
+    "tipo": "territorio",
+    "cor": "#10b981",
+    "wikiSlug": "Anhalt",
+    "wikiSlugEn": "Anhalt",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Anhalt).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      11.769,
+      51.816
+    ]
+  },
+  {
+    "nome": "Nassau",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Nassau",
+    "wikiSlugEn": "Nassau",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Nassau).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      7.956,
+      50.4
+    ]
+  },
+  {
+    "nome": "Oldenburg",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Oldenburg",
+    "wikiSlugEn": "Oldenburg",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Oldenburg).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.037,
+      52.682
+    ]
+  },
+  {
+    "nome": "Emirado de Tiflis",
+    "tipo": "territorio",
+    "cor": "#047857",
+    "wikiSlug": "Emirado_de_Tiflis",
+    "wikiSlugEn": "Emirate_of_Tbilisi",
+    "resumoLocal": "Emirado islâmico medieval centrado em Tbilisi.",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      45.482,
+      41.394
+    ]
+  },
+  {
+    "nome": "Guanches (Ilhas Canárias)",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Guanches",
+    "wikiSlugEn": "Guanches",
+    "resumoLocal": "Povo autóctone de origem berbere das Ilhas Canárias.",
+    "anoInicio": -1650,
+    "anoFim": 1859,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      -14.004,
+      28.419
+    ]
+  },
+  {
+    "nome": "Civilização Cicládica",
+    "tipo": "territorio",
+    "cor": "#38bdf8",
+    "wikiSlug": "Civilização_cicládica",
+    "wikiSlugEn": "Cycladic_culture",
+    "resumoLocal": "Cultura insular do Mar Egeu célebre pela navegação precoce e esculturas em mármore.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      25.477,
+      37.055
+    ]
+  },
+  {
+    "nome": "República de Lucca",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "República_de_Lucca",
+    "wikiSlugEn": "Republic_of_Lucca",
+    "resumoLocal": "Cidade-estado independente na Toscana.",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      10.526,
+      43.863
+    ]
+  },
+  {
+    "nome": "Lippe-Detmold",
+    "tipo": "territorio",
+    "cor": "#3b82f6",
+    "wikiSlug": "Lippe-Detmold",
+    "wikiSlugEn": "Lippe-Detmold",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Lippe-Detmold).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.741,
+      51.903
+    ]
+  },
+  {
+    "nome": "Brunswick",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Brunswick",
+    "wikiSlugEn": "Brunswick",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Brunswick).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      9.315,
+      51.723
+    ]
+  },
+  {
+    "nome": "Derbent",
+    "tipo": "territorio",
+    "cor": "#ef4444",
+    "wikiSlug": "Derbent",
+    "wikiSlugEn": "Derbent",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Derbent).",
+    "anoInicio": 1061,
+    "anoFim": 1160,
+    "anoDestaque": 1100,
+    "coordenadas": [
+      48.167,
+      42.059
+    ]
+  },
+  {
+    "nome": "Waldeck",
+    "tipo": "territorio",
+    "cor": "#84cc16",
+    "wikiSlug": "Waldeck",
+    "wikiSlugEn": "Waldeck",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Waldeck).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.721,
+      51.17
+    ]
+  },
+  {
+    "nome": "Bantu",
+    "tipo": "territorio",
+    "cor": "#14b8a6",
+    "wikiSlug": "Bantu",
+    "wikiSlugEn": "Bantu",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Bantu).",
+    "anoInicio": -7000,
+    "anoFim": -1651,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      -14.773,
+      21.138
+    ]
+  },
+  {
+    "nome": "Pontremoli",
+    "tipo": "territorio",
+    "cor": "#059669",
+    "wikiSlug": "Pontremoli",
+    "wikiSlugEn": "Pontremoli",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Pontremoli).",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      9.755,
+      44.497
+    ]
+  },
+  {
+    "nome": "Mecklenburg-Strelitz",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Mecklenburg-Strelitz",
+    "wikiSlugEn": "Mecklenburg-Strelitz",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mecklenburg-Strelitz).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      13.113,
+      52.812
+    ]
+  },
+  {
+    "nome": "Hohenzollern",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Hohenzollern",
+    "wikiSlugEn": "Hohenzollern",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Hohenzollern).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.531,
+      48.172
+    ]
+  },
+  {
+    "nome": "Wetzlar",
+    "tipo": "territorio",
+    "cor": "#8b5cf6",
+    "wikiSlug": "Wetzlar",
+    "wikiSlugEn": "Wetzlar",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Wetzlar).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      8.282,
+      50.436
+    ]
+  },
+  {
+    "nome": "Malta (Ordem de São João)",
+    "tipo": "territorio",
+    "cor": "#e11d48",
+    "wikiSlug": "Malta",
+    "wikiSlugEn": "Malta",
+    "resumoLocal": "Fortaleza naval dos Cavaleiros de Malta (Grande Cerco de 1565) e posterior base britânica.",
+    "anoInicio": 1860,
+    "anoFim": 1918,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      14.424,
+      35.915
+    ]
+  },
+  {
+    "nome": "Geneva",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Geneva",
+    "wikiSlugEn": "Geneva",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Geneva).",
+    "anoInicio": 1661,
+    "anoFim": 1788,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      6.075,
+      46.191
+    ]
+  },
+  {
+    "nome": "Bega",
+    "tipo": "territorio",
+    "cor": "#6366f1",
+    "wikiSlug": "Bega",
+    "wikiSlugEn": "Bega",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Bega).",
+    "anoInicio": 641,
+    "anoFim": 755,
+    "anoDestaque": 700,
+    "coordenadas": [
+      37.05,
+      21.064
+    ]
+  },
+  {
+    "nome": "Massa",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Massa",
+    "wikiSlugEn": "Massa",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Massa).",
+    "anoInicio": 1661,
+    "anoFim": 1859,
+    "anoDestaque": 1700,
+    "coordenadas": [
+      10.27,
+      43.875
+    ]
+  },
+  {
+    "nome": "Mecklenburg-Schwerin",
+    "tipo": "territorio",
+    "cor": "#06b6d4",
+    "wikiSlug": "Mecklenburg-Schwerin",
+    "wikiSlugEn": "Mecklenburg-Schwerin",
+    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mecklenburg-Schwerin).",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      12.727,
+      52.958
+    ]
+  }
+]

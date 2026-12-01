@@ -13,6 +13,11 @@ export class MapEngine {
     this.modernLoading = false;
     this.modernOpacity = CONFIG.MODERN_OVERLAY.defaultOpacity;
 
+    // Cache de renderização para máxima fluidez durante Play e Zoom
+    this.lastRenderedEraKey = null;
+    this.lastTerritoriesGeo = null;
+    this.lastCities = [];
+
     this.layers = {
       territories: null,
       territoryLabels: null,
@@ -58,6 +63,14 @@ export class MapEngine {
     this.layers.tradeRoutes     = L.layerGroup().addTo(this.map);
     this.layers.campaigns       = L.layerGroup().addTo(this.map);
     this.layers.cities          = L.layerGroup().addTo(this.map);
+
+    // Atualiza hierarquia de rótulos e pontos ao alterar o zoom
+    this.map.on("zoomend", () => {
+      if (this.lastTerritoriesGeo) {
+        this.#renderTerritoryLabels(this.lastTerritoriesGeo);
+      }
+      this.#renderCities(this.lastCities);
+    });
   }
 
   toggleModernOverlay(enabled) {
@@ -242,10 +255,19 @@ export class MapEngine {
   }
 
   render(snapshot) {
-    this.#renderTerritories(snapshot.territories);
+    // Otimização de Play: só redesenha polígonos quando a era ou visibilidade muda
+    const eraKey = `${snapshot.eraId || "none"}_${snapshot.territories?.features?.length || 0}`;
+    if (eraKey !== this.lastRenderedEraKey) {
+      this.lastRenderedEraKey = eraKey;
+      this.lastTerritoriesGeo = snapshot.territories;
+      this.#renderTerritories(snapshot.territories);
+    }
+
     this.#renderTradeRoutes(snapshot.tradeRoutes);
     this.#renderCampaigns(snapshot.campaigns);
-    this.#renderCities(snapshot.cities);
+
+    this.lastCities = snapshot.cities || [];
+    this.#renderCities(this.lastCities);
   }
 
   #renderTerritories(featureCollection) {
@@ -258,49 +280,69 @@ export class MapEngine {
         const color = feature.properties?.cor || CONFIG.COLORS.territoryDefault;
         return {
           color,
-          weight: 2,
+          weight: 1.7,
           opacity: 0.85,
           fillColor: color,
-          fillOpacity: 0.30
+          fillOpacity: 0.28
         };
       },
       onEachFeature: (feature, layer) => {
         const props = feature.properties || {};
         layer.bindTooltip(props.nome || "Território", { sticky: true });
-        layer.on("mouseover", () => layer.setStyle({ fillOpacity: 0.46, weight: 2.6 }));
+        layer.on("mouseover", () => layer.setStyle({ fillOpacity: 0.48, weight: 2.5 }));
         layer.on("mouseout", () => geoLayer.resetStyle(layer));
         layer.on("click", () => {
           this.onEntitySelect({ ...props, tipo: "territorio" });
         });
-
-        // Rótulo clássico serifado impresso no centro do império
-        if (props.nome) {
-          let latLng = null;
-          if (Array.isArray(props.centro) && props.centro.length === 2) {
-            latLng = [props.centro[1], props.centro[0]];
-          } else {
-            const center = layer.getBounds().getCenter();
-            latLng = [center.lat, center.lng];
-          }
-
-          const cleanLabel = props.nome.replace(/\s*\([^)]*\)/g, "");
-          const labelIcon = L.divIcon({
-            className: "territory-map-label",
-            iconSize: [0, 0],
-            html: `<span>${cleanLabel}</span>`
-          });
-
-          L.marker(latLng, {
-            icon: labelIcon,
-            interactive: false,
-            keyboard: false,
-            pane: "territoryLabelPane"
-          }).addTo(this.layers.territoryLabels);
-        }
       }
     });
 
     geoLayer.addTo(this.layers.territories);
+    this.#renderTerritoryLabels(featureCollection);
+  }
+
+  #renderTerritoryLabels(featureCollection) {
+    this.layers.territoryLabels.clearLayers();
+    if (!featureCollection?.features?.length || !this.map) return;
+
+    const zoom = this.map.getZoom();
+
+    for (const feature of featureCollection.features) {
+      const props = feature.properties || {};
+      if (!props.nome || !Array.isArray(props.centro) || props.centro.length !== 2) continue;
+
+      const area = Number(props.area || 0);
+      let minZoom = 7;
+      let tierClass = "label-tier-minor";
+
+      if (area >= 22) {
+        minZoom = 4;
+        tierClass = "label-tier-major";
+      } else if (area >= 5.5) {
+        minZoom = 5;
+        tierClass = "label-tier-medium";
+      } else if (area >= 1.2) {
+        minZoom = 6;
+        tierClass = "label-tier-minor";
+      }
+
+      if (zoom < minZoom) continue;
+
+      const latLng = [props.centro[1], props.centro[0]];
+      const cleanLabel = props.nome.replace(/\s*\([^)]*\)/g, "");
+      const labelIcon = L.divIcon({
+        className: `territory-map-label ${tierClass}`,
+        iconSize: [0, 0],
+        html: `<span>${cleanLabel}</span>`
+      });
+
+      L.marker(latLng, {
+        icon: labelIcon,
+        interactive: false,
+        keyboard: false,
+        pane: "territoryLabelPane"
+      }).addTo(this.layers.territoryLabels);
+    }
   }
 
   #renderTradeRoutes(routes) {
@@ -311,16 +353,17 @@ export class MapEngine {
       const rawLatLngs = route.coordenadas.map(([lon, lat]) => [lat, lon]);
       const smoothLatLngs = this.#smoothRoute(rawLatLngs);
       const color = CONFIG.COLORS.trade[route.recurso] || CONFIG.COLORS.trade.padrao;
+      const resourceLabel = CONFIG.TRADE_RESOURCE_LABELS[route.recurso] || route.recurso || "Comércio";
 
       const line = L.polyline(smoothLatLngs, {
         color,
-        weight: 2.6,
-        opacity: 0.86,
+        weight: 2.5,
+        opacity: 0.85,
         dashArray: "6, 8",
         className: "animated-trade-line"
       });
 
-      line.bindTooltip(`${route.nome} (${route.recurso || "comércio"})`, { sticky: true });
+      line.bindTooltip(`⚓ ${route.nome} · ${resourceLabel}`, { sticky: true });
       line.on("click", () => this.onEntitySelect(route));
       line.addTo(this.layers.tradeRoutes);
     });
@@ -345,7 +388,7 @@ export class MapEngine {
 
       const line = L.polyline(smoothLatLngs, {
         color,
-        weight: 3.2,
+        weight: 3.1,
         opacity: 0.94,
         dashArray: "10, 6",
         className: "animated-campaign-line"
@@ -377,9 +420,32 @@ export class MapEngine {
 
   #renderCities(cities) {
     this.layers.cities.clearLayers();
+    if (!this.map || !cities?.length) return;
+
+    const zoom = this.map.getZoom();
 
     cities.forEach(item => {
       if (!item.coordenadas || item.coordenadas.length < 2) return;
+
+      const imp = item.importancia ?? 2;
+
+      // Hierarquia inteligente por zoom para evitar poluição visual
+      // Zoom 4: apenas importância 1 (sem rótulo fixo)
+      // Zoom 5: imp 1 (com rótulo) + imp 2 (pino discreto com tooltip)
+      // Zoom 6: imp 1 e 2 (com rótulo) + imp 3 (pino discreto com tooltip)
+      // Zoom 7+: todos os pontos com rótulo
+      const isVisible =
+        (zoom <= 4 && imp <= 1) ||
+        (zoom === 5 && imp <= 2) ||
+        zoom >= 6;
+
+      if (!isVisible) return;
+
+      const showLabel =
+        (zoom === 5 && imp === 1) ||
+        (zoom === 6 && imp <= 2) ||
+        zoom >= 7;
+
       const [lon, lat] = item.coordenadas;
 
       let symbolHtml = `<span class="pin-symbol pin-city"></span>`;
@@ -387,19 +453,27 @@ export class MapEngine {
         symbolHtml = `<span class="pin-symbol pin-battle">⚔</span>`;
       } else if (item.tipo === "sitio") {
         symbolHtml = `<span class="pin-symbol pin-site"></span>`;
+      } else if (item.tipo === "monumento") {
+        symbolHtml = `<span class="pin-symbol pin-monument">★</span>`;
       }
+
+      const compactClass = showLabel ? "" : " atlas-pin-compact";
+      const labelHtml = showLabel ? `<span class="pin-label">${item.nome}</span>` : "";
 
       const icon = L.divIcon({
         className: "atlas-marker-wrapper",
         iconSize: [0, 0],
-        html: `<div class="atlas-pin">
+        html: `<div class="atlas-pin${compactClass}">
                  ${symbolHtml}
-                 <span class="pin-label">${item.nome}</span>
+                 ${labelHtml}
                </div>`
       });
 
       const marker = L.marker([lat, lon], { icon });
-      const tooltipText = item.nomeAtual ? `${item.nome} — ${item.nomeAtual}` : item.nome;
+      const typeLabel = CONFIG.TYPE_LABELS[item.tipo] || "";
+      const tooltipText = item.nomeAtual
+        ? `<strong>${item.nome}</strong><br/><small>${typeLabel} · ${item.nomeAtual}</small>`
+        : `<strong>${item.nome}</strong>`;
       marker.bindTooltip(tooltipText, { direction: "top", offset: [0, -14] });
       marker.on("click", () => this.onEntitySelect(item));
       marker.addTo(this.layers.cities);
@@ -410,7 +484,6 @@ export class MapEngine {
   #smoothRoute(points) {
     if (points.length < 2) return points;
 
-    // Para trajetos com apenas 2 pontos, cria uma curvatura suave no meio
     if (points.length === 2) {
       const [lat1, lon1] = points[0];
       const [lat2, lon2] = points[1];

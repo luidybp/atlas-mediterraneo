@@ -1,6 +1,12 @@
-# Atlas Histórico Interativo do Mediterrâneo
+# Atlas Histórico Interativo do Mediterrâneo (V2.0 Enciclopédica)
 
-Mapa histórico interativo (7000 a.C. – 1922 d.C.) construído em HTML, CSS, JavaScript modular (ES Modules) e Leaflet, com integração ao vivo à API da Wikipédia (PT-BR / fallback EN) e recorte costeiro via Python.
+Mapa histórico interativo (**7000 a.C. – 1922 d.C.**) construído em HTML, CSS, JavaScript modular (ES Modules) e Leaflet, com **33 recortes cartográficos século a século**, integração ao vivo à API da Wikipédia (PT-BR / fallback EN) e pipeline de recorte costeiro e curadoria em Python.
+
+### Destaques da V2.0
+- **33 Eras Históricas (`data/eras/`):** fronteiras históricas reais da base aberta `historical-basemaps`, recortadas pelo litoral real (Natural Earth 1:50m), traduzidas para PT-BR, com paleta consistente por civilização e **388 impérios, reinos e povos únicos** pesquisáveis globalmente (`data/territories_index.json`).
+- **276 Pontos Históricos (`data/cities.json`):** divididos em **4 filtros independentes** — **Cidades**, **Sítios Arqueológicos**, **Batalhas** e **Monumentos & Maravilhas** (com hierarquia inteligente por zoom e atenção especial à Península Ibérica e Portugal).
+- **34 Campanhas Militares (`data/campaigns.json`):** da Batalha de Megido e Troia até as Guerras Púnicas, Expansão Omíada, Reconquista Portuguesa, Lepanto, Napoleão e Galípoli.
+- **22 Rotas Comerciais (`data/trade_routes.json`):** distribuídas em **5 categorias filtráveis** (`Grãos`, `Metais`, `Especiarias & Seda`, `Vinho & Azeite`, `Luxo, Púrpura & Sal`).
 
 ---
 
@@ -24,34 +30,30 @@ Mapa histórico interativo (7000 a.C. – 1922 d.C.) construído em HTML, CSS, J
 
 **Alternativa no VS Code:** clique em **Go Live** (extensão *Live Server*) no canto inferior direito.
 
-### Atalhos úteis durante os testes
-* **`Ctrl + F5`:** recarrega a página limpando o cache (use sempre após editar JS, CSS ou GeoJSON).
+### Atalhos úteis
+* **`Ctrl + F5`:** recarrega a página limpando o cache.
 * **`Espaço`:** Play / Pause na linha do tempo.
-* **`F12` → Console:** verifica se algum arquivo JSON ou módulo JS deu erro de sintaxe.
+* **Zoom no mapa:** aproxime para revelar cidades secundárias, sítios regionais e reinos menores sem poluir a visão geral.
 
 ---
 
-## 2. Como rodar o script de recorte de fronteiras (Python)
+## 2. Pipeline Cartográfico (Python)
 
-O script `scripts/clip_coastlines.py` pega os polígonos brutos de `data/eras_raw/`, recorta automaticamente tudo que vaza para o mar usando o litoral real (Natural Earth 1:50m) e salva os arquivos finais prontos em `data/eras/`.
+Os mapas de territórios em `data/eras/` são gerados automaticamente a partir da base aberta [`aourednik/historical-basemaps`](https://github.com/aourednik/historical-basemaps) + litoral real Natural Earth 1:50m + suplementos históricos mediterrâneos (ex.: Grécia Micênica, Alasiya/Chipre, Fenícios, Tartessos, Lídia, Estados Cruzados, Normandos da Sicília e República de Gênova).
 
-### Instalação da dependência (só precisa fazer uma vez)
+### Instalação da dependência (uma vez)
 ```powershell
 pip install shapely
 ```
 
-### Executar o recorte sempre que editar um território
+### Reconstruir as 33 eras e o índice global de busca
 ```powershell
-python scripts/clip_coastlines.py
+python scripts/download_basemaps.py
+python scripts/build_basemaps.py
 ```
 
-### Fluxo correto para corrigir ou criar territórios
-1. **Edite sempre em `data/eras_raw/<ano>.geojson`** (nunca direto em `data/eras/`, senão o script sobrescreve sua edição na próxima execução).
-2. Pode desenhar o polígono folgado por cima do mar (para garantir que ilhas e penínsulas entrem inteiras — ex.: Creta, Chipre, Sicília).
-3. Rode `python scripts/clip_coastlines.py`.
-4. Atualize o navegador com **`Ctrl + F5`**.
-
-*Dica:* para editar polígonos visualmente, arraste o arquivo de `data/eras_raw/` para [geojson.io](https://geojson.io/), ajuste os vértices, baixe de volta para `data/eras_raw/` e rode o script.
+* O script `scripts/build_basemaps.py` recorta cada era para o Mediterrâneo amplo (`-15°` a `52°` lon / `21°` a `53°` lat), intersecta com a malha costeira, traduz para PT-BR, atribui cores consistentes e gera `data/territories_index.json`.
+* O script legado `scripts/clip_coastlines.py` e a pasta `data/eras_raw/` permanecem preservados caso queira recortar polígonos autorais customizados.
 
 ---
 
@@ -59,74 +61,37 @@ python scripts/clip_coastlines.py
 
 ```text
 atlas-mediterraneo/
-├── index.html              # Estrutura da página e painéis
-├── README.md               # Este guia
+├── index.html                        # Interface, filtros e Inspetor Histórico
+├── README.md                         # Este guia
 ├── css/
-│   └── styles.css          # Visual de mapa antigo (sépia, vinheta, painéis)
+│   └── styles.css                    # Visual de mapa antigo (sépia, vinheta, painéis)
 ├── src/
-│   ├── main.js             # Inicialização e estado global
-│   ├── config.js           # Eras, âncoras do slider, paleta e URLs
-│   ├── dataRegistry.js     # Carregamento sob demanda (lazy load) e busca
-│   ├── wikiService.js      # Consulta à Wikipédia PT-BR + fallback EN + cache
-│   ├── timelineEngine.js   # Escala não-linear do slider e Play/Pause
-│   ├── mapEngine.js        # Renderização no Leaflet (territórios, rotas, setas)
-│   └── uiController.js     # Eventos de botões, filtros, busca e painel lateral
+│   ├── main.js                       # Inicialização, estado global e controle de renderização
+│   ├── config.js                     # 33 eras, âncoras do slider, paleta e rótulos
+│   ├── dataRegistry.js               # Lazy load, filtros independentes e busca global
+│   ├── wikiService.js                # Consulta à Wikipédia PT-BR + fallback EN + cache
+│   ├── timelineEngine.js             # Escala não-linear do slider e Play/Pause
+│   ├── mapEngine.js                  # Renderização Leaflet, hierarquia por zoom e otimização de Play
+│   └── uiController.js               # Eventos, filtros, busca com badges e Inspetor
 ├── data/
-│   ├── cities.json         # Cidades, sítios arqueológicos e batalhas
-│   ├── campaigns.json      # Setas animadas de guerras e invasões
-│   ├── trade_routes.json   # Rotas comerciais (graos, metais, especiarias)
-│   ├── eras_raw/           # Polígonos brutos editáveis (fonte para o script)
-│   └── eras/               # Polígonos finais recortados pela costa (lidos pelo site)
+│   ├── cities.json                   # 276 pontos (cidades, sítios, batalhas e monumentos)
+│   ├── campaigns.json                # 34 campanhas militares animadas
+│   ├── trade_routes.json             # 22 rotas comerciais em 5 categorias
+│   ├── territories_index.json        # Índice global dos 388 territórios para busca instantânea
+│   ├── eras/                         # 33 GeoJSONs recortados pela costa (lidos pelo site)
+│   └── eras_raw/                     # Backup dos polígonos autorais da V1
 └── scripts/
-    ├── clip_coastlines.py  # Recorta data/eras_raw/ -> data/eras/
-    └── cache/              # Malha costeira baixada automaticamente (ne_50m_land)
+    ├── download_basemaps.py          # Baixa os 32 recortes base do historical-basemaps
+    ├── build_basemaps.py             # Filtra, traduz PT-BR, recorta pela costa e gera índice
+    ├── clip_coastlines.py            # Recorte costeiro para polígonos autorais
+    └── cache/                        # Cache local (ignorado pelo Git)
 ```
 
 ---
 
-## 4. Como adicionar conteúdo novo
+## 4. Créditos e Licenças de Dados
 
-* **Todas as coordenadas nos arquivos JSON/GeoJSON seguem o padrão `[longitude, latitude]`** (ex.: Troia = `[26.24, 39.96]`).
-* **Anos a.C.** são sempre números negativos (`1200 a.C.` = `-1200`).
-* **`wikiSlug`** é o final exato da URL do artigo na Wikipédia em português (ex.: `Guerra_de_Troia`).
-
-### Adicionar cidade, sítio ou batalha (`data/cities.json`)
-```json
-{
-  "id": "exemplo-id",
-  "tipo": "cidade",
-  "nome": "Nome Antigo",
-  "nomeAtual": "Local Atual",
-  "anoInicio": -1200,
-  "anoFim": -500,
-  "wikiSlug": "Artigo_na_Wikipedia",
-  "wikiSlugEn": "English_Article",
-  "resumoLocal": "Resumo curto exibido caso fique offline.",
-  "coordenadas": [23.73, 37.98]
-}
-```
-*(Em `"tipo"`, use `"cidade"`, `"sitio"` ou `"batalha"`.)*
-
-### Adicionar uma nova era no mapa
-1. Crie o GeoJSON bruto em `data/eras_raw/<ano>.geojson`.
-2. Rode `python scripts/clip_coastlines.py` para gerar `data/eras/<ano>.geojson`.
-3. Registre a era em `TIMELINE_STOPS` e `ERA_GEOJSON_INDEX` dentro de `src/config.js`.
-
----
-
-## 5. Comandos úteis de conferência e Git (GitHub)
-
-### Listar todos os arquivos e tamanhos (PowerShell)
-```powershell
-Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch '\\\.git\\' } | Select-Object @{N='Arquivo';E={$_.FullName.Replace((Get-Location).Path + '\','')}}, Length | Format-Table -AutoSize
-```
-
-### Subir alterações para o GitHub (depois de criar o repositório)
-```powershell
-git status
-git add .
-git commit -m "Descreva o que foi alterado"
-git push
-```
-
-> **Dica de `.gitignore`:** crie um arquivo `.gitignore` na raiz contendo `scripts/cache/` para não subir o arquivo pesado de malha costeira para o GitHub (o script baixa novamente se precisar).
+- **Fronteiras Históricas:** [`historical-basemaps`](https://github.com/aourednik/historical-basemaps) por André Ourednik e colaboradores (licenciado sob GPL-3.0 / CC-BY).
+- **Litoral e Países Atuais:** [Natural Earth](https://www.naturalearthdata.com/) (Domínio Público).
+- **Mapa Base Físico:** Esri / US National Park Service.
+- **Resumos e Imagens:** API REST da [Wikipédia](https://pt.wikipedia.org/) (CC BY-SA).

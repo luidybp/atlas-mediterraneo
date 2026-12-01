@@ -28,6 +28,7 @@ export class TimelineEngine {
   }
 
   static formatYear(year) {
+    if (typeof year !== "number" || Number.isNaN(year)) return "—";
     const rounded = Math.round(year);
     if (rounded < 0) return `${Math.abs(rounded)} a.C.`;
     if (rounded === 0) return "1 d.C.";
@@ -64,11 +65,20 @@ export class TimelineEngine {
   }
 
   getCurrentEra() {
-    let active = this.stops[0];
+    let activeStop = this.stops[0];
     for (const stop of this.stops) {
-      if (this.currentYear >= stop.year) active = stop;
+      if (this.currentYear >= stop.year) activeStop = stop;
     }
-    return active;
+
+    const detailedEra = CONFIG.ERA_GEOJSON_INDEX.find(
+      e => this.currentYear >= e.anoInicio && this.currentYear <= e.anoFim
+    );
+
+    return {
+      eraId: activeStop.eraId,
+      detailedEraId: detailedEra?.id || activeStop.eraId,
+      eraName: detailedEra?.eraName || activeStop.eraName
+    };
   }
 
   setYear(year) {
@@ -107,9 +117,9 @@ export class TimelineEngine {
       const dtSeconds = (now - this.lastFrameTime) / 1000;
       this.lastFrameTime = now;
 
-      // Avança na escala do slider (~24 unidades/seg em 1x) para fluidez uniforme entre eras
+      // Avança suavemente na escala do slider (~20 unidades/seg em 1x)
       const currentPos = this.yearToSlider(this.currentYear);
-      const nextPos = currentPos + dtSeconds * 24 * this.speedMultiplier;
+      const nextPos = currentPos + dtSeconds * 20 * this.speedMultiplier;
 
       if (nextPos >= 1000) {
         this.setFromSlider(1000);
