@@ -13,6 +13,10 @@ export class MapEngine {
     this.territoryRenderer = null;
     this.territoryLabelPane = null;
     this.modernOverlayLayer = null;
+    this.modernBordersLayer = null;
+    this.modernLabelsLayer = null;
+    this.modernCountries = [];
+    this.spiderLayer = null;
     this.cachedModernGeoJson = null;
     this.modernLoaded = false;
     this.modernLoading = false;
@@ -93,6 +97,10 @@ export class MapEngine {
     this.territoryLabelPane.style.pointerEvents = "none";
 
     this.modernOverlayLayer = L.layerGroup();
+    this.modernBordersLayer = L.layerGroup().addTo(this.modernOverlayLayer);
+    this.modernLabelsLayer = L.layerGroup().addTo(this.modernOverlayLayer);
+    this.spiderLayer = L.layerGroup().addTo(this.map);
+    this.map.on("click zoomstart", () => this.#closeSpiderfy());
 
     this.layers.territories     = L.layerGroup().addTo(this.map);
     this.layers.territoryLabels = L.layerGroup().addTo(this.map);
@@ -107,6 +115,7 @@ export class MapEngine {
       }
       this.#renderCities(this.lastCities);
       this.#updateTerritoryFeatherMask();
+      this.#renderModernLabels();
     });
   }
 
@@ -166,7 +175,8 @@ export class MapEngine {
       this.modernLoaded = true;
     } catch (err) {
       console.warn("[MapEngine] Falha ao carregar o GeoJSON de referência moderna:", err);
-      this.modernOverlayLayer.clearLayers();
+      this.modernBordersLayer.clearLayers();
+      this.modernLabelsLayer.clearLayers();
       this.modernLoaded = true;
     } finally {
       this.modernLoading = false;
@@ -182,7 +192,7 @@ export class MapEngine {
         : null;
 
     const filteredFeatures = [];
-    const labelMarkers = [];
+    const countries = [];
 
     for (const feature of geojson.features || []) {
       const labelPoint = this.#extractLabelPoint(feature, bounds);
@@ -192,22 +202,16 @@ export class MapEngine {
 
       const countryName = this.#resolveCountryName(feature.properties || {}, regionNames);
       if (countryName) {
-        const icon = L.divIcon({
-          className: "modern-country-label",
-          iconSize: [0, 0],
-          html: `<span>${countryName}</span>`
+        countries.push({
+          name: countryName,
+          latLng: labelPoint,
+          area: this.#bboxArea(feature.geometry)
         });
-
-        labelMarkers.push(
-          L.marker(labelPoint, {
-            icon,
-            interactive: false,
-            keyboard: false,
-            pane: "modernReferencePane"
-          })
-        );
       }
     }
+
+    countries.sort((x, y) => y.area - x.area);
+    this.modernCountries = countries;
 
     const bordersLayer = L.geoJSON(
       { type: "FeatureCollection", features: filteredFeatures },
@@ -224,9 +228,58 @@ export class MapEngine {
       }
     );
 
-    this.modernOverlayLayer.clearLayers();
-    bordersLayer.addTo(this.modernOverlayLayer);
-    labelMarkers.forEach(marker => marker.addTo(this.modernOverlayLayer));
+    this.modernBordersLayer.clearLayers();
+    bordersLayer.addTo(this.modernBordersLayer);
+    this.#renderModernLabels();
+  }
+
+  #bboxArea(geometry) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    const walk = c => {
+      if (typeof c[0] === "number") {
+        if (c[0] < minX) minX = c[0];
+        if (c[0] > maxX) maxX = c[0];
+        if (c[1] < minY) minY = c[1];
+        if (c[1] > maxY) maxY = c[1];
+      } else {
+        c.forEach(walk);
+      }
+    };
+    if (geometry?.coordinates) walk(geometry.coordinates);
+    return Number.isFinite(minX) ? (maxX - minX) * (maxY - minY) : 0;
+  }
+
+  // Colisão em espaço de pixels: retângulos centrados em (x, y)
+  #boxOf(x, y, w, h, pad = 0) {
+    return { x1: x - w / 2 - pad, y1: y - h / 2 - pad, x2: x + w / 2 + pad, y2: y + h / 2 + pad };
+  }
+
+  #boxesOverlap(a, b) {
+    return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+  }
+
+  #renderModernLabels() {
+    if (!this.map || !this.modernLabelsLayer) return;
+    this.modernLabelsLayer.clearLayers();
+
+    const placed = [];
+    for (const country of this.modernCountries) {
+      const pt = this.map.latLngToLayerPoint(country.latLng);
+      const box = this.#boxOf(pt.x, pt.y, country.name.length * 7 + 14, 16, 3);
+      if (placed.some(other => this.#boxesOverlap(box, other))) continue;
+      placed.push(box);
+
+      L.marker(country.latLng, {
+        icon: L.divIcon({
+          className: "modern-country-label",
+          iconSize: [0, 0],
+          html: `<span>${country.name}</span>`
+        }),
+        interactive: false,
+        keyboard: false,
+        pane: "modernReferencePane"
+      }).addTo(this.modernLabelsLayer);
+    }
   }
 
   #resolveCountryName(props, regionNames) {
@@ -323,6 +376,7 @@ export class MapEngine {
     if (eraKey !== this.lastRenderedEraKey) {
       this.lastRenderedEraKey = eraKey;
       this.lastTerritoriesGeo = snapshot.territories;
+      this.#closeSpiderfy();
       this.#renderTerritories(snapshot.territories);
     }
 
@@ -488,8 +542,18 @@ export class MapEngine {
     if (!featureCollection?.features?.length || !this.map) return;
 
     const zoom = this.map.getZoom();
+    const tierMetrics = {
+      "label-tier-major": { cw: 10.8, h: 18 },
+      "label-tier-medium": { cw: 8.6, h: 15 },
+      "label-tier-minor": { cw: 7.2, h: 13 }
+    };
 
-    for (const feature of featureCollection.features) {
+    const sorted = [...featureCollection.features].sort(
+      (x, y) => Number(y.properties?.area || 0) - Number(x.properties?.area || 0)
+    );
+    const placed = [];
+
+    for (const feature of sorted) {
       const props = feature.properties || {};
       const displayName = i18n.getName(props);
       if (!displayName || !Array.isArray(props.centro) || props.centro.length !== 2) continue;
@@ -513,6 +577,13 @@ export class MapEngine {
 
       const latLng = [props.centro[1], props.centro[0]];
       const cleanLabel = displayName.replace(/\s*\([^)]*\)/g, "");
+
+      const m = tierMetrics[tierClass];
+      const pt = this.map.latLngToLayerPoint(latLng);
+      const box = this.#boxOf(pt.x, pt.y, cleanLabel.length * m.cw + 8, m.h, 3);
+      if (placed.some(other => this.#boxesOverlap(box, other))) continue;
+      placed.push(box);
+
       const labelIcon = L.divIcon({
         className: `territory-map-label ${tierClass}`,
         iconSize: [0, 0],
@@ -604,27 +675,87 @@ export class MapEngine {
     });
   }
 
+  #pinSymbolHtml(item) {
+    if (item.tipo === "batalha") return `<span class="pin-symbol pin-battle">⚔</span>`;
+    if (item.tipo === "sitio") return `<span class="pin-symbol pin-site"></span>`;
+    if (item.tipo === "monumento") return `<span class="pin-symbol pin-monument">★</span>`;
+    return `<span class="pin-symbol pin-city"></span>`;
+  }
+
+  #createPinMarker(item, latLng, showLabel) {
+    const itemName = i18n.getName(item);
+    const modernLoc = i18n.getModernLocation(item);
+    const compactClass = showLabel ? "" : " atlas-pin-compact";
+    const labelHtml = showLabel ? `<span class="pin-label">${itemName}</span>` : "";
+
+    const icon = L.divIcon({
+      className: "atlas-marker-wrapper",
+      iconSize: [0, 0],
+      html: `<div class="atlas-pin${compactClass}">
+               ${this.#pinSymbolHtml(item)}
+               ${labelHtml}
+             </div>`
+    });
+
+    const marker = L.marker(latLng, { icon });
+    const typeLabel = i18n.getTypeLabel(item.tipo);
+    const tooltipText = modernLoc
+      ? `<strong>${itemName}</strong><br/><small>${typeLabel} · ${modernLoc}</small>`
+      : `<strong>${itemName}</strong>`;
+    marker.bindTooltip(tooltipText, { direction: "top", offset: [0, -14] });
+    marker.on("click", () => this.#selectEntity(item));
+    return marker;
+  }
+
+  #closeSpiderfy() {
+    this.spiderLayer?.clearLayers();
+  }
+
+  #spiderfy(members, centerLatLng) {
+    this.#closeSpiderfy();
+    const center = this.map.latLngToLayerPoint(centerLatLng);
+    const count = members.length;
+    const radius = Math.max(30, Math.min(54, 24 + count * 4));
+
+    members.forEach((entry, index) => {
+      const angle = -Math.PI / 2 + (2 * Math.PI * index) / count;
+      const target = L.point(
+        center.x + Math.cos(angle) * radius,
+        center.y + Math.sin(angle) * radius
+      );
+      const targetLatLng = this.map.layerPointToLatLng(target);
+
+      L.polyline([centerLatLng, targetLatLng], {
+        color: "#d9a94e",
+        weight: 1.6,
+        opacity: 0.85,
+        interactive: false
+      }).addTo(this.spiderLayer);
+
+      this.#createPinMarker(entry.item, targetLatLng, false)
+        .setZIndexOffset(1000)
+        .addTo(this.spiderLayer);
+    });
+  }
+
   #renderCities(cities) {
     this.layers.cities.clearLayers();
+    this.#closeSpiderfy();
     if (!this.map || !cities?.length) return;
 
     const zoom = this.map.getZoom();
+    const radius = zoom <= 6 ? 24 : zoom <= 8 ? 20 : 16;
 
+    const visible = [];
     cities.forEach(item => {
       if (!item.coordenadas || item.coordenadas.length < 2) return;
-
       const imp = item.importancia ?? 2;
 
-      // Hierarquia inteligente por zoom para evitar poluição visual
-      // Zoom 4: apenas importância 1 (sem rótulo fixo)
-      // Zoom 5: imp 1 (com rótulo) + imp 2 (pino discreto com tooltip)
-      // Zoom 6: imp 1 e 2 (com rótulo) + imp 3 (pino discreto com tooltip)
-      // Zoom 7+: todos os pontos com rótulo
+      // Zoom 4: imp 1; zoom 5: imp 1-2; zoom 6+: todos
       const isVisible =
         (zoom <= 4 && imp <= 1) ||
         (zoom === 5 && imp <= 2) ||
         zoom >= 6;
-
       if (!isVisible) return;
 
       const showLabel =
@@ -633,37 +764,95 @@ export class MapEngine {
         zoom >= 7;
 
       const [lon, lat] = item.coordenadas;
+      visible.push({
+        item,
+        imp,
+        showLabel,
+        lat,
+        lon,
+        pt: this.map.latLngToLayerPoint([lat, lon])
+      });
+    });
 
-      let symbolHtml = `<span class="pin-symbol pin-city"></span>`;
-      if (item.tipo === "batalha") {
-        symbolHtml = `<span class="pin-symbol pin-battle">⚔</span>`;
-      } else if (item.tipo === "sitio") {
-        symbolHtml = `<span class="pin-symbol pin-site"></span>`;
-      } else if (item.tipo === "monumento") {
-        symbolHtml = `<span class="pin-symbol pin-monument">★</span>`;
+    visible.sort((x, y) => x.imp - y.imp);
+
+    // Agrupamento guloso por proximidade em pixels (semente = mais importante)
+    const clusters = [];
+    for (const entry of visible) {
+      const home = clusters.find(c => c.seed.pt.distanceTo(entry.pt) <= radius);
+      if (home) home.members.push(entry);
+      else clusters.push({ seed: entry, members: [entry] });
+    }
+
+    // Pegadas de todos os marcadores (evita rótulos sobre outros pinos)
+    const footprints = clusters.map(c => {
+      const lat = c.members.reduce((acc, m) => acc + m.lat, 0) / c.members.length;
+      const lon = c.members.reduce((acc, m) => acc + m.lon, 0) / c.members.length;
+      c.center = [lat, lon];
+      const pt = c.members.length > 1 ? this.map.latLngToLayerPoint(c.center) : c.seed.pt;
+      c.pt = pt;
+      c.footprint = this.#boxOf(pt.x, pt.y, 22, 22);
+      return c.footprint;
+    });
+
+    const labelBoxes = [];
+
+    clusters.forEach(cluster => {
+      if (cluster.members.length === 1) {
+        const { item, showLabel, lat, lon } = cluster.seed;
+        let withLabel = showLabel;
+
+        if (withLabel) {
+          const name = i18n.getName(item) || "";
+          const w = name.length * 6.2 + 16;
+          const labelBox = {
+            x1: cluster.pt.x - w / 2,
+            x2: cluster.pt.x + w / 2,
+            y1: cluster.pt.y + 8,
+            y2: cluster.pt.y + 28
+          };
+          const clash =
+            labelBoxes.some(b => this.#boxesOverlap(labelBox, b)) ||
+            footprints.some(f => f !== cluster.footprint && this.#boxesOverlap(labelBox, f));
+          if (clash) withLabel = false;
+          else labelBoxes.push(labelBox);
+        }
+
+        this.#createPinMarker(item, [lat, lon], withLabel).addTo(this.layers.cities);
+        return;
       }
 
-      const itemName = i18n.getName(item);
-      const modernLoc = i18n.getModernLocation(item);
-      const compactClass = showLabel ? "" : " atlas-pin-compact";
-      const labelHtml = showLabel ? `<span class="pin-label">${itemName}</span>` : "";
+      // Cluster sobreposto: pino dourado com contagem
+      const count = cluster.members.length;
+      const names = cluster.members.map(m => i18n.getName(m.item));
+      const shown = names.slice(0, 4).join(", ");
+      const extra = count > 4 ? ` +${count - 4}` : "";
 
-      const icon = L.divIcon({
-        className: "atlas-marker-wrapper",
-        iconSize: [0, 0],
-        html: `<div class="atlas-pin${compactClass}">
-                 ${symbolHtml}
-                 ${labelHtml}
-               </div>`
+      const marker = L.marker(cluster.center, {
+        icon: L.divIcon({
+          className: "atlas-marker-wrapper",
+          iconSize: [0, 0],
+          html: `<div class="atlas-cluster-pin"><span>${count}</span></div>`
+        }),
+        zIndexOffset: 500
       });
-
-      const marker = L.marker([lat, lon], { icon });
-      const typeLabel = i18n.getTypeLabel(item.tipo);
-      const tooltipText = modernLoc
-        ? `<strong>${itemName}</strong><br/><small>${typeLabel} · ${modernLoc}</small>`
-        : `<strong>${itemName}</strong>`;
-      marker.bindTooltip(tooltipText, { direction: "top", offset: [0, -14] });
-      marker.on("click", () => this.#selectEntity(item));
+      marker.bindTooltip(`<strong>${shown}${extra}</strong>`, { direction: "top", offset: [0, -16] });
+      marker.on("click", ev => {
+        if (ev.originalEvent) L.DomEvent.stopPropagation(ev);
+        const lats = cluster.members.map(m => m.lat);
+        const lons = cluster.members.map(m => m.lon);
+        const span = Math.max(
+          Math.max(...lats) - Math.min(...lats),
+          Math.max(...lons) - Math.min(...lons)
+        );
+        const currentZoom = this.map.getZoom();
+        if (currentZoom < 8 && span > 0.08) {
+          this.map.flyTo(cluster.center, Math.min(currentZoom + 2, 9), { duration: 0.7 });
+        } else {
+          marker.closeTooltip();
+          this.#spiderfy(cluster.members, cluster.center);
+        }
+      });
       marker.addTo(this.layers.cities);
     });
   }
