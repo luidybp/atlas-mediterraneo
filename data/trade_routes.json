@@ -3,264 +3,308 @@
     "id": "rota-obsidiana-egeu",
     "tipo": "rota_comercial",
     "nome": "Rota Neolítica da Obsidiana (Melos–Anatólia–Sicília)",
+    "nomeEn": "Neolithic Obsidian Route (Melos–Anatolia–Sicily)",
     "recurso": "metais",
     "anoInicio": -7000,
     "anoFim": -2500,
     "wikiSlug": "Obsidiana",
     "wikiSlugEn": "Obsidian",
     "resumoLocal": "Mais antiga rede marítima do Mediterrâneo, transportando lâminas vulcânicas de obsidiana da ilha de Melos e Lípara.",
+    "resumoLocalEn": "Oldest maritime exchange network in the Mediterranean, transporting volcanic obsidian blades from the islands of Melos and Lipari.",
     "coordenadas": [[32.83, 37.67], [27.28, 37.53], [24.42, 36.73], [22.76, 37.73], [14.95, 38.47]]
   },
   {
     "id": "rota-cobre-chipre",
     "tipo": "rota_comercial",
     "nome": "Rota do Cobre e Bronze (Chipre–Egito–Egeu)",
+    "nomeEn": "Copper and Bronze Route (Cyprus–Egypt–Aegean)",
     "recurso": "metais",
     "anoInicio": -2200,
     "anoFim": -1050,
     "wikiSlug": "Idade_do_Bronze",
     "wikiSlugEn": "Bronze_Age",
     "resumoLocal": "Rede marítima da Idade do Bronze que distribuía lingotes de cobre de Chipre (Alasiya) em formato de pele de boi pelo Mediterrâneo Oriental.",
-    "coordenadas": [[31.20, 31.30], [35.20, 33.27], [33.38, 35.18], [28.00, 36.20], [25.16, 35.30], [22.76, 37.73]]
+    "resumoLocalEn": "Bronze Age maritime network distributing Cypriot (Alashiya) oxhide copper ingots across the Eastern Mediterranean.",
+    "coordenadas": [[31.2, 31.3], [35.2, 33.27], [33.38, 35.18], [28.0, 36.2], [25.16, 35.3], [22.76, 37.73]]
   },
   {
     "id": "rota-estanho-atlantico",
     "tipo": "rota_comercial",
     "nome": "Rota Ibérico-Atlântica de Cobre, Ouro e Estanho",
+    "nomeEn": "Ibero-Atlantic Copper, Gold, and Tin Route",
     "recurso": "metais",
     "anoInicio": -2200,
     "anoFim": -146,
     "wikiSlug": "Tartessos",
     "wikiSlugEn": "Tin_sources_and_trade_during_antiquity",
     "resumoLocal": "Conexão estratégica entre as jazidas metálicas de Portugal e Tartessos e os portos de fenícios, cartagineses e gregos.",
-    "coordenadas": [[-8.61, 41.15], [-9.14, 38.72], [-6.29, 36.53], [-4.42, 36.72], [10.32, 36.85], [25.00, 35.00], [35.20, 33.27]]
+    "resumoLocalEn": "Strategic link connecting the metal ore deposits of Portugal and Tartessos with Phoenician, Carthaginian, and Greek ports.",
+    "coordenadas": [[-8.61, 41.15], [-9.14, 38.72], [-6.29, 36.53], [-4.42, 36.72], [10.32, 36.85], [25.0, 35.0], [35.2, 33.27]]
   },
   {
     "id": "rota-prata-hispania",
     "tipo": "rota_comercial",
     "nome": "Rota da Prata e Chumbo Ibéricos (Cartago Nova–Roma)",
+    "nomeEn": "Iberian Silver and Lead Route (Carthago Nova–Rome)",
     "recurso": "metais",
     "anoInicio": -600,
     "anoFim": 400,
     "wikiSlug": "Hispânia",
     "wikiSlugEn": "Roman_metallurgy",
     "resumoLocal": "Escoamento da prata de Cartagena, Rio Tinto e ouro do noroeste ibérico que financiou tanto Aníbal quanto a moeda denário de Roma.",
-    "coordenadas": [[-6.58, 37.70], [-0.98, 37.60], [2.65, 39.57], [9.12, 39.22], [12.29, 41.76]]
+    "resumoLocalEn": "Export of silver from Cartagena and Rio Tinto and gold from northwestern Iberia that financed both Hannibal and Rome's silver denarius.",
+    "coordenadas": [[-6.58, 37.7], [-0.98, 37.6], [2.65, 39.57], [9.12, 39.22], [12.29, 41.76]]
   },
   {
     "id": "rota-graos-mar-negro",
     "tipo": "rota_comercial",
     "nome": "Corredor de Grãos do Mar Negro (Crimeia–Atenas)",
+    "nomeEn": "Black Sea Grain Corridor (Crimea–Athens)",
     "recurso": "graos",
     "anoInicio": -1300,
     "anoFim": 1453,
     "wikiSlug": "Estreito_de_Dardanelos",
     "wikiSlugEn": "Dardanelles",
     "resumoLocal": "Rota vital de trigo e cevada das planícies pônticas atravessando o Bósforo e os Dardanelos para abastecer o Egeu.",
-    "coordenadas": [[36.47, 45.35], [32.00, 43.20], [28.98, 41.01], [26.24, 39.96], [24.60, 38.60], [23.73, 37.98]]
+    "resumoLocalEn": "Vital wheat and barley lifeline from the Pontic steppes passing through the Bosphorus and Dardanelles to feed the Aegean.",
+    "coordenadas": [[36.47, 45.35], [32.0, 43.2], [28.98, 41.01], [26.24, 39.96], [24.6, 38.6], [23.73, 37.98]]
   },
   {
     "id": "rota-graos-roma",
     "tipo": "rota_comercial",
     "nome": "Rota Imperial da Anona (Egito e Cartago–Roma)",
+    "nomeEn": "Imperial Annona Grain Route (Egypt & Carthage–Rome)",
     "recurso": "graos",
     "anoInicio": -146,
     "anoFim": 476,
     "wikiSlug": "Anona_(Roma_Antiga)",
     "wikiSlugEn": "Cura_Annonae",
     "resumoLocal": "Gigantescas frotas estatais de trigo de Alexandria, Sicília e Cartago até Óstia para alimentar um milhão de habitantes em Roma.",
-    "coordenadas": [[29.92, 31.20], [21.86, 33.80], [14.00, 36.80], [10.32, 36.85], [12.29, 41.76]]
+    "resumoLocalEn": "Massive state-sponsored grain fleets sailing from Alexandria, Sicily, and Carthage to Ostia to feed Rome's one million inhabitants.",
+    "coordenadas": [[29.92, 31.2], [21.86, 33.8], [14.0, 36.8], [10.32, 36.85], [12.29, 41.76]]
   },
   {
     "id": "rota-graos-constantinopla",
     "tipo": "rota_comercial",
     "nome": "Frota de Grãos do Egito a Constantinopla",
+    "nomeEn": "Egypt-to-Constantinople Grain Fleet",
     "recurso": "graos",
     "anoInicio": 330,
     "anoFim": 1914,
     "wikiSlug": "Constantinopla",
     "wikiSlugEn": "Constantinople",
     "resumoLocal": "Eixo de abastecimento de trigo, arroz e açúcar entre Alexandria e a capital imperial (primeiro bizantina, depois otomana).",
-    "coordenadas": [[29.92, 31.20], [28.22, 36.44], [26.30, 38.50], [26.24, 39.96], [28.98, 41.01]]
+    "resumoLocalEn": "Primary supply axis carrying wheat, rice, and sugar between Alexandria and the imperial capital (first Byzantine, later Ottoman).",
+    "coordenadas": [[29.92, 31.2], [28.22, 36.44], [26.3, 38.5], [26.24, 39.96], [28.98, 41.01]]
   },
   {
     "id": "rota-trigo-odessa",
     "tipo": "rota_comercial",
     "nome": "Rota do Trigo de Odessa ao Mediterrâneo Ocidental",
+    "nomeEn": "Odesa Wheat Route to the Western Mediterranean",
     "recurso": "graos",
     "anoInicio": 1794,
     "anoFim": 1922,
     "wikiSlug": "Odessa",
     "wikiSlugEn": "Odesa",
     "resumoLocal": "Exportação maciça de trigo ucraniano e russo pelo Mar Negro e Estreitos rumo a Marselha, Gênova e Europa Ocidental.",
-    "coordenadas": [[30.72, 46.48], [28.98, 41.01], [23.50, 36.40], [15.55, 38.19], [8.93, 44.41], [5.37, 43.30]]
+    "resumoLocalEn": "Massive export of Ukrainian and Russian wheat across the Black Sea and Turkish Straits toward Marseille, Genoa, and Western Europe.",
+    "coordenadas": [[30.72, 46.48], [28.98, 41.01], [23.5, 36.4], [15.55, 38.19], [8.93, 44.41], [5.37, 43.3]]
   },
   {
     "id": "rota-incenso-nabateia",
     "tipo": "rota_comercial",
     "nome": "Rota do Incenso e Mirra (Arábia–Petra–Gaza)",
+    "nomeEn": "Incense and Myrrh Route (Arabia–Petra–Gaza)",
     "recurso": "especiarias",
     "anoInicio": -400,
     "anoFim": 300,
     "wikiSlug": "Rota_do_Incenso",
     "wikiSlugEn": "Incense_trade_route",
     "resumoLocal": "Caravanas de dromedários conduzidas pelos nabateus levando incenso, mirra e especiarias indianas de Petra ao porto de Gaza e Alexandria.",
-    "coordenadas": [[36.80, 27.50], [35.44, 30.33], [34.47, 31.50], [29.92, 31.20]]
+    "resumoLocalEn": "Nabataean dromedary caravans carrying frankincense, myrrh, and Indian spices from Petra to the ports of Gaza and Alexandria.",
+    "coordenadas": [[36.8, 27.5], [35.44, 30.33], [34.47, 31.5], [29.92, 31.2]]
   },
   {
     "id": "rota-seda-palmira",
     "tipo": "rota_comercial",
     "nome": "Rota Caravaneira de Palmira (Mesopotâmia–Antioquia)",
+    "nomeEn": "Palmyra Caravan Route (Mesopotamia–Antioch)",
     "recurso": "especiarias",
     "anoInicio": -200,
     "anoFim": 750,
     "wikiSlug": "Rota_da_Seda",
     "wikiSlugEn": "Silk_Road",
     "resumoLocal": "Braço ocidental da Rota da Seda conectando Ctesifonte e o Golfo Pérsico através de Palmira e Alepo aos portos mediterrâneos.",
-    "coordenadas": [[44.58, 33.09], [40.89, 34.55], [38.27, 34.55], [36.16, 36.20]]
+    "resumoLocalEn": "Western branch of the Silk Road linking Ctesiphon and the Persian Gulf via Palmyra and Aleppo to Mediterranean ports.",
+    "coordenadas": [[44.58, 33.09], [40.89, 34.55], [38.27, 34.55], [36.16, 36.2]]
   },
   {
     "id": "rota-especiarias-levante",
     "tipo": "rota_comercial",
     "nome": "Rota Veneziana das Especiarias (Alexandria–Veneza)",
+    "nomeEn": "Venetian Spice Route (Alexandria–Venice)",
     "recurso": "especiarias",
     "anoInicio": 950,
     "anoFim": 1650,
     "wikiSlug": "República_de_Veneza",
     "wikiSlugEn": "Venetian_maritime_republic",
     "resumoLocal": "Comboios estatais (muda) de galeras venezianas trazendo pimenta, cravo, canela e seda de Alexandria, Beirute e Creta até Veneza.",
-    "coordenadas": [[35.50, 33.89], [29.92, 31.20], [25.14, 35.34], [19.92, 39.62], [16.50, 42.60], [12.32, 45.44]]
+    "resumoLocalEn": "State-organized galley convoys (mude) bringing pepper, cloves, cinnamon, and silk from Alexandria, Beirut, and Crete to Venice.",
+    "coordenadas": [[35.5, 33.89], [29.92, 31.2], [25.14, 35.34], [19.92, 39.62], [16.5, 42.6], [12.32, 45.44]]
   },
   {
     "id": "rota-seda-genova-mar-negro",
     "tipo": "rota_comercial",
     "nome": "Rota Genovesa da Seda (Trebizonda/Caffa–Gênova)",
+    "nomeEn": "Genoese Silk Route (Trebizond/Caffa–Genoa)",
     "recurso": "especiarias",
     "anoInicio": 1200,
     "anoFim": 1475,
     "wikiSlug": "República_de_Gênova",
     "wikiSlugEn": "Genoese_colonies",
     "resumoLocal": "Ligação marítima direta de Gênova com seus entrepostos no Mar Negro (Caffa e Trebizonda), captando seda persa e chinesa.",
-    "coordenadas": [[39.72, 41.00], [35.38, 45.03], [28.98, 41.01], [23.00, 36.20], [15.55, 38.19], [8.93, 44.41]]
+    "resumoLocalEn": "Direct maritime link connecting Genoa with its Black Sea trading posts (Caffa and Trebizond), tapping into Persian and Chinese silk.",
+    "coordenadas": [[39.72, 41.0], [35.38, 45.03], [28.98, 41.01], [23.0, 36.2], [15.55, 38.19], [8.93, 44.41]]
   },
   {
     "id": "rota-carreira-india-lisboa",
     "tipo": "rota_comercial",
     "nome": "Carreira da Índia (Entrada Atlântica em Lisboa)",
+    "nomeEn": "Portuguese India Run (Atlantic Gateway into Lisbon)",
     "recurso": "especiarias",
     "anoInicio": 1498,
     "anoFim": 1869,
     "wikiSlug": "Carreira_da_Índia",
     "wikiSlugEn": "Portuguese_India_Armadas",
     "resumoLocal": "Rota oceânica inaugurada por Vasco da Gama que desviou as especiarias orientais do Mediterrâneo otomano-veneziano para Lisboa.",
-    "coordenadas": [[-13.80, 26.00], [-11.50, 32.50], [-8.95, 37.00], [-9.14, 38.72]]
+    "resumoLocalEn": "Oceanic route opened by Vasco da Gama that bypassed the Ottoman-Venetian Mediterranean to bring Eastern spices directly to Lisbon.",
+    "coordenadas": [[-13.8, 26.0], [-11.5, 32.5], [-8.95, 37.0], [-9.14, 38.72]]
   },
   {
     "id": "rota-canal-suez",
     "tipo": "rota_comercial",
     "nome": "Rota dos Vapores pelo Canal de Suez",
+    "nomeEn": "Suez Canal Steamship Route",
     "recurso": "especiarias",
     "anoInicio": 1869,
     "anoFim": 1922,
     "wikiSlug": "Canal_de_Suez",
     "wikiSlugEn": "Suez_Canal",
     "resumoLocal": "Com a abertura do Canal de Suez em 1869, o Mediterrâneo voltou a ser a principal artéria marítima entre a Europa e a Ásia.",
-    "coordenadas": [[33.40, 27.80], [32.34, 30.58], [32.30, 31.26], [14.51, 35.90], [5.37, 43.30], [-5.35, 36.14]]
+    "resumoLocalEn": "With the opening of the Suez Canal in 1869, the Mediterranean once again became the primary maritime artery between Europe and Asia.",
+    "coordenadas": [[33.4, 27.8], [32.34, 30.58], [32.3, 31.26], [14.51, 35.9], [5.37, 43.3], [-5.35, 36.14]]
   },
   {
     "id": "rota-azeite-betica-lusitania",
     "tipo": "rota_comercial",
     "nome": "Rota das Ânforas de Azeite (Lusitânia/Bética–Roma)",
+    "nomeEn": "Olive Oil Amphorae Route (Lusitania/Baetica–Rome)",
     "recurso": "vinho_azeite",
     "anoInicio": -150,
     "anoFim": 450,
     "wikiSlug": "Monte_Testácio",
     "wikiSlugEn": "Monte_Testaccio",
     "resumoLocal": "Milhões de ânforas de azeite e garum de Portugal e Andaluzia navegavam até Óstia — seus cacos formaram o Monte Testácio em Roma.",
+    "resumoLocalEn": "Millions of amphorae of olive oil and garum from Portugal and Andalusia sailed to Ostia—their discarded shards formed Monte Testaccio in Rome.",
     "coordenadas": [[-9.14, 38.72], [-6.29, 36.53], [2.65, 39.57], [9.12, 39.22], [12.29, 41.76]]
   },
   {
     "id": "rota-azeite-africa-roma",
     "tipo": "rota_comercial",
     "nome": "Rota do Azeite e Cerâmica Norte-Africana",
+    "nomeEn": "North African Olive Oil and Pottery Route",
     "recurso": "vinho_azeite",
     "anoInicio": -200,
     "anoFim": 600,
     "wikiSlug": "África_(província_romana)",
     "wikiSlugEn": "Africa_(Roman_province)",
     "resumoLocal": "Exportação em massa de azeite tunisiano e líbio (El Jem, Léptis Magna) e cerâmica fina africana por toda a bacia romana.",
-    "coordenadas": [[14.29, 32.64], [10.71, 35.30], [10.32, 36.85], [13.36, 38.12], [14.27, 40.85], [5.37, 43.30]]
+    "resumoLocalEn": "Mass export of Tunisian and Libyan olive oil (El Jem, Leptis Magna) and African Red Slip ware throughout the Roman basin.",
+    "coordenadas": [[14.29, 32.64], [10.71, 35.3], [10.32, 36.85], [13.36, 38.12], [14.27, 40.85], [5.37, 43.3]]
   },
   {
     "id": "rota-vinho-grego-massalia",
     "tipo": "rota_comercial",
     "nome": "Rota Grega do Vinho e Azeite (Egeu–Siracusa–Massália)",
+    "nomeEn": "Greek Wine and Olive Oil Route (Aegean–Syracuse–Massalia)",
     "recurso": "vinho_azeite",
     "anoInicio": -700,
     "anoFim": 200,
     "wikiSlug": "Colonização_grega",
     "wikiSlugEn": "Greek_colonisation",
     "resumoLocal": "Colonos gregos introduziram a videira e a oliveira no sul da Itália, Sicília, Provença e costa catalã, trocando vinho por metais e grãos.",
-    "coordenadas": [[26.13, 38.37], [23.73, 37.98], [15.29, 37.07], [14.27, 40.85], [5.37, 43.30], [3.12, 42.13]]
+    "resumoLocalEn": "Greek colonists introduced grapevines and olive trees to southern Italy, Sicily, Provence, and the Catalan coast, trading wine for metals and grain.",
+    "coordenadas": [[26.13, 38.37], [23.73, 37.98], [15.29, 37.07], [14.27, 40.85], [5.37, 43.3], [3.12, 42.13]]
   },
   {
     "id": "rota-vinhos-ibericos-modernos",
     "tipo": "rota_comercial",
     "nome": "Rota dos Vinhos Ibéricos e Azeite Mediterrâneo",
+    "nomeEn": "Iberian Wines and Mediterranean Olive Oil Route",
     "recurso": "vinho_azeite",
     "anoInicio": 1500,
     "anoFim": 1922,
     "wikiSlug": "Vinho_do_Porto",
     "wikiSlugEn": "Port_wine",
     "resumoLocal": "Escoamento de vinhos fortificados (Porto, Xerez, Málaga) e azeites ibéricos interligando portos atlânticos e mediterrâneos.",
+    "resumoLocalEn": "Trade in fortified wines (Port, Sherry, Málaga) and Iberian olive oils linking Atlantic and Mediterranean ports.",
     "coordenadas": [[-8.61, 41.15], [-9.14, 38.72], [-6.29, 36.53], [-4.42, 36.72], [2.17, 41.39], [8.93, 44.41]]
   },
   {
     "id": "rota-purpura-fenicia",
     "tipo": "rota_comercial",
     "nome": "Rota Fenícia da Púrpura, Vidro e Cedro",
+    "nomeEn": "Phoenician Purple Dye, Glass, and Cedar Route",
     "recurso": "luxo",
     "anoInicio": -1200,
     "anoFim": -332,
     "wikiSlug": "Púrpura_de_Tiro",
     "wikiSlugEn": "Tyrian_purple",
     "resumoLocal": "Rede comercial de Tiro e Sídon trocando tecidos tingidos com púrpura de murex, vidro e cedro do Líbano até Cartago e Cádis.",
-    "coordenadas": [[35.65, 34.12], [35.20, 33.27], [33.38, 35.18], [25.16, 35.30], [14.51, 35.90], [10.32, 36.85], [-6.29, 36.53]]
+    "resumoLocalEn": "Commercial network of Tyre and Sidon trading murex-dyed Tyrian purple textiles, glassware, and Lebanon cedar as far as Carthage and Cádiz.",
+    "coordenadas": [[35.65, 34.12], [35.2, 33.27], [33.38, 35.18], [25.16, 35.3], [14.51, 35.9], [10.32, 36.85], [-6.29, 36.53]]
   },
   {
     "id": "rota-ouro-sal-saara",
     "tipo": "rota_comercial",
     "nome": "Rota Transaariana do Ouro e do Sal",
+    "nomeEn": "Trans-Saharan Gold and Salt Route",
     "recurso": "luxo",
     "anoInicio": 700,
     "anoFim": 1600,
     "wikiSlug": "Comércio_transaariano",
     "wikiSlugEn": "Trans-Saharan_trade",
     "resumoLocal": "Caravanas de ouro do Sudão ocidental subiam até Marrakech, Fez e Cairuão, abastecendo de ouro Al-Andalus, Sicília e repúblicas italianas.",
-    "coordenadas": [[-7.00, 24.50], [-7.98, 31.63], [-5.00, 34.03], [-5.32, 35.89], [-4.78, 37.88]]
+    "resumoLocalEn": "Gold caravans from the Western Sudan traveled north to Marrakesh, Fez, and Kairouan, supplying gold to Al-Andalus, Sicily, and Italian republics.",
+    "coordenadas": [[-7.0, 24.5], [-7.98, 31.63], [-5.0, 34.03], [-5.32, 35.89], [-4.78, 37.88]]
   },
   {
     "id": "rota-ambar-adriatico",
     "tipo": "rota_comercial",
     "nome": "Rota do Âmbar (Europa Central–Adriático–Roma)",
+    "nomeEn": "Amber Road (Central Europe–Adriatic–Rome)",
     "recurso": "luxo",
     "anoInicio": -500,
     "anoFim": 400,
     "wikiSlug": "Rota_do_Âmbar",
     "wikiSlugEn": "Amber_Road",
     "resumoLocal": "Corredor terrestre que descia do Báltico passando pelo Danúbio (Viena) até Aquileia e o Adriático para suprir Roma de âmbar.",
-    "coordenadas": [[16.37, 48.21], [14.51, 46.05], [13.37, 45.77], [12.32, 45.44], [12.50, 41.90]]
+    "resumoLocalEn": "Overland corridor descending from the Baltic via the Danube (Vienna) to Aquileia and the Adriatic to supply Rome with amber.",
+    "coordenadas": [[16.37, 48.21], [14.51, 46.05], [13.37, 45.77], [12.32, 45.44], [12.5, 41.9]]
   },
   {
     "id": "rota-textil-aragao-italia",
     "tipo": "rota_comercial",
     "nome": "Eixo Têxtil e Bancário Aragão–Florença–Nápoles",
+    "nomeEn": "Aragon–Florence–Naples Textile and Banking Axis",
     "recurso": "luxo",
     "anoInicio": 1250,
     "anoFim": 1700,
     "wikiSlug": "Consulado_do_Mar",
     "wikiSlugEn": "Consulate_of_the_Sea",
     "resumoLocal": "Circulação de lã fina, sedas valencianas, tecidos florentinos e letras de câmbio no eixo marítimo da Coroa de Aragão e Itália.",
-    "coordenadas": [[-0.38, 39.47], [2.17, 41.39], [2.65, 39.57], [10.40, 43.72], [11.26, 43.77], [14.27, 40.85], [13.36, 38.12]]
+    "resumoLocalEn": "Circulation of fine wool, Valencian silks, Florentine cloth, and bills of exchange across the maritime axis of the Crown of Aragon and Italy.",
+    "coordenadas": [[-0.38, 39.47], [2.17, 41.39], [2.65, 39.57], [10.4, 43.72], [11.26, 43.77], [14.27, 40.85], [13.36, 38.12]]
   }
 ]

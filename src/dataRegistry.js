@@ -1,4 +1,5 @@
 import { CONFIG } from "./config.js";
+import { i18n } from "./i18n.js";
 
 export class DataRegistry {
   constructor() {
@@ -179,9 +180,21 @@ export class DataRegistry {
 
     const scored = [];
     for (const item of pool) {
-      const nameNorm = this.#normalizeText(item.nome);
+      const activeNameNorm = this.#normalizeText(i18n.getName(item));
+      const altNameNorm = this.#normalizeText(i18n.isEnglish() ? item.nome : item.nomeEn);
       const haystack = this.#normalizeText(
-        [item.nome, item.nomeAtual, item.resumoLocal, item.protagonistas, item.recurso]
+        [
+          item.nome,
+          item.nomeEn,
+          item.nomeAtual,
+          item.nomeAtualEn,
+          item.resumoLocal,
+          item.resumoLocalEn,
+          item.protagonistas,
+          item.protagonistasEn,
+          item.recurso,
+          item.recurso ? i18n.getTradeResourceLabel(item.recurso) : ""
+        ]
           .filter(Boolean)
           .join(" ")
       );
@@ -189,16 +202,24 @@ export class DataRegistry {
       if (!haystack.includes(q)) continue;
 
       let score = 1;
-      if (nameNorm === q) score = 100;
-      else if (nameNorm.startsWith(q)) score = 60;
-      else if (nameNorm.includes(q)) score = 30;
+      if (activeNameNorm === q) score = 100;
+      else if (altNameNorm === q) score = 92;
+      else if (activeNameNorm.startsWith(q)) score = 60;
+      else if (altNameNorm && altNameNorm.startsWith(q)) score = 55;
+      else if (activeNameNorm.includes(q)) score = 30;
+      else if (altNameNorm && altNameNorm.includes(q)) score = 26;
+
       if (item.tipo === "territorio") score += 4;
       if (item.importancia === 1) score += 5;
 
       scored.push({ item, score });
     }
 
-    scored.sort((a, b) => b.score - a.score || (a.item.nome || "").localeCompare(b.item.nome || ""));
+    scored.sort(
+      (a, b) =>
+        b.score - a.score ||
+        i18n.getName(a.item).localeCompare(i18n.getName(b.item))
+    );
     return scored.slice(0, 16).map(s => s.item);
   }
 

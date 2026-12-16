@@ -1,14 +1,17 @@
 import { CONFIG } from "./config.js";
+import { i18n } from "./i18n.js";
 
 export class MapEngine {
   constructor(containerId, onEntitySelect) {
     this.containerId = containerId;
     this.onEntitySelect = onEntitySelect;
     this.map = null;
+    this.physicalTileLayer = null;
 
     this.modernPane = null;
     this.territoryLabelPane = null;
     this.modernOverlayLayer = null;
+    this.cachedModernGeoJson = null;
     this.modernLoaded = false;
     this.modernLoading = false;
     this.modernOpacity = CONFIG.MODERN_OVERLAY.defaultOpacity;
@@ -32,17 +35,36 @@ export class MapEngine {
       throw new Error("Leaflet (L) não encontrado. Inclua o script do Leaflet no index.html.");
     }
 
+    const isCompactViewport = window.innerWidth <= 768;
+
     this.map = L.map(this.containerId, {
       center: CONFIG.MAP.center,
-      zoom: CONFIG.MAP.zoom,
-      minZoom: CONFIG.MAP.minZoom,
+      zoom: isCompactViewport ? 4 : CONFIG.MAP.zoom,
+      minZoom: isCompactViewport ? 3 : CONFIG.MAP.minZoom,
       maxZoom: CONFIG.MAP.maxZoom,
       maxBounds: CONFIG.MAP.maxBounds,
+      maxBoundsViscosity: 0.85,
       zoomControl: true
     });
 
-    L.tileLayer(CONFIG.TILES.physical.url, {
-      attribution: CONFIG.TILES.physical.attribution
+    let resizeTimer = null;
+    const handleViewportResize = () => {
+      if (!this.map) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        this.map.setMinZoom(window.innerWidth <= 768 ? 3 : CONFIG.MAP.minZoom);
+        this.map.invalidateSize({ pan: false });
+      }, 150);
+    };
+    window.addEventListener("resize", handleViewportResize);
+    window.addEventListener("orientationchange", handleViewportResize);
+
+    const initialAttr = i18n.isEnglish()
+      ? CONFIG.TILES.physical.attributionEn
+      : CONFIG.TILES.physical.attribution;
+
+    this.physicalTileLayer = L.tileLayer(CONFIG.TILES.physical.url, {
+      attribution: initialAttr
     }).addTo(this.map);
 
     // Pane dos territórios atuais (sutil, sem bloquear cliques)
@@ -96,66 +118,36 @@ export class MapEngine {
     }
   }
 
+  refreshLanguage() {
+    if (this.physicalTileLayer && this.map?.attributionControl) {
+      const oldAttr = this.physicalTileLayer.options.attribution;
+      const nextAttr = i18n.isEnglish()
+        ? CONFIG.TILES.physical.attributionEn
+        : CONFIG.TILES.physical.attribution;
+      if (oldAttr !== nextAttr) {
+        this.map.attributionControl.removeAttribution(oldAttr);
+        this.physicalTileLayer.options.attribution = nextAttr;
+        this.map.attributionControl.addAttribution(nextAttr);
+      }
+    }
+
+    if (this.cachedModernGeoJson && this.modernOverlayLayer) {
+      this.#renderModernOverlayGeoJson(this.cachedModernGeoJson);
+    }
+
+    this.lastRenderedEraKey = null;
+  }
+
   async #loadModernOverlay() {
     this.modernLoading = true;
-    const { geoJsonUrl, bounds } = CONFIG.MODERN_OVERLAY;
+    const { geoJsonUrl } = CONFIG.MODERN_OVERLAY;
 
     try {
       const response = await fetch(geoJsonUrl);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const geojson = await response.json();
-
-      const regionNames =
-        typeof Intl !== "undefined" && Intl.DisplayNames
-          ? new Intl.DisplayNames(["pt-BR"], { type: "region" })
-          : null;
-
-      const filteredFeatures = [];
-      const labelMarkers = [];
-
-      for (const feature of geojson.features || []) {
-        const labelPoint = this.#extractLabelPoint(feature, bounds);
-        if (!labelPoint) continue;
-
-        filteredFeatures.push(feature);
-
-        const countryName = this.#resolvePortugueseName(feature.properties || {}, regionNames);
-        if (countryName) {
-          const icon = L.divIcon({
-            className: "modern-country-label",
-            iconSize: [0, 0],
-            html: `<span>${countryName}</span>`
-          });
-
-          labelMarkers.push(
-            L.marker(labelPoint, {
-              icon,
-              interactive: false,
-              keyboard: false,
-              pane: "modernReferencePane"
-            })
-          );
-        }
-      }
-
-      const bordersLayer = L.geoJSON(
-        { type: "FeatureCollection", features: filteredFeatures },
-        {
-          pane: "modernReferencePane",
-          interactive: false,
-          style: {
-            color: "#3b2c1a",
-            weight: 1.1,
-            opacity: 0.75,
-            dashArray: "4, 5",
-            fillOpacity: 0
-          }
-        }
-      );
-
-      this.modernOverlayLayer.clearLayers();
-      bordersLayer.addTo(this.modernOverlayLayer);
-      labelMarkers.forEach(marker => marker.addTo(this.modernOverlayLayer));
+      this.cachedModernGeoJson = geojson;
+      this.#renderModernOverlayGeoJson(geojson);
       this.modernLoaded = true;
     } catch (err) {
       console.warn("[MapEngine] Fallback para tiles de fronteiras da Esri:", err);
@@ -170,8 +162,68 @@ export class MapEngine {
     }
   }
 
-  #resolvePortugueseName(props, regionNames) {
-    if (props.NAME_PT || props.name_pt) {
+  #renderModernOverlayGeoJson(geojson) {
+    const { bounds } = CONFIG.MODERN_OVERLAY;
+    const displayLocale = i18n.isEnglish() ? "en" : "pt-BR";
+    const regionNames =
+      typeof Intl !== "undefined" && Intl.DisplayNames
+        ? new Intl.DisplayNames([displayLocale], { type: "region" })
+        : null;
+
+    const filteredFeatures = [];
+    const labelMarkers = [];
+
+    for (const feature of geojson.features || []) {
+      const labelPoint = this.#extractLabelPoint(feature, bounds);
+      if (!labelPoint) continue;
+
+      filteredFeatures.push(feature);
+
+      const countryName = this.#resolveCountryName(feature.properties || {}, regionNames);
+      if (countryName) {
+        const icon = L.divIcon({
+          className: "modern-country-label",
+          iconSize: [0, 0],
+          html: `<span>${countryName}</span>`
+        });
+
+        labelMarkers.push(
+          L.marker(labelPoint, {
+            icon,
+            interactive: false,
+            keyboard: false,
+            pane: "modernReferencePane"
+          })
+        );
+      }
+    }
+
+    const bordersLayer = L.geoJSON(
+      { type: "FeatureCollection", features: filteredFeatures },
+      {
+        pane: "modernReferencePane",
+        interactive: false,
+        style: {
+          color: "#3b2c1a",
+          weight: 1.1,
+          opacity: 0.75,
+          dashArray: "4, 5",
+          fillOpacity: 0
+        }
+      }
+    );
+
+    this.modernOverlayLayer.clearLayers();
+    bordersLayer.addTo(this.modernOverlayLayer);
+    labelMarkers.forEach(marker => marker.addTo(this.modernOverlayLayer));
+  }
+
+  #resolveCountryName(props, regionNames) {
+    if (i18n.isEnglish()) {
+      if (props.NAME_EN || props.name_en) {
+        return props.NAME_EN || props.name_en;
+      }
+    } else if (props.NAME_PT || props.name_pt) {
       return props.NAME_PT || props.name_pt;
     }
 
@@ -288,11 +340,12 @@ export class MapEngine {
       },
       onEachFeature: (feature, layer) => {
         const props = feature.properties || {};
-        layer.bindTooltip(props.nome || "Território", { sticky: true });
+        const displayName = i18n.getName(props) || i18n.t("territoryDefaultTooltip");
+        layer.bindTooltip(displayName, { sticky: true });
         layer.on("mouseover", () => layer.setStyle({ fillOpacity: 0.48, weight: 2.5 }));
         layer.on("mouseout", () => geoLayer.resetStyle(layer));
         layer.on("click", () => {
-          this.onEntitySelect({ ...props, tipo: "territorio" });
+          this.#selectEntity({ ...props, tipo: "territorio" });
         });
       }
     });
@@ -309,7 +362,8 @@ export class MapEngine {
 
     for (const feature of featureCollection.features) {
       const props = feature.properties || {};
-      if (!props.nome || !Array.isArray(props.centro) || props.centro.length !== 2) continue;
+      const displayName = i18n.getName(props);
+      if (!displayName || !Array.isArray(props.centro) || props.centro.length !== 2) continue;
 
       const area = Number(props.area || 0);
       let minZoom = 7;
@@ -329,7 +383,7 @@ export class MapEngine {
       if (zoom < minZoom) continue;
 
       const latLng = [props.centro[1], props.centro[0]];
-      const cleanLabel = props.nome.replace(/\s*\([^)]*\)/g, "");
+      const cleanLabel = displayName.replace(/\s*\([^)]*\)/g, "");
       const labelIcon = L.divIcon({
         className: `territory-map-label ${tierClass}`,
         iconSize: [0, 0],
@@ -353,7 +407,8 @@ export class MapEngine {
       const rawLatLngs = route.coordenadas.map(([lon, lat]) => [lat, lon]);
       const smoothLatLngs = this.#smoothRoute(rawLatLngs);
       const color = CONFIG.COLORS.trade[route.recurso] || CONFIG.COLORS.trade.padrao;
-      const resourceLabel = CONFIG.TRADE_RESOURCE_LABELS[route.recurso] || route.recurso || "Comércio";
+      const routeName = i18n.getName(route);
+      const resourceLabel = i18n.getTradeResourceLabel(route.recurso);
 
       const line = L.polyline(smoothLatLngs, {
         color,
@@ -363,8 +418,8 @@ export class MapEngine {
         className: "animated-trade-line"
       });
 
-      line.bindTooltip(`⚓ ${route.nome} · ${resourceLabel}`, { sticky: true });
-      line.on("click", () => this.onEntitySelect(route));
+      line.bindTooltip(`⚓ ${routeName} · ${resourceLabel}`, { sticky: true });
+      line.on("click", () => this.#selectEntity(route));
       line.addTo(this.layers.tradeRoutes);
     });
   }
@@ -386,6 +441,8 @@ export class MapEngine {
         interactive: false
       }).addTo(this.layers.campaigns);
 
+      const campName = i18n.getName(camp);
+
       const line = L.polyline(smoothLatLngs, {
         color,
         weight: 3.1,
@@ -394,8 +451,8 @@ export class MapEngine {
         className: "animated-campaign-line"
       });
 
-      line.bindTooltip(`⚔️ ${camp.nome}`, { sticky: true });
-      line.on("click", () => this.onEntitySelect(camp));
+      line.bindTooltip(`⚔️ ${campName}`, { sticky: true });
+      line.on("click", () => this.#selectEntity(camp));
       line.addTo(this.layers.campaigns);
 
       const prev = smoothLatLngs[smoothLatLngs.length - 2];
@@ -412,8 +469,8 @@ export class MapEngine {
       });
 
       const arrowMarker = L.marker(end, { icon: arrowIcon });
-      arrowMarker.bindTooltip(`⚔️ ${camp.nome}`);
-      arrowMarker.on("click", () => this.onEntitySelect(camp));
+      arrowMarker.bindTooltip(`⚔️ ${campName}`);
+      arrowMarker.on("click", () => this.#selectEntity(camp));
       arrowMarker.addTo(this.layers.campaigns);
     });
   }
@@ -457,8 +514,10 @@ export class MapEngine {
         symbolHtml = `<span class="pin-symbol pin-monument">★</span>`;
       }
 
+      const itemName = i18n.getName(item);
+      const modernLoc = i18n.getModernLocation(item);
       const compactClass = showLabel ? "" : " atlas-pin-compact";
-      const labelHtml = showLabel ? `<span class="pin-label">${item.nome}</span>` : "";
+      const labelHtml = showLabel ? `<span class="pin-label">${itemName}</span>` : "";
 
       const icon = L.divIcon({
         className: "atlas-marker-wrapper",
@@ -470,12 +529,12 @@ export class MapEngine {
       });
 
       const marker = L.marker([lat, lon], { icon });
-      const typeLabel = CONFIG.TYPE_LABELS[item.tipo] || "";
-      const tooltipText = item.nomeAtual
-        ? `<strong>${item.nome}</strong><br/><small>${typeLabel} · ${item.nomeAtual}</small>`
-        : `<strong>${item.nome}</strong>`;
+      const typeLabel = i18n.getTypeLabel(item.tipo);
+      const tooltipText = modernLoc
+        ? `<strong>${itemName}</strong><br/><small>${typeLabel} · ${modernLoc}</small>`
+        : `<strong>${itemName}</strong>`;
       marker.bindTooltip(tooltipText, { direction: "top", offset: [0, -14] });
-      marker.on("click", () => this.onEntitySelect(item));
+      marker.on("click", () => this.#selectEntity(item));
       marker.addTo(this.layers.cities);
     });
   }
@@ -510,6 +569,11 @@ export class MapEngine {
     return current;
   }
 
+  #selectEntity(entity) {
+    this.map?.eachLayer(layer => layer.closeTooltip?.());
+    this.onEntitySelect(entity);
+  }
+
   focusOn(coordenadas, zoom = 7) {
     if (!this.map || !coordenadas) return;
 
@@ -519,7 +583,8 @@ export class MapEngine {
 
     const [lon, lat] = point;
     if (typeof lat === "number" && typeof lon === "number") {
-      this.map.flyTo([lat, lon], zoom, { duration: 0.9 });
+      const targetZoom = window.innerWidth <= 960 ? Math.min(zoom, 6) : zoom;
+      this.map.flyTo([lat, lon], targetZoom, { duration: 0.9 });
     }
   }
 

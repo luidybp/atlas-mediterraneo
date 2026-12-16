@@ -1,6 +1,7 @@
 import { CONFIG } from "./config.js";
 import { DataRegistry } from "./dataRegistry.js";
 import { WikiService } from "./wikiService.js";
+import { SourceService } from "./sourceService.js";
 import { TimelineEngine } from "./timelineEngine.js";
 import { MapEngine } from "./mapEngine.js";
 import { UIController } from "./uiController.js";
@@ -24,6 +25,7 @@ const appState = {
 async function bootstrap() {
   const registry = new DataRegistry();
   const wiki = new WikiService();
+  const sources = new SourceService();
   const timeline = new TimelineEngine(CONFIG.INITIAL_YEAR);
 
   let ui = null;
@@ -45,6 +47,7 @@ async function bootstrap() {
     timeline,
     registry,
     wiki,
+    sources,
     mapEngine,
     state: appState,
     onStateChange: refreshMap
@@ -63,16 +66,10 @@ async function bootstrap() {
     refreshMap();
   });
 
-  // Carrega JSONs base + índice global de territórios e renderiza estado inicial (1200 a.C.)
-  await registry.loadCoreData();
+  // Carrega JSONs base + índice global de territórios + biblioteca em domínio público
+  await Promise.all([registry.loadCoreData(), sources.loadBooks()]);
 
-  ui.updateTimelineDisplay({
-    year: timeline.currentYear,
-    formatted: TimelineEngine.formatYear(timeline.currentYear),
-    sliderPos: timeline.yearToSlider(timeline.currentYear),
-    era: timeline.getCurrentEra(),
-    isPlaying: false
-  });
+  ui.updateTimelineDisplay(timeline.getPayload());
 
   await refreshMap();
 }

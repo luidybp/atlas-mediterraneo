@@ -1,4 +1,5 @@
 import { CONFIG } from "./config.js";
+import { i18n } from "./i18n.js";
 
 export class TimelineEngine {
   constructor(initialYear = CONFIG.INITIAL_YEAR) {
@@ -16,23 +17,23 @@ export class TimelineEngine {
     return () => this.listeners.delete(callback);
   }
 
-  #emit() {
-    const payload = {
+  getPayload() {
+    return {
       year: this.currentYear,
       formatted: TimelineEngine.formatYear(this.currentYear),
       sliderPos: this.yearToSlider(this.currentYear),
       era: this.getCurrentEra(),
       isPlaying: this.isPlaying
     };
+  }
+
+  #emit() {
+    const payload = this.getPayload();
     this.listeners.forEach(fn => fn(payload));
   }
 
   static formatYear(year) {
-    if (typeof year !== "number" || Number.isNaN(year)) return "—";
-    const rounded = Math.round(year);
-    if (rounded < 0) return `${Math.abs(rounded)} a.C.`;
-    if (rounded === 0) return "1 d.C.";
-    return `${rounded} d.C.`;
+    return i18n.formatYear(year);
   }
 
   sliderToYear(pos) {
@@ -77,7 +78,7 @@ export class TimelineEngine {
     return {
       eraId: activeStop.eraId,
       detailedEraId: detailedEra?.id || activeStop.eraId,
-      eraName: detailedEra?.eraName || activeStop.eraName
+      eraName: i18n.getEraName(detailedEra || activeStop)
     };
   }
 

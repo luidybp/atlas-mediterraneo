@@ -1,42 +1,45 @@
 import { CONFIG } from "./config.js";
+import { i18n } from "./i18n.js";
 
 export class WikiService {
   constructor() {
     this.memoryCache = new Map();
   }
 
-  async fetchSummary(entity) {
+  async fetchSummary(entity, preferredLang = i18n.getLanguage()) {
     const slugPt = entity.wikiSlug;
     const slugEn = entity.wikiSlugEn || entity.wikiSlug;
 
     if (!slugPt && !slugEn) {
-      return this.#buildLocalFallback(entity);
+      return this.#buildLocalFallback(entity, preferredLang);
     }
 
-    const cacheKey = slugPt || slugEn;
+    const primarySlug = preferredLang === "en" ? (slugEn || slugPt) : (slugPt || slugEn);
+    const cacheKey = `${preferredLang}_${primarySlug}`;
     const cached = this.#readCache(cacheKey);
     if (cached) return cached;
 
-    // 1. Tentativa principal em PT-BR
-    if (slugPt) {
-      const ptData = await this.#queryEndpoint(CONFIG.WIKI.ptEndpoint, slugPt, "pt");
-      if (ptData) {
-        this.#writeCache(cacheKey, ptData);
-        return ptData;
+    const attempts =
+      preferredLang === "en"
+        ? [
+            { endpoint: CONFIG.WIKI.enEndpoint, slug: slugEn, lang: "en" },
+            { endpoint: CONFIG.WIKI.ptEndpoint, slug: slugPt, lang: "pt" }
+          ]
+        : [
+            { endpoint: CONFIG.WIKI.ptEndpoint, slug: slugPt, lang: "pt" },
+            { endpoint: CONFIG.WIKI.enEndpoint, slug: slugEn, lang: "en" }
+          ];
+
+    for (const attempt of attempts) {
+      if (!attempt.slug) continue;
+      const data = await this.#queryEndpoint(attempt.endpoint, attempt.slug, attempt.lang);
+      if (data) {
+        this.#writeCache(cacheKey, data);
+        return data;
       }
     }
 
-    // 2. Fallback automático em EN
-    if (slugEn) {
-      const enData = await this.#queryEndpoint(CONFIG.WIKI.enEndpoint, slugEn, "en");
-      if (enData) {
-        this.#writeCache(cacheKey, enData);
-        return enData;
-      }
-    }
-
-    // 3. Fallback offline usando dados locais
-    return this.#buildLocalFallback(entity);
+    return this.#buildLocalFallback(entity, preferredLang);
   }
 
   async #queryEndpoint(baseUrl, slug, lang) {
@@ -63,16 +66,16 @@ export class WikiService {
     }
   }
 
-  #buildLocalFallback(entity) {
+  #buildLocalFallback(entity, preferredLang) {
+    const isEn = preferredLang === "en";
+    const slug = isEn ? (entity.wikiSlugEn || entity.wikiSlug) : (entity.wikiSlug || entity.wikiSlugEn);
+    const domain = isEn ? "en.wikipedia.org" : "pt.wikipedia.org";
+
     return {
-      title: entity.nome || "Registro Histórico",
-      extract:
-        entity.resumoLocal ||
-        "Resumo indisponível na Wikipédia no momento. Adicione um campo 'resumoLocal' ou verifique o 'wikiSlug' no arquivo JSON.",
+      title: i18n.getName(entity) || i18n.t("untitled"),
+      extract: i18n.getLocalSummary(entity) || i18n.t("wikiLocalFallback"),
       thumbnail: null,
-      url: entity.wikiSlug
-        ? `https://pt.wikipedia.org/wiki/${encodeURIComponent(entity.wikiSlug)}`
-        : null,
+      url: slug ? `https://${domain}/wiki/${encodeURIComponent(slug)}` : null,
       lang: "local",
       source: "local"
     };

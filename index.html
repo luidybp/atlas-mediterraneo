@@ -2,8 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atlas Histórico Interativo do Mediterrâneo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    name="description"
+    content="Explore 9.000 anos de história do Mar Mediterrâneo em 33 eras cartográficas interativas: impérios, cidades, batalhas, monumentos, campanhas militares e rotas comerciais."
+  />
+  <title>Atlas Histórico Interativo do Mediterrâneo (7000 a.C. – 1922 d.C.)</title>
 
   <!-- Fontes clássica (Cinzel) + interface (Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,138 +31,199 @@
 <body>
   <!-- Mapa em tela cheia + vinheta de mapa antigo -->
   <main class="workspace">
-    <div id="map" aria-label="Mapa histórico do Mar Mediterrâneo"></div>
+    <div id="map" aria-label="Mapa histórico do Mar Mediterrâneo" data-i18n-aria-label="mapAriaLabel"></div>
     <div class="map-vignette" aria-hidden="true"></div>
 
-    <!-- Barra superior flutuante em três blocos -->
+    <!-- Barra superior flutuante -->
     <header class="topbar">
-      <div class="brand-card">
-        <div class="brand-title-row">
-          <h1>Atlas Mediterrâneo</h1>
-          <span class="version-badge">V2.0</span>
+      <div class="topbar-main">
+        <button
+          type="button"
+          id="btn-toggle-layers"
+          class="mobile-icon-btn"
+          aria-label="Abrir camadas e filtros"
+          data-i18n-aria-label="toggleLayersAria"
+          data-i18n-title="toggleLayersTitle"
+          aria-controls="layers-panel"
+          aria-expanded="false"
+          title="Camadas e filtros"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+
+        <div class="brand-card">
+          <div class="brand-title-row">
+            <h1 data-i18n="brandTitle">Atlas Mediterrâneo</h1>
+            <span class="version-badge">V2.0</span>
+          </div>
+          <p class="brand-subtitle" data-i18n="brandSubtitle">7000 a.C. — 1922 d.C. · 33 Eras · Fontes Clássicas &amp; Wikipédia</p>
         </div>
-        <p class="brand-subtitle">7000 a.C. — 1922 d.C. · 33 Eras · Wikipédia PT-BR</p>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            id="btn-open-library"
+            class="library-top-btn"
+            aria-label="Abrir biblioteca de livros e fontes históricas em domínio público"
+            data-i18n-aria-label="openLibraryAria"
+            data-i18n-title="openLibraryTitle"
+            title="Biblioteca de Fontes (Domínio Público)"
+          >
+            <span aria-hidden="true">📚</span>
+            <span class="library-btn-label" data-i18n="openLibraryBtn">Fontes</span>
+          </button>
+
+          <div
+            id="lang-switcher"
+            class="lang-switcher"
+            role="group"
+            aria-label="Alternar idioma entre Português e Inglês"
+            data-i18n-aria-label="langSwitchAria"
+          >
+            <button type="button" class="lang-btn active" data-lang="pt" aria-pressed="true">PT</button>
+            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+
+          <button
+            type="button"
+            id="btn-toggle-search"
+            class="mobile-icon-btn"
+            aria-label="Buscar no atlas"
+            data-i18n-aria-label="toggleSearchAria"
+            data-i18n-title="toggleSearchTitle"
+            aria-controls="search-wrapper"
+            aria-expanded="false"
+            title="Buscar"
+          >
+            <span aria-hidden="true">🔍</span>
+          </button>
+        </div>
       </div>
 
-      <div class="search-wrapper">
-        <input
-          type="search"
-          id="search-input"
-          placeholder="Buscar império, cidade, monumento, batalha ou rota (ex: Portugal, Veneza, Al-Andalus, Lepanto)..."
-          autocomplete="off"
-        />
+      <div id="search-wrapper" class="search-wrapper">
+        <div class="search-input-row">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Buscar império, cidade, monumento, batalha ou rota (ex: Portugal, Veneza, Al-Andalus, Lepanto)..."
+            data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            id="btn-close-search"
+            class="btn-close-search"
+            aria-label="Fechar busca"
+            data-i18n-aria-label="closeSearchAria"
+          >
+            &times;
+          </button>
+        </div>
         <ul id="search-results" class="search-results hidden"></ul>
       </div>
-
-      <details class="json-drawer">
-        <summary>Expandir / JSON</summary>
-        <div class="json-drawer-content">
-          <label for="json-import-input">Injetar entidade (JSON):</label>
-          <textarea
-            id="json-import-input"
-            rows="5"
-            placeholder='{"tipo":"monumento","nome":"Torre de Belém","anoInicio":1519,"anoFim":1922,"wikiSlug":"Torre_de_Belém","coordenadas":[-9.21,38.69]}'
-          ></textarea>
-          <div class="json-actions">
-            <button type="button" id="btn-import-json">Adicionar ao mapa</button>
-            <button type="button" id="btn-export-json">Exportar dataset</button>
-          </div>
-        </div>
-      </details>
     </header>
 
+    <div id="panel-backdrop" class="panel-backdrop hidden" aria-hidden="true"></div>
+
     <!-- Painel flutuante esquerdo: Camadas, Filtros e Legenda -->
-    <section class="layers-panel" aria-label="Camadas e filtros">
+    <section id="layers-panel" class="layers-panel" aria-label="Camadas e filtros" data-i18n-aria-label="layersAria">
       <div class="panel-header">
-        <h2>Camadas &amp; Filtros</h2>
+        <h2 data-i18n="layersHeading">Camadas &amp; Filtros</h2>
+        <button
+          type="button"
+          id="layers-close"
+          class="panel-close-btn layers-close"
+          aria-label="Fechar camadas"
+          data-i18n-aria-label="closeLayersAria"
+        >&times;</button>
       </div>
 
       <div class="panel-body">
-        <p class="section-kicker">Territórios</p>
+        <p class="section-kicker" data-i18n="kickerTerritories">Territórios</p>
 
         <label class="layer-toggle">
           <input type="checkbox" id="layer-territories" checked />
           <span class="swatch swatch-territory"></span>
-          <span>Impérios &amp; Reinos</span>
+          <span data-i18n="layerTerritories">Impérios &amp; Reinos</span>
         </label>
 
-        <p class="section-kicker">Pontos Históricos</p>
+        <p class="section-kicker" data-i18n="kickerPoints">Pontos Históricos</p>
         <div class="point-subfilters">
           <label class="point-pill">
             <input type="checkbox" id="layer-cities" checked />
             <i class="leg-dot leg-city"></i>
-            <span>Cidades</span>
+            <span data-i18n="layerCities">Cidades</span>
           </label>
           <label class="point-pill">
             <input type="checkbox" id="layer-sites" checked />
             <i class="leg-diamond leg-site"></i>
-            <span>Sítios</span>
+            <span data-i18n="layerSites">Sítios</span>
           </label>
           <label class="point-pill">
             <input type="checkbox" id="layer-battles" checked />
             <i class="leg-dot leg-battle"></i>
-            <span>Batalhas</span>
+            <span data-i18n="layerBattles">Batalhas</span>
           </label>
           <label class="point-pill">
             <input type="checkbox" id="layer-monuments" checked />
             <i class="leg-star">★</i>
-            <span>Monumentos</span>
+            <span data-i18n="layerMonuments">Monumentos</span>
           </label>
         </div>
 
-        <p class="section-kicker">Guerras &amp; Comércio</p>
+        <p class="section-kicker" data-i18n="kickerWarsTrade">Guerras &amp; Comércio</p>
 
         <label class="layer-toggle">
           <input type="checkbox" id="layer-campaigns" checked />
           <span class="swatch swatch-campaign"></span>
-          <span>Campanhas Militares</span>
+          <span data-i18n="layerCampaigns">Campanhas Militares</span>
         </label>
 
         <label class="layer-toggle">
           <input type="checkbox" id="layer-trade" checked />
           <span class="swatch swatch-trade"></span>
-          <span>Rotas Comerciais</span>
+          <span data-i18n="layerTrade">Rotas Comerciais</span>
         </label>
 
         <div class="trade-subfilters">
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="graos" checked />
             <span class="res-dot" style="background:#eab308"></span>
-            <span>Grãos</span>
+            <span data-i18n="resGrains">Grãos</span>
           </label>
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="metais" checked />
             <span class="res-dot" style="background:#38bdf8"></span>
-            <span>Metais</span>
+            <span data-i18n="resMetals">Metais</span>
           </label>
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="especiarias" checked />
             <span class="res-dot" style="background:#c084fc"></span>
-            <span>Especiarias</span>
+            <span data-i18n="resSpices">Especiarias</span>
           </label>
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="vinho_azeite" checked />
             <span class="res-dot" style="background:#84cc16"></span>
-            <span>Vinho/Azeite</span>
+            <span data-i18n="resWineOil">Vinho/Azeite</span>
           </label>
           <label class="resource-pill">
             <input type="checkbox" name="trade-resource" value="luxo" checked />
             <span class="res-dot" style="background:#f43f5e"></span>
-            <span>Luxo/Púrpura</span>
+            <span data-i18n="resLuxury">Luxo/Púrpura</span>
           </label>
         </div>
 
         <hr />
-        <p class="section-kicker">Referência Moderna</p>
+        <p class="section-kicker" data-i18n="kickerModern">Referência Moderna</p>
 
         <label class="layer-toggle">
           <input type="checkbox" id="layer-modern" checked />
-          <span>Territórios Atuais (sutil)</span>
+          <span data-i18n="layerModern">Territórios Atuais (sutil)</span>
         </label>
 
         <div class="modern-overlay-controls">
           <label for="modern-opacity">
-            Opacidade: <span id="modern-opacity-value">40%</span>
+            <span data-i18n="opacityLabel">Opacidade:</span> <span id="modern-opacity-value">40%</span>
           </label>
           <input
             type="range"
@@ -167,46 +232,88 @@
             max="100"
             value="40"
             aria-label="Opacidade dos territórios atuais"
+            data-i18n-aria-label="modernOpacityAria"
           />
         </div>
 
         <hr />
-        <p class="section-kicker">Legenda Cartográfica</p>
+        <p class="section-kicker" data-i18n="kickerLegend">Legenda Cartográfica</p>
         <div class="cartographic-legend">
-          <span><i class="leg-dot leg-city"></i> Cidade</span>
-          <span><i class="leg-diamond leg-site"></i> Sítio Arq.</span>
-          <span><i class="leg-dot leg-battle"></i> Batalha</span>
-          <span><i class="leg-star">★</i> Monumento</span>
-          <span><i class="leg-line leg-invasion"></i> Campanha</span>
-          <span><i class="leg-line leg-trade"></i> Rota</span>
+          <span><i class="leg-dot leg-city"></i> <span data-i18n="legendCity">Cidade</span></span>
+          <span><i class="leg-diamond leg-site"></i> <span data-i18n="legendSite">Sítio Arq.</span></span>
+          <span><i class="leg-dot leg-battle"></i> <span data-i18n="legendBattle">Batalha</span></span>
+          <span><i class="leg-star">★</i> <span data-i18n="legendMonument">Monumento</span></span>
+          <span><i class="leg-line leg-invasion"></i> <span data-i18n="legendCampaign">Campanha</span></span>
+          <span><i class="leg-line leg-trade"></i> <span data-i18n="legendTrade">Rota</span></span>
         </div>
-        <p class="zoom-hint">Dica: aproxime o zoom para ver cidades secundárias e reinos menores.</p>
+        <p class="zoom-hint" data-i18n="zoomHint">Dica: aproxime o zoom para ver cidades secundárias e reinos menores.</p>
       </div>
     </section>
 
     <!-- Painel lateral direito: Inspetor Wikipédia -->
     <aside id="detail-panel" class="detail-panel hidden" aria-live="polite">
+      <button
+        type="button"
+        id="detail-sheet-handle"
+        class="detail-sheet-handle"
+        aria-label="Expandir ou recolher painel"
+        data-i18n-aria-label="sheetHandleAria"
+      >
+        <span></span>
+      </button>
       <div class="panel-header">
-        <h2>Inspetor Histórico</h2>
-        <button type="button" id="detail-close" class="detail-close" aria-label="Fechar painel">&times;</button>
+        <h2 data-i18n="inspectorHeading">Inspetor Histórico</h2>
+        <div class="detail-header-actions">
+          <button
+            type="button"
+            id="detail-expand"
+            class="detail-expand"
+            aria-label="Expandir painel"
+            data-i18n-aria-label="expandPanelAria"
+            data-i18n-title="expandPanelTitle"
+            title="Expandir"
+          >⤢</button>
+          <button
+            type="button"
+            id="detail-close"
+            class="detail-close"
+            aria-label="Fechar painel"
+            data-i18n-aria-label="closePanelAria"
+          >&times;</button>
+        </div>
       </div>
       <div class="detail-body">
         <p id="detail-meta" class="detail-meta"></p>
         <h3 id="detail-title"></h3>
         <div id="detail-facts" class="detail-facts hidden"></div>
         <p id="detail-local-card" class="detail-local-card hidden"></p>
-        <img id="detail-image" class="detail-image" alt="" style="display: none;" />
-        <p id="detail-extract" class="detail-extract"></p>
-        <a
-          id="detail-link"
-          class="detail-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          style="display: none;"
-        >
-          Ler artigo completo na Wikipédia
-        </a>
+
+        <section id="detail-books-section" class="detail-books-section hidden">
+          <div class="detail-books-header">
+            <h4 data-i18n="booksSectionHeading">Fontes Literárias (Domínio Público)</h4>
+            <button type="button" id="detail-open-library" class="detail-open-library" data-i18n="booksViewAllBtn">
+              Ver acervo
+            </button>
+          </div>
+          <div id="detail-books-list" class="detail-books-list"></div>
+        </section>
+
+        <div class="detail-wiki-section">
+          <p class="detail-section-kicker" data-i18n="wikiSectionKicker">Resumo Enciclopédico (Wikipédia · CC BY-SA)</p>
+          <img id="detail-image" class="detail-image" alt="" style="display: none;" />
+          <p id="detail-extract" class="detail-extract"></p>
+          <a
+            id="detail-link"
+            class="detail-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: none;"
+            data-i18n="readFullWiki"
+          >
+            Ler artigo completo na Wikipédia
+          </a>
+        </div>
       </div>
     </aside>
 
@@ -221,7 +328,7 @@
 
         <div class="timeline-controls">
           <button type="button" id="btn-play">Play</button>
-          <label for="speed-select" class="sr-only">Velocidade</label>
+          <label for="speed-select" class="sr-only" data-i18n="speedLabel">Velocidade</label>
           <select id="speed-select">
             <option value="1" selected>1x</option>
             <option value="2">2x</option>
@@ -237,10 +344,59 @@
         max="1000"
         value="145"
         aria-label="Linha do tempo histórica"
+        data-i18n-aria-label="timelineAria"
       />
 
       <div id="era-buttons" class="era-buttons"></div>
     </footer>
+
+    <!-- Modal: Biblioteca Histórica em Domínio Público -->
+    <div
+      id="library-modal"
+      class="library-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="library-modal-title"
+    >
+      <div class="library-modal-card">
+        <div class="library-modal-header">
+          <div>
+            <h2 id="library-modal-title" data-i18n="libraryModalHeading">Biblioteca Histórica em Domínio Público</h2>
+            <p class="library-legal-notice" data-i18n="libraryLegalNotice">
+              Todas as obras listadas pertencem ao Domínio Público mundial (autores falecidos há mais de 80 anos e edições históricas anteriores a 1929), com acesso gratuito e livre de direitos autorais.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="library-close"
+            class="detail-close library-close"
+            aria-label="Fechar biblioteca de fontes"
+            data-i18n-aria-label="libraryCloseAria"
+          >&times;</button>
+        </div>
+
+        <div class="library-toolbar">
+          <div class="library-tabs" role="tablist">
+            <button type="button" class="library-tab active" data-cat="all" data-i18n="libraryFilterAll">Todas as Obras</button>
+            <button type="button" class="library-tab" data-cat="primary" data-i18n="libraryFilterPrimary">Fontes Primárias</button>
+            <button type="button" class="library-tab" data-cat="classic" data-i18n="libraryFilterClassic">Historiografia Clássica</button>
+          </div>
+
+          <div class="library-search-row">
+            <input
+              type="search"
+              id="library-search-input"
+              placeholder="Filtrar por autor, título, civilização ou tema (ex: Homero, Roma, Portugal)..."
+              data-i18n-placeholder="librarySearchPlaceholder"
+              autocomplete="off"
+            />
+            <span id="library-count" class="library-count"></span>
+          </div>
+        </div>
+
+        <div id="library-grid" class="library-grid"></div>
+      </div>
+    </div>
   </main>
 
   <!-- Leaflet JS -->

@@ -1,21 +1,29 @@
 import { CONFIG } from "./config.js";
+import { i18n } from "./i18n.js";
 import { TimelineEngine } from "./timelineEngine.js";
 
 export class UIController {
-  constructor({ timeline, registry, wiki, mapEngine, state, onStateChange }) {
+  constructor({ timeline, registry, wiki, sources, mapEngine, state, onStateChange }) {
     this.timeline = timeline;
     this.registry = registry;
     this.wiki = wiki;
+    this.sources = sources;
     this.mapEngine = mapEngine;
     this.state = state;
     this.onStateChange = onStateChange;
 
     this.dom = {};
     this.detailReqSeq = 0;
+    this.currentDetailEntity = null;
+    this.lastSnapshot = null;
+    this.libraryCategory = "all";
+    this.libraryQuery = "";
   }
 
   init() {
     this.#cacheDom();
+    i18n.applyDocumentLanguage();
+    this.#syncLanguageButtons();
     this.#renderEraButtons();
     this.#bindEvents();
   }
@@ -42,38 +50,101 @@ export class UIController {
       modernOpacityValue: document.getElementById("modern-opacity-value"),
       tradeSubfilters: document.querySelectorAll("input[name='trade-resource']"),
 
+      topbar: document.querySelector(".topbar"),
+      langButtons: document.querySelectorAll("#lang-switcher .lang-btn"),
+      layersPanel: document.getElementById("layers-panel"),
+      btnToggleLayers: document.getElementById("btn-toggle-layers"),
+      layersClose: document.getElementById("layers-close"),
+      panelBackdrop: document.getElementById("panel-backdrop"),
+
+      searchWrapper: document.getElementById("search-wrapper"),
+      btnToggleSearch: document.getElementById("btn-toggle-search"),
+      btnCloseSearch: document.getElementById("btn-close-search"),
       searchInput: document.getElementById("search-input"),
       searchResults: document.getElementById("search-results"),
 
       detailPanel: document.getElementById("detail-panel"),
+      detailBody: document.querySelector("#detail-panel .detail-body"),
       detailTitle: document.getElementById("detail-title"),
       detailMeta: document.getElementById("detail-meta"),
       detailFacts: document.getElementById("detail-facts"),
       detailLocalCard: document.getElementById("detail-local-card"),
+      detailBooksSection: document.getElementById("detail-books-section"),
+      detailBooksList: document.getElementById("detail-books-list"),
+      detailOpenLibrary: document.getElementById("detail-open-library"),
       detailImage: document.getElementById("detail-image"),
       detailExtract: document.getElementById("detail-extract"),
       detailLink: document.getElementById("detail-link"),
+      detailExpand: document.getElementById("detail-expand"),
+      detailSheetHandle: document.getElementById("detail-sheet-handle"),
       detailClose: document.getElementById("detail-close"),
 
-      btnExportJson: document.getElementById("btn-export-json"),
-      jsonInput: document.getElementById("json-import-input"),
-      btnImportJson: document.getElementById("btn-import-json")
+      btnOpenLibrary: document.getElementById("btn-open-library"),
+      libraryModal: document.getElementById("library-modal"),
+      libraryClose: document.getElementById("library-close"),
+      libraryTabs: document.querySelectorAll(".library-tab"),
+      librarySearchInput: document.getElementById("library-search-input"),
+      libraryCount: document.getElementById("library-count"),
+      libraryGrid: document.getElementById("library-grid")
     };
   }
 
   #renderEraButtons() {
     if (!this.dom.eraButtons) return;
     this.dom.eraButtons.innerHTML = "";
+    const activeEraId = this.timeline.getCurrentEra()?.eraId;
 
     CONFIG.TIMELINE_STOPS.forEach(stop => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "era-chip";
+      if (stop.eraId === activeEraId) btn.classList.add("active");
       btn.dataset.eraId = stop.eraId;
-      btn.textContent = `${stop.label} · ${stop.eraName}`;
+      btn.textContent = `${i18n.getStopLabel(stop)} · ${i18n.getEraName(stop)}`;
       btn.addEventListener("click", () => this.timeline.jumpToEra(stop.eraId));
       this.dom.eraButtons.appendChild(btn);
     });
+  }
+
+  #syncLanguageButtons() {
+    const activeLang = i18n.getLanguage();
+    this.dom.langButtons?.forEach(btn => {
+      const isMatch = btn.dataset.lang === activeLang;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-pressed", String(isMatch));
+    });
+  }
+
+  #handleLanguageChange() {
+    this.#syncLanguageButtons();
+    this.#renderEraButtons();
+    this.updateTimelineDisplay(this.timeline.getPayload());
+
+    if (this.lastSnapshot) {
+      this.updateActiveCounts(this.lastSnapshot);
+    }
+
+    const isExpanded = this.dom.detailPanel?.classList.contains("expanded");
+    this.#syncDetailExpandButton(Boolean(isExpanded));
+
+    if (
+      this.dom.searchInput?.value &&
+      this.dom.searchResults &&
+      !this.dom.searchResults.classList.contains("hidden")
+    ) {
+      this.#renderSearchResults(this.registry.search(this.dom.searchInput.value));
+    }
+
+    this.mapEngine.refreshLanguage();
+    this.onStateChange();
+
+    if (this.currentDetailEntity && !this.dom.detailPanel?.classList.contains("hidden")) {
+      this.showEntityDetails(this.currentDetailEntity, { preserveSheetState: true });
+    }
+
+    if (this.dom.libraryModal && !this.dom.libraryModal.classList.contains("hidden")) {
+      this.#renderLibraryGrid();
+    }
   }
 
   #bindEvents() {
@@ -88,12 +159,89 @@ export class UIController {
       this.timeline.setSpeed(e.target.value);
     });
 
-    // Atalho Espaço para Play/Pause fora de campos de texto
+    // Atalho Espaço para Play/Pause fora de campos de texto e Escape para fechar overlays
     document.addEventListener("keydown", e => {
       const tag = document.activeElement?.tagName;
       if (e.code === "Space" && tag !== "INPUT" && tag !== "TEXTAREA") {
         e.preventDefault();
         this.timeline.togglePlay();
+      } else if (e.key === "Escape") {
+        if (this.dom.libraryModal && !this.dom.libraryModal.classList.contains("hidden")) {
+          this.#closeLibraryModal();
+          return;
+        }
+        this.dom.searchResults?.classList.add("hidden");
+        this.#setMobileSearchOpen(false);
+        this.#setLayersOpen(false);
+        this.#closeDetailPanel();
+      }
+    });
+
+    // Biblioteca de fontes em Domínio Público
+    this.dom.btnOpenLibrary?.addEventListener("click", () => this.#openLibraryModal());
+    this.dom.detailOpenLibrary?.addEventListener("click", () => this.#openLibraryModal());
+    this.dom.libraryClose?.addEventListener("click", () => this.#closeLibraryModal());
+    this.dom.libraryModal?.addEventListener("click", e => {
+      if (e.target === this.dom.libraryModal) {
+        this.#closeLibraryModal();
+      }
+    });
+
+    this.dom.libraryTabs?.forEach(tab => {
+      tab.addEventListener("click", () => {
+        this.libraryCategory = tab.dataset.cat || "all";
+        this.dom.libraryTabs.forEach(btn => {
+          btn.classList.toggle("active", btn === tab);
+        });
+        this.#renderLibraryGrid();
+      });
+    });
+
+    this.dom.librarySearchInput?.addEventListener("input", e => {
+      this.libraryQuery = e.target.value || "";
+      this.#renderLibraryGrid();
+    });
+
+    // Seletor de idioma PT / EN
+    this.dom.langButtons?.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.lang) {
+          i18n.setLanguage(btn.dataset.lang);
+        }
+      });
+    });
+
+    i18n.onChange(() => this.#handleLanguageChange());
+
+    // Controles responsivos: drawer de camadas, busca móvel e bottom sheet
+    this.dom.btnToggleLayers?.addEventListener("click", () => {
+      const isOpen = this.dom.layersPanel?.classList.contains("open");
+      this.#setLayersOpen(!isOpen);
+    });
+    this.dom.layersClose?.addEventListener("click", () => this.#setLayersOpen(false));
+    this.dom.panelBackdrop?.addEventListener("click", () => {
+      this.#setLayersOpen(false);
+      this.#setMobileSearchOpen(false);
+    });
+
+    this.dom.btnToggleSearch?.addEventListener("click", () => {
+      const isOpen = this.dom.topbar?.classList.contains("search-open");
+      this.#setMobileSearchOpen(!isOpen);
+    });
+    this.dom.btnCloseSearch?.addEventListener("click", () => this.#setMobileSearchOpen(false));
+
+    this.dom.detailExpand?.addEventListener("click", () => this.#toggleDetailExpanded());
+    this.dom.detailSheetHandle?.addEventListener("click", () => this.#toggleDetailExpanded());
+
+    window.addEventListener("resize", () => {
+      if (!this.#isCompactLayout()) {
+        this.dom.layersPanel?.classList.remove("open");
+        this.dom.topbar?.classList.remove("search-open");
+        this.dom.detailPanel?.classList.remove("expanded");
+        this.dom.btnToggleLayers?.setAttribute("aria-expanded", "false");
+        this.dom.btnToggleSearch?.setAttribute("aria-expanded", "false");
+        this.dom.panelBackdrop?.classList.add("hidden");
+        this.#syncDetailExpandButton(false);
       }
     });
 
@@ -164,19 +312,81 @@ export class UIController {
 
     // Fechar painel lateral
     this.dom.detailClose?.addEventListener("click", () => {
-      this.dom.detailPanel?.classList.add("hidden");
+      this.#closeDetailPanel();
     });
+  }
 
-    // Exportação e injeção de JSON
-    this.dom.btnExportJson?.addEventListener("click", () => this.#downloadDataset());
-    this.dom.btnImportJson?.addEventListener("click", () => this.#importCustomJson());
+  #isCompactLayout() {
+    return window.innerWidth <= 960;
+  }
+
+  #syncBackdrop() {
+    if (!this.dom.panelBackdrop) return;
+    const layersOpen = this.dom.layersPanel?.classList.contains("open");
+    const shouldShow = this.#isCompactLayout() && Boolean(layersOpen);
+    this.dom.panelBackdrop.classList.toggle("hidden", !shouldShow);
+  }
+
+  #setLayersOpen(open) {
+    if (!this.dom.layersPanel) return;
+    const shouldOpen = Boolean(open) && this.#isCompactLayout();
+    this.dom.layersPanel.classList.toggle("open", shouldOpen);
+    this.dom.btnToggleLayers?.setAttribute("aria-expanded", String(shouldOpen));
+
+    if (shouldOpen) {
+      this.#setMobileSearchOpen(false);
+      this.#closeDetailPanel();
+    }
+    this.#syncBackdrop();
+  }
+
+  #setMobileSearchOpen(open) {
+    if (!this.dom.topbar) return;
+    const shouldOpen = Boolean(open) && this.#isCompactLayout();
+    this.dom.topbar.classList.toggle("search-open", shouldOpen);
+    this.dom.btnToggleSearch?.setAttribute("aria-expanded", String(shouldOpen));
+
+    if (shouldOpen) {
+      this.#setLayersOpen(false);
+      setTimeout(() => this.dom.searchInput?.focus(), 40);
+    } else {
+      this.dom.searchResults?.classList.add("hidden");
+    }
+  }
+
+  #syncDetailExpandButton(expanded) {
+    if (!this.dom.detailExpand) return;
+    this.dom.detailExpand.textContent = expanded ? "⤡" : "⤢";
+    const ariaKey = expanded ? "collapsePanelAria" : "expandPanelAria";
+    const titleKey = expanded ? "collapsePanelTitle" : "expandPanelTitle";
+    this.dom.detailExpand.setAttribute("aria-label", i18n.t(ariaKey));
+    this.dom.detailExpand.title = i18n.t(titleKey);
+  }
+
+  #toggleDetailExpanded(force) {
+    if (!this.dom.detailPanel) return;
+    const next = typeof force === "boolean"
+      ? force
+      : !this.dom.detailPanel.classList.contains("expanded");
+    this.dom.detailPanel.classList.toggle("expanded", next);
+    this.#syncDetailExpandButton(next);
+  }
+
+  #closeDetailPanel() {
+    if (!this.dom.detailPanel) return;
+    this.currentDetailEntity = null;
+    this.dom.detailPanel.classList.add("hidden");
+    this.dom.detailPanel.classList.remove("expanded");
+    this.#syncDetailExpandButton(false);
   }
 
   updateTimelineDisplay({ formatted, sliderPos, era, isPlaying }) {
     if (this.dom.yearLabel) this.dom.yearLabel.textContent = formatted;
     if (this.dom.eraLabel) this.dom.eraLabel.textContent = era.eraName;
     if (this.dom.slider) this.dom.slider.value = sliderPos;
-    if (this.dom.playBtn) this.dom.playBtn.textContent = isPlaying ? "Pausar" : "Play";
+    if (this.dom.playBtn) {
+      this.dom.playBtn.textContent = isPlaying ? i18n.t("pauseBtn") : i18n.t("playBtn");
+    }
 
     document.querySelectorAll(".era-chip").forEach(chip => {
       chip.classList.toggle("active", chip.dataset.eraId === era.eraId);
@@ -184,38 +394,57 @@ export class UIController {
   }
 
   updateActiveCounts(snapshot) {
+    this.lastSnapshot = snapshot;
     if (!this.dom.activeSummary) return;
     const t = snapshot.territories?.features?.length || 0;
     const p = snapshot.cities?.length || 0;
     const c = snapshot.campaigns?.length || 0;
     const r = snapshot.tradeRoutes?.length || 0;
-    this.dom.activeSummary.textContent = `${t} territórios · ${p} pontos · ${c} guerras · ${r} rotas`;
+    const fmt = i18n.t("activeCounts");
+    this.dom.activeSummary.textContent = typeof fmt === "function" ? fmt({ t, p, c, r }) : "";
   }
 
-  async showEntityDetails(entity) {
+  async showEntityDetails(entity, options = {}) {
     if (!this.dom.detailPanel) return;
+
+    this.currentDetailEntity = entity;
+
+    if (this.#isCompactLayout() && !options.preserveSheetState) {
+      this.#setLayersOpen(false);
+      this.#setMobileSearchOpen(false);
+    }
 
     const seq = ++this.detailReqSeq;
 
-    this.dom.detailPanel.classList.remove("hidden");
-    this.dom.detailTitle.textContent = entity.nome || "Sem título";
+    if (options.preserveSheetState) {
+      this.dom.detailPanel.classList.remove("hidden");
+    } else {
+      this.dom.detailPanel.classList.remove("hidden", "expanded");
+      this.#syncDetailExpandButton(false);
+      if (this.dom.detailBody) this.dom.detailBody.scrollTop = 0;
+    }
+
+    this.dom.detailTitle.textContent = i18n.getName(entity) || i18n.t("untitled");
 
     const periodo = `${TimelineEngine.formatYear(entity.anoInicio)} — ${TimelineEngine.formatYear(entity.anoFim)}`;
-    const tipoLabel = CONFIG.TYPE_LABELS[entity.tipo] || (entity.tipo || "registro").replace("_", " ");
+    const tipoLabel = i18n.getTypeLabel(entity.tipo);
     this.dom.detailMeta.textContent = `${tipoLabel} · ${periodo}`;
 
     // Fatos rápidos estruturados
     if (this.dom.detailFacts) {
       const facts = [];
-      if (entity.nomeAtual) {
-        facts.push(`<div><strong>Local atual:</strong> ${entity.nomeAtual}</div>`);
+      const modernLoc = i18n.getModernLocation(entity);
+      const protagonists = i18n.getProtagonists(entity);
+
+      if (modernLoc) {
+        facts.push(`<div><strong>${i18n.t("factModernLocation")}</strong> ${modernLoc}</div>`);
       }
-      if (entity.protagonistas) {
-        facts.push(`<div><strong>Protagonistas:</strong> ${entity.protagonistas}</div>`);
+      if (protagonists) {
+        facts.push(`<div><strong>${i18n.t("factProtagonists")}</strong> ${protagonists}</div>`);
       }
       if (entity.recurso) {
-        const resLabel = CONFIG.TRADE_RESOURCE_LABELS[entity.recurso] || entity.recurso;
-        facts.push(`<div><strong>Comércio:</strong> ${resLabel}</div>`);
+        const resLabel = i18n.getTradeResourceLabel(entity.recurso);
+        facts.push(`<div><strong>${i18n.t("factTrade")}</strong> ${resLabel}</div>`);
       }
       if (facts.length > 0) {
         this.dom.detailFacts.innerHTML = facts.join("");
@@ -228,8 +457,9 @@ export class UIController {
 
     // Síntese curada do Atlas (sempre imediata, mesmo offline)
     if (this.dom.detailLocalCard) {
-      if (entity.resumoLocal) {
-        this.dom.detailLocalCard.textContent = entity.resumoLocal;
+      const localSummary = i18n.getLocalSummary(entity);
+      if (localSummary) {
+        this.dom.detailLocalCard.textContent = localSummary;
         this.dom.detailLocalCard.classList.remove("hidden");
       } else {
         this.dom.detailLocalCard.textContent = "";
@@ -237,22 +467,27 @@ export class UIController {
       }
     }
 
-    this.dom.detailExtract.textContent = "Consultando artigo na Wikipédia...";
+    // Fontes literárias e históricas em Domínio Público
+    this.#renderEntityBooks(entity);
+
+    this.dom.detailExtract.textContent = i18n.t("loadingWiki");
     this.dom.detailImage.style.display = "none";
     this.dom.detailLink.style.display = "none";
 
-    const wikiData = await this.wiki.fetchSummary(entity);
+    const requestedLang = i18n.getLanguage();
+    const wikiData = await this.wiki.fetchSummary(entity, requestedLang);
     if (seq !== this.detailReqSeq) return;
 
     if (wikiData.source === "local") {
-      this.dom.detailExtract.textContent =
-        "Artigo completo da Wikipédia indisponível no momento (modo offline ou slug não encontrado).";
+      this.dom.detailExtract.textContent = i18n.t("wikiUnavailable");
     } else {
       this.dom.detailExtract.textContent = wikiData.extract;
     }
 
-    if (wikiData.lang === "en") {
-      this.dom.detailMeta.textContent += " · (Wikipédia EN)";
+    if (wikiData.lang === "en" && requestedLang !== "en") {
+      this.dom.detailMeta.textContent += i18n.t("wikiFallbackBadgeEn");
+    } else if (wikiData.lang === "pt" && requestedLang !== "pt") {
+      this.dom.detailMeta.textContent += i18n.t("wikiFallbackBadgePt");
     }
 
     if (wikiData.thumbnail) {
@@ -276,31 +511,23 @@ export class UIController {
       return;
     }
 
-    const badgeMap = {
-      territorio: "Império",
-      cidade: "Cidade",
-      sitio: "Sítio",
-      batalha: "Batalha",
-      monumento: "Monumento",
-      campanha_militar: "Guerra",
-      rota_comercial: "Rota"
-    };
-
     results.forEach(item => {
       const li = document.createElement("li");
-      const badge = badgeMap[item.tipo] || "Item";
+      const badge = i18n.getBadgeLabel(item.tipo);
+      const displayName = i18n.getName(item);
       const targetYear = typeof item.anoDestaque === "number" ? item.anoDestaque : item.anoInicio;
       const yearText = TimelineEngine.formatYear(targetYear);
 
       li.innerHTML = `
         <span class="search-badge search-badge-${item.tipo || "default"}">${badge}</span>
-        <span class="search-item-name">${item.nome}</span>
+        <span class="search-item-name">${displayName}</span>
         <span class="search-item-year">${yearText}</span>
       `;
 
       li.addEventListener("click", () => {
         this.dom.searchResults.classList.add("hidden");
-        this.dom.searchInput.value = item.nome;
+        this.dom.searchInput.value = displayName;
+        this.#setMobileSearchOpen(false);
 
         if (typeof targetYear === "number") {
           this.timeline.pause();
@@ -319,27 +546,119 @@ export class UIController {
     this.dom.searchResults.classList.remove("hidden");
   }
 
-  #downloadDataset() {
-    const blob = new Blob([this.registry.exportDataset()], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "atlas-mediterraneo-dataset.json";
-    a.click();
-    URL.revokeObjectURL(url);
+  #escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  #importCustomJson() {
-    if (!this.dom.jsonInput) return;
-    try {
-      const parsed = JSON.parse(this.dom.jsonInput.value);
-      const items = Array.isArray(parsed) ? parsed : [parsed];
-      items.forEach(item => this.registry.registerCustomEntity(item));
-      this.dom.jsonInput.value = "";
-      this.onStateChange();
-      alert(`${items.length} item(ns) adicionado(s) ao mapa.`);
-    } catch (err) {
-      alert(`Erro no JSON: ${err.message}`);
+  #buildBookCardHtml(book, includeMapJump = false) {
+    const catLabel =
+      book.category === "primary" ? i18n.t("bookCatPrimary") : i18n.t("bookCatClassic");
+    const catClass = book.category === "primary" ? "book-cat-primary" : "book-cat-classic";
+    const pdLabel = i18n.t("bookPublicDomainBadge");
+    const readFn = i18n.t("bookReadOn");
+    const readText = typeof readFn === "function" ? readFn(book.provider) : book.provider;
+    const sectionHtml = book.section
+      ? ` <span class="book-card-section">(${this.#escapeHtml(book.section)})</span>`
+      : "";
+    const quoteHtml = book.quote
+      ? `<blockquote class="book-card-quote">“${this.#escapeHtml(book.quote)}”</blockquote>`
+      : "";
+    const mapBtnHtml = includeMapJump
+      ? `<button type="button" class="book-map-btn" data-book-id="${this.#escapeHtml(book.id)}">🗺️ ${this.#escapeHtml(i18n.t("bookViewOnMap"))}</button>`
+      : "";
+
+    return `
+      <article class="book-source-card">
+        <div class="book-badge-row">
+          <span class="book-cat-badge ${catClass}">${this.#escapeHtml(catLabel)}</span>
+          <span class="book-pd-badge">${this.#escapeHtml(pdLabel)}</span>
+        </div>
+        <h5 class="book-card-title">${this.#escapeHtml(book.title)}${sectionHtml}</h5>
+        <p class="book-card-author">
+          ${this.#escapeHtml(book.author)} <span>· ${this.#escapeHtml(book.authorDates)}</span>
+        </p>
+        ${quoteHtml}
+        <p class="book-card-note">${this.#escapeHtml(book.note)}</p>
+        <div class="book-card-actions">
+          <a
+            class="book-card-link"
+            href="${this.#escapeHtml(book.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >📖 ${this.#escapeHtml(readText)}</a>
+          ${mapBtnHtml}
+        </div>
+      </article>
+    `;
+  }
+
+  #renderEntityBooks(entity) {
+    if (!this.dom.detailBooksSection || !this.dom.detailBooksList || !this.sources) return;
+    const matched = this.sources.findSourcesForEntity(entity, 3);
+    if (!matched.length) {
+      this.dom.detailBooksList.innerHTML = "";
+      this.dom.detailBooksSection.classList.add("hidden");
+      return;
     }
+
+    this.dom.detailBooksList.innerHTML = matched
+      .map(book => this.#buildBookCardHtml(book, false))
+      .join("");
+    this.dom.detailBooksSection.classList.remove("hidden");
+  }
+
+  #openLibraryModal() {
+    if (!this.dom.libraryModal) return;
+    if (this.#isCompactLayout()) {
+      this.#setLayersOpen(false);
+      this.#setMobileSearchOpen(false);
+    }
+    this.#renderLibraryGrid();
+    this.dom.libraryModal.classList.remove("hidden");
+  }
+
+  #closeLibraryModal() {
+    this.dom.libraryModal?.classList.add("hidden");
+  }
+
+  #renderLibraryGrid() {
+    if (!this.dom.libraryGrid || !this.sources) return;
+    const rawBooks = this.sources.getAllBooks(this.libraryCategory, this.libraryQuery);
+    const localized = rawBooks.map(b => this.sources.localizeBook(b));
+
+    if (this.dom.libraryCount) {
+      const countFn = i18n.t("libraryCount");
+      this.dom.libraryCount.textContent =
+        typeof countFn === "function" ? countFn(localized.length) : String(localized.length);
+    }
+
+    if (localized.length === 0) {
+      this.dom.libraryGrid.innerHTML = `<p class="library-empty">${this.#escapeHtml(i18n.t("libraryEmpty"))}</p>`;
+      return;
+    }
+
+    this.dom.libraryGrid.innerHTML = localized
+      .map(book => this.#buildBookCardHtml(book, true))
+      .join("");
+
+    this.dom.libraryGrid.querySelectorAll(".book-map-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const bookId = btn.getAttribute("data-book-id");
+        const found = localized.find(item => item.id === bookId);
+        if (!found) return;
+        this.#closeLibraryModal();
+        if (typeof found.focusYear === "number") {
+          this.timeline.pause();
+          this.timeline.setYear(found.focusYear);
+        }
+        if (Array.isArray(found.focusCoords) && found.focusCoords.length === 2) {
+          this.mapEngine.focusOn(found.focusCoords, 5);
+        }
+      });
+    });
   }
 }
