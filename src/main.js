@@ -58,6 +58,7 @@ async function bootstrap() {
   mapEngine.setModernOverlayOpacity(appState.filters.modernOverlayOpacity);
   mapEngine.toggleModernOverlay(appState.filters.showModernOverlay);
   ui.init();
+  ui.updateTimelineDisplay(timeline.getPayload());
 
   // Sincroniza linha do tempo com UI e mapa
   timeline.onChange(payload => {

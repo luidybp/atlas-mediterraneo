@@ -618,6 +618,7 @@ export class UIController {
       this.#setMobileSearchOpen(false);
     }
     this.#renderLibraryGrid();
+    if (this.dom.libraryGrid) this.dom.libraryGrid.scrollTop = 0;
     this.dom.libraryModal.classList.remove("hidden");
   }
 

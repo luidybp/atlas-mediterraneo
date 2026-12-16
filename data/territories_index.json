@@ -85,6 +85,40 @@
     ]
   },
   {
+    "nome": "Povos Líbio-Berberes Antigos",
+    "nomeEn": "Ancient Libyans & Proto-Berbers",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Líbios_(antiguidade)",
+    "wikiSlugEn": "Ancient_Libya",
+    "resumoLocal": "Confederações líbias (Meshwesh, Libu, Garamantes) vizinhas do Egito faraônico e das costas da Tripolitânia e Cirenaica.",
+    "resumoLocalEn": "Ancient Libyan confederations (Meshwesh, Libu, Garamantes) bordering Pharaonic Egypt along Tripolitania and Cyrenaica.",
+    "anoInicio": -7000,
+    "anoFim": -2401,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      17.241,
+      27.072
+    ]
+  },
+  {
+    "nome": "Tripolitânia (Esfera Romana / Numídia)",
+    "nomeEn": "Tripolitania (Roman / Numidian Sphere)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Tripolitânia",
+    "wikiSlugEn": "Tripolitania",
+    "resumoLocal": "Cidades costeiras púnico-romanas (Léptis Magna, Sabrata e Oea) integradas à esfera de Roma e da Numídia após a queda de Cartago.",
+    "resumoLocalEn": "Punic-Roman coastal cities (Leptis Magna, Sabratha, and Oea) within the Roman and Numidian sphere after the fall of Carthage.",
+    "anoInicio": -140,
+    "anoFim": -31,
+    "anoDestaque": -100,
+    "coordenadas": [
+      17.241,
+      27.072
+    ]
+  },
+  {
     "nome": "Império Romano do Oriente (Bizantino)",
     "nomeEn": "Eastern Roman (Byzantine) Empire",
     "tipo": "territorio",
@@ -221,23 +255,6 @@
     ]
   },
   {
-    "nome": "Rússia Soviética / URSS",
-    "nomeEn": "Soviet Russia / USSR",
-    "tipo": "territorio",
-    "cor": "#b91c1c",
-    "wikiSlug": "União_Soviética",
-    "wikiSlugEn": "Soviet_Union",
-    "resumoLocal": "Estado soviético surgido após a Revolução Russa de 1917.",
-    "resumoLocalEn": "Revolutionary Soviet state established in the aftermath of the 1917 Russian Revolution.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      42.613,
-      45.636
-    ]
-  },
-  {
     "nome": "Cultura dos Campos de Urnas",
     "nomeEn": "Urnfield Culture",
     "tipo": "territorio",
@@ -255,6 +272,23 @@
     ]
   },
   {
+    "nome": "Culturas Neolíticas do Magrebe (Proto-Berberes)",
+    "nomeEn": "Maghreb Neolithic & Proto-Berber Cultures",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Cultura_capsiana",
+    "wikiSlugEn": "Capsian_culture",
+    "resumoLocal": "Populações neolíticas e pastoris do Norte da África (tradição capsiana e proto-berbere), ancestrais dos povos amazigh.",
+    "resumoLocalEn": "Neolithic and pastoralist populations of North Africa (Capsian and Proto-Berber traditions), ancestors of the Amazigh peoples.",
+    "anoInicio": -7000,
+    "anoFim": -2401,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      3.222,
+      34.005
+    ]
+  },
+  {
     "nome": "Cultura Yamnaya",
     "nomeEn": "Yamnaya Culture",
     "tipo": "territorio",
@@ -269,6 +303,23 @@
     "coordenadas": [
       39.025,
       48.429
+    ]
+  },
+  {
+    "nome": "Neolítico do Delta do Nilo (Merimde & Faium)",
+    "nomeEn": "Nile Delta Neolithic (Merimde & Faiyum)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Cultura_de_Merimde",
+    "wikiSlugEn": "Merimde_culture",
+    "resumoLocal": "Primeiras aldeias agrícolas do Baixo Egito e do oásis de Faium, precursoras do Egito Pré-Dinástico.",
+    "resumoLocalEn": "Earliest agricultural villages of Lower Egypt and the Faiyum oasis, precursors to Predynastic Egypt.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      30.718,
+      26.462
     ]
   },
   {
@@ -374,6 +425,23 @@
     ]
   },
   {
+    "nome": "Reinos Romano-Berberes (Mauros e Altava)",
+    "nomeEn": "Romano-Berber Kingdoms (Mauri & Altava)",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Reino_Mauro-Romano",
+    "wikiSlugEn": "Mauro-Roman_Kingdom",
+    "resumoLocal": "Reinos berberes romanizados (Altava, Aurès e Mauritânia) que governaram Marrocos e Argélia entre o fim dos Vândalos e a chegada Omíada.",
+    "resumoLocalEn": "Romanized Berber kingdoms (Altava, Aurès, and Mauretania) ruling Morocco and western Algeria between Vandal/Byzantine rule and the Umayyads.",
+    "anoInicio": 461,
+    "anoFim": 640,
+    "anoDestaque": 600,
+    "coordenadas": [
+      3.222,
+      34.005
+    ]
+  },
+  {
     "nome": "Tribos Eslavas",
     "nomeEn": "Slavic Tribes",
     "tipo": "territorio",
@@ -425,23 +493,6 @@
     ]
   },
   {
-    "nome": "Horda de Ouro",
-    "nomeEn": "Golden Horde",
-    "tipo": "territorio",
-    "cor": "#ca8a04",
-    "wikiSlug": "Horda_de_Ouro",
-    "wikiSlugEn": "Golden_Horde",
-    "resumoLocal": "Canato mongol do norte do Mar Negro.",
-    "resumoLocalEn": "Mongol khanate ruling the steppes north of the Black Sea.",
-    "anoInicio": 1261,
-    "anoFim": 1515,
-    "anoDestaque": 1300,
-    "coordenadas": [
-      40.221,
-      47.874
-    ]
-  },
-  {
     "nome": "Império Romano (Itália e África — Maximiano)",
     "nomeEn": "Roman Empire (Italy and Africa — Maximian)",
     "tipo": "territorio",
@@ -456,6 +507,23 @@
     "coordenadas": [
       -4.652,
       39.714
+    ]
+  },
+  {
+    "nome": "Horda de Ouro",
+    "nomeEn": "Golden Horde",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Horda_de_Ouro",
+    "wikiSlugEn": "Golden_Horde",
+    "resumoLocal": "Canato mongol do norte do Mar Negro.",
+    "resumoLocalEn": "Mongol khanate ruling the steppes north of the Black Sea.",
+    "anoInicio": 1261,
+    "anoFim": 1515,
+    "anoDestaque": 1300,
+    "coordenadas": [
+      40.221,
+      47.874
     ]
   },
   {
@@ -524,23 +592,6 @@
     "coordenadas": [
       46.985,
       32.45
-    ]
-  },
-  {
-    "nome": "Blue Horde",
-    "nomeEn": "Blue Horde",
-    "tipo": "territorio",
-    "cor": "#3b82f6",
-    "wikiSlug": "Blue_Horde",
-    "wikiSlugEn": "Blue_Horde",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Blue Horde).",
-    "resumoLocalEn": "Western Jochid Mongol khanate dominating the Pontic-Caspian steppes within the Golden Horde.",
-    "anoInicio": 1361,
-    "anoFim": 1452,
-    "anoDestaque": 1400,
-    "coordenadas": [
-      39.691,
-      47.736
     ]
   },
   {
@@ -663,6 +714,23 @@
     ]
   },
   {
+    "nome": "Gália Meridional (Lígures, Gauleses e Massália)",
+    "nomeEn": "Southern Gaul (Ligurians, Gauls & Massalia)",
+    "tipo": "territorio",
+    "cor": "#16a34a",
+    "wikiSlug": "Gália_Narbonense",
+    "wikiSlugEn": "Gallia_Narbonensis",
+    "resumoLocal": "Território dos povos gauleses e lígures no sul da França em torno do porto grego de Massália (Marselha), antes da conquista romana.",
+    "resumoLocalEn": "Gallic and Ligurian territories of southern France surrounding the Greek port of Massalia (Marseille) prior to Roman conquest.",
+    "anoInicio": -3500,
+    "anoFim": -141,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      1.697,
+      46.689
+    ]
+  },
+  {
     "nome": "Império Persa",
     "nomeEn": "Persian Empire",
     "tipo": "territorio",
@@ -677,23 +745,6 @@
     "coordenadas": [
       45.585,
       34.651
-    ]
-  },
-  {
-    "nome": "Czarado da Rússia (Moscóvia)",
-    "nomeEn": "Tsardom of Russia (Muscovy)",
-    "tipo": "territorio",
-    "cor": "#15803d",
-    "wikiSlug": "Czarado_da_Rússia",
-    "wikiSlugEn": "Tsardom_of_Russia",
-    "resumoLocal": "Estado russo em ascensão em direção ao Mar Negro.",
-    "resumoLocalEn": "Expanding Russian tsardom pushing southward toward the Pontic steppes and the Black Sea.",
-    "anoInicio": 1571,
-    "anoFim": 1788,
-    "anoDestaque": 1700,
-    "coordenadas": [
-      45.102,
-      48.837
     ]
   },
   {
@@ -748,6 +799,23 @@
     ]
   },
   {
+    "nome": "Culturas Megalíticas Ibéricas (Portugal & Ibéria)",
+    "nomeEn": "Iberian Megalithic Cultures (Portugal & Iberia)",
+    "tipo": "territorio",
+    "cor": "#a16207",
+    "wikiSlug": "Cromeleque_dos_Almendres",
+    "wikiSlugEn": "Prehistoric_Iberia",
+    "resumoLocal": "Comunidades neolíticas e calcolíticas construtoras de antas, dólmenes e cromeleques no Alentejo, Portugal e Península Ibérica.",
+    "resumoLocalEn": "Neolithic and Chalcolithic communities that built dolmens and cromlechs across Portugal and the Iberian Peninsula.",
+    "anoInicio": -7000,
+    "anoFim": -1651,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      -3.039,
+      39.878
+    ]
+  },
+  {
     "nome": "Império Selêucida",
     "nomeEn": "Seleucid Empire",
     "tipo": "territorio",
@@ -765,40 +833,6 @@
     ]
   },
   {
-    "nome": "Sultanato de Négede (Arábia)",
-    "nomeEn": "Sultanate of Nejd (Arabia)",
-    "tipo": "territorio",
-    "cor": "#ca8a04",
-    "wikiSlug": "Négede",
-    "wikiSlugEn": "Sultanate_of_Nejd",
-    "resumoLocal": "Estado árabe central precursor da Arábia Saudita.",
-    "resumoLocalEn": "Central Arabian state ruled by the House of Saud, precursor to modern Saudi Arabia.",
-    "anoInicio": 1911,
-    "anoFim": 1918,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      43.628,
-      27.704
-    ]
-  },
-  {
-    "nome": "Arábia",
-    "nomeEn": "Arabia",
-    "tipo": "territorio",
-    "cor": "#ca8a04",
-    "wikiSlug": "Arábia",
-    "wikiSlugEn": "Arabia",
-    "resumoLocal": "Principados da Península Arábica.",
-    "resumoLocalEn": "Tribal emirates and oasis principalities of the Arabian Peninsula.",
-    "anoInicio": 1860,
-    "anoFim": 1910,
-    "anoDestaque": 1880,
-    "coordenadas": [
-      42.664,
-      27.9
-    ]
-  },
-  {
     "nome": "Emirados Buídas",
     "nomeEn": "Buyid Emirates",
     "tipo": "territorio",
@@ -813,23 +847,6 @@
     "coordenadas": [
       46.985,
       32.45
-    ]
-  },
-  {
-    "nome": "Nogai Horde",
-    "nomeEn": "Nogai Horde",
-    "tipo": "territorio",
-    "cor": "#14b8a6",
-    "wikiSlug": "Nogai_Horde",
-    "wikiSlugEn": "Nogai_Horde",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Nogai Horde).",
-    "resumoLocalEn": "Nomadic Kipchak-Nogai confederation roaming the steppes between the north Caucasus, Volga, and Caspian Sea.",
-    "anoInicio": 1516,
-    "anoFim": 1788,
-    "anoDestaque": 1530,
-    "coordenadas": [
-      45.355,
-      48.736
     ]
   },
   {
@@ -901,20 +918,37 @@
     ]
   },
   {
-    "nome": "República das Duas Nações (Polônia-Lituânia)",
-    "nomeEn": "Polish–Lithuanian Commonwealth (Poland-Lithuania)",
+    "nome": "Celtiberos e Povos Ibéricos",
+    "nomeEn": "Celtiberians and Iberian Peoples",
     "tipo": "territorio",
-    "cor": "#e11d48",
-    "wikiSlug": "República_das_Duas_Nações",
-    "wikiSlugEn": "Polish–Lithuanian_Commonwealth",
-    "resumoLocal": "Grande potência da Europa Oriental que bloqueou o avanço otomano em Viena (1683).",
-    "resumoLocalEn": "Major East-Central European commonwealth that helped break the Ottoman siege of Vienna in 1683.",
-    "anoInicio": 1361,
-    "anoFim": 1660,
-    "anoDestaque": 1492,
+    "cor": "#ea580c",
+    "wikiSlug": "Celtiberos",
+    "wikiSlugEn": "Celtiberians",
+    "resumoLocal": "Povos da Península Ibérica (iberos, celtiberos e lusitanos) que resistiram a Cartago e a Roma.",
+    "resumoLocalEn": "Indigenous peoples of the Iberian Peninsula (Iberians, Celtiberians, and Lusitanians) who fiercely resisted Carthage and Rome.",
+    "anoInicio": -1650,
+    "anoFim": -141,
+    "anoDestaque": -500,
     "coordenadas": [
-      31.069,
-      49.154
+      -3.039,
+      39.878
+    ]
+  },
+  {
+    "nome": "Cultura de Los Millares e El Argar (Ibéria)",
+    "nomeEn": "Los Millares & El Argar Cultures (Iberia)",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Cultura_de_El_Argar",
+    "wikiSlugEn": "Argaric_culture",
+    "resumoLocal": "Sociedades fortificadas e metalúrgicas da Idade do Cobre e do Bronze no sul e centro da Península Ibérica.",
+    "resumoLocalEn": "Fortified Copper and Bronze Age metallurgical societies of southern and central Iberia.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      -3.039,
+      39.878
     ]
   },
   {
@@ -1003,16 +1037,16 @@
     ]
   },
   {
-    "nome": "Egito Antigo",
-    "nomeEn": "Ancient Egypt",
+    "nome": "Sultanato do Egito (Protetorado Britânico)",
+    "nomeEn": "Sultanate of Egypt (British Protectorate)",
     "tipo": "territorio",
     "cor": "#d97706",
-    "wikiSlug": "Egito_Antigo",
-    "wikiSlugEn": "Ancient_Egypt",
-    "resumoLocal": "Civilização do Vale do Nilo, potência agrícola, arquitetônica e comercial do Mediterrâneo Oriental.",
-    "resumoLocalEn": "Nile Valley civilization and enduring agricultural, monumental, and commercial power of the Eastern Mediterranean.",
-    "anoInicio": -3500,
-    "anoFim": 1922,
+    "wikiSlug": "Sultanato_do_Egito",
+    "wikiSlugEn": "Sultanate_of_Egypt",
+    "resumoLocal": "Protetorado britânico proclamado em 1914 para assegurar o Canal de Suez e servir de base aliada na 1ª Guerra Mundial.",
+    "resumoLocalEn": "British protectorate proclaimed in 1914 to secure the Suez Canal and serve as a major Allied base during World War I.",
+    "anoInicio": 1911,
+    "anoFim": 1918,
     "anoDestaque": 1914,
     "coordenadas": [
       29.565,
@@ -1020,20 +1054,37 @@
     ]
   },
   {
-    "nome": "Cultura dos Vasos Funiliformes",
-    "nomeEn": "Funnelbeaker Culture",
+    "nome": "Reino do Egito (Independência 1922)",
+    "nomeEn": "Kingdom of Egypt (1922 Independence)",
     "tipo": "territorio",
-    "cor": "#78716c",
-    "wikiSlug": "Neolítico",
-    "wikiSlugEn": "Funnelbeaker_culture",
-    "resumoLocal": "Cultura neolítica da Europa Centro-Setentrional.",
-    "resumoLocalEn": "Megalith-building Neolithic farming culture of North-Central Europe.",
-    "anoInicio": -7000,
-    "anoFim": -3501,
-    "anoDestaque": -5000,
+    "cor": "#d97706",
+    "wikiSlug": "Reino_do_Egito",
+    "wikiSlugEn": "Kingdom_of_Egypt",
+    "resumoLocal": "Egito no pós-Primeira Guerra Mundial, rumo à declaração formal de independência em 1922.",
+    "resumoLocalEn": "Post-World War I Egypt transitioning toward its formal declaration of independence in 1922.",
+    "anoInicio": 1919,
+    "anoFim": 1922,
+    "anoDestaque": 1920,
     "coordenadas": [
-      16.182,
-      50.229
+      29.413,
+      26.748
+    ]
+  },
+  {
+    "nome": "Quedivato do Egito",
+    "nomeEn": "Khedivate of Egypt",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Quedivato_do_Egito",
+    "wikiSlugEn": "Khedivate_of_Egypt",
+    "resumoLocal": "Estado autônomo sob a dinastia de Muhammad Ali, eixo estratégico mundial após a abertura do Canal de Suez (1869).",
+    "resumoLocalEn": "Autonomous state under the Muhammad Ali dynasty, global maritime chokepoint following the opening of the Suez Canal (1869).",
+    "anoInicio": 1860,
+    "anoFim": 1910,
+    "anoDestaque": 1880,
+    "coordenadas": [
+      29.838,
+      26.459
     ]
   },
   {
@@ -1085,23 +1136,6 @@
     "coordenadas": [
       19.142,
       46.792
-    ]
-  },
-  {
-    "nome": "Ryazan",
-    "nomeEn": "Principality of Ryazan",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Ryazan",
-    "wikiSlugEn": "Ryazan",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Ryazan).",
-    "resumoLocalEn": "East Slavic principality on the Oka River frontier facing the Pontic-Caspian steppes.",
-    "anoInicio": 1261,
-    "anoFim": 1515,
-    "anoDestaque": 1300,
-    "coordenadas": [
-      29.983,
-      50.259
     ]
   },
   {
@@ -1207,23 +1241,6 @@
     ]
   },
   {
-    "nome": "África Ocidental Francesa",
-    "nomeEn": "French West Africa",
-    "tipo": "territorio",
-    "cor": "#2563eb",
-    "wikiSlug": "África_Ocidental_Francesa",
-    "wikiSlugEn": "French_West_Africa",
-    "resumoLocal": "Federação colonial francesa no oeste africano e Saara.",
-    "resumoLocalEn": "Federation of French colonial territories across West Africa and the Sahara.",
-    "anoInicio": 1911,
-    "anoFim": 1922,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      -7.502,
-      23.796
-    ]
-  },
-  {
     "nome": "Império Cartaginês",
     "nomeEn": "Carthaginian Empire",
     "tipo": "territorio",
@@ -1272,6 +1289,23 @@
     "coordenadas": [
       -3.448,
       33.517
+    ]
+  },
+  {
+    "nome": "Egito de Muhammad Ali (Otomano)",
+    "nomeEn": "Muhammad Ali's Egypt (Ottoman)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Maomé_Ali_do_Egito",
+    "wikiSlugEn": "Muhammad_Ali_dynasty",
+    "resumoLocal": "Egito modernizado sob o paxá Muhammad Ali, formalmente província otomana mas de fato autônomo no Mediterrâneo Oriental.",
+    "resumoLocalEn": "Modernizing Egypt under Pasha Muhammad Ali, nominally an Ottoman province yet effectively autonomous in the Eastern Mediterranean.",
+    "anoInicio": 1789,
+    "anoFim": 1859,
+    "anoDestaque": 1815,
+    "coordenadas": [
+      31.378,
+      25.536
     ]
   },
   {
@@ -1326,6 +1360,23 @@
     ]
   },
   {
+    "nome": "Canaã (Cidades-Estado do Levante)",
+    "nomeEn": "Canaan (Levantine City-States)",
+    "tipo": "territorio",
+    "cor": "#0d9488",
+    "wikiSlug": "Canaã",
+    "wikiSlugEn": "Canaan",
+    "resumoLocal": "Rede de cidades cananeias (Megido, Hazor, Jerusalém, Biblos, Ugarit) na zona de disputa entre Egito Novo e Império Hitita.",
+    "resumoLocalEn": "Network of Canaanite city-states (Megiddo, Hazor, Jerusalem, Byblos, Ugarit) contested between New Kingdom Egypt and the Hittites.",
+    "anoInicio": -3500,
+    "anoFim": -1101,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      39.932,
+      35.671
+    ]
+  },
+  {
     "nome": "Reino Ostrogodo (Itália)",
     "nomeEn": "Ostrogothic Kingdom (Italy)",
     "tipo": "territorio",
@@ -1334,12 +1385,46 @@
     "wikiSlugEn": "Ostrogothic_Kingdom",
     "resumoLocal": "Reino liderado por Teodorico na Itália, Dalmácia e Provença antes da reconquista de Justiniano.",
     "resumoLocalEn": "Italian kingdom established by Theodoric the Great across Italy, Dalmatia, and Provence prior to Justinian's reconquest.",
-    "anoInicio": 361,
-    "anoFim": 640,
+    "anoInicio": 461,
+    "anoFim": 540,
     "anoDestaque": 500,
     "coordenadas": [
       11.983,
       43.529
+    ]
+  },
+  {
+    "nome": "Bronze Antigo Anatólio (Troia & Hatti)",
+    "nomeEn": "Early Bronze Age Anatolia (Troy & Hatti)",
+    "tipo": "territorio",
+    "cor": "#92400e",
+    "wikiSlug": "Hatis",
+    "wikiSlugEn": "Hattians",
+    "resumoLocal": "Principados metalúrgicos da Anatólia (Troia I–II, Alaca Höyük e Hatti), predecessores diretos do Império Hitita.",
+    "resumoLocalEn": "Early Bronze Age metallurgical principalities of Anatolia (Troy I–II, Alaca Höyük, and Hatti), predecessors of the Hittite Empire.",
+    "anoInicio": -3500,
+    "anoFim": -2401,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      33.953,
+      40.163
+    ]
+  },
+  {
+    "nome": "Neolítico da Anatólia (Çatalhöyük)",
+    "nomeEn": "Anatolian Neolithic (Çatalhöyük)",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Çatalhöyük",
+    "wikiSlugEn": "Çatalhöyük",
+    "resumoLocal": "Um dos berços da agricultura e da vida urbana no Mediterrâneo Oriental, centrado em Çatalhöyük e nos vales anatólio-egeus.",
+    "resumoLocalEn": "One of the earliest cradles of agriculture and urban life in the Eastern Mediterranean, centered on Çatalhöyük and western Anatolia.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
+    "coordenadas": [
+      33.953,
+      40.163
     ]
   },
   {
@@ -1360,23 +1445,6 @@
     ]
   },
   {
-    "nome": "Emirate of Bin Shal'an",
-    "nomeEn": "Emirate of Ibn Sha'lan (Ruwallah)",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Emirate_of_Bin_Shal'an",
-    "wikiSlugEn": "Emirate_of_Bin_Shal'an",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Emirate of Bin Shal'an).",
-    "resumoLocalEn": "Bedouin tribal emirate of the Ruwallah confederation in the northern Arabian and Syrian Desert.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      46.677,
-      24.917
-    ]
-  },
-  {
     "nome": "Emirado Aglábida (Ifríquia)",
     "nomeEn": "Aghlabid Emirate (Ifriqiya)",
     "tipo": "territorio",
@@ -1391,23 +1459,6 @@
     "coordenadas": [
       6.456,
       32.847
-    ]
-  },
-  {
-    "nome": "Celtiberos e Povos Ibéricos",
-    "nomeEn": "Celtiberians and Iberian Peoples",
-    "tipo": "territorio",
-    "cor": "#ea580c",
-    "wikiSlug": "Celtiberos",
-    "wikiSlugEn": "Celtiberians",
-    "resumoLocal": "Povos da Península Ibérica (iberos, celtiberos e lusitanos) que resistiram a Cartago e a Roma.",
-    "resumoLocalEn": "Indigenous peoples of the Iberian Peninsula (Iberians, Celtiberians, and Lusitanians) who fiercely resisted Carthage and Rome.",
-    "anoInicio": -1650,
-    "anoFim": -581,
-    "anoDestaque": -1500,
-    "coordenadas": [
-      -4.652,
-      39.714
     ]
   },
   {
@@ -1462,6 +1513,40 @@
     ]
   },
   {
+    "nome": "Culturas Neolíticas e do Bronze da Itália",
+    "nomeEn": "Neolithic & Bronze Age Italy (Terramare & Apennine)",
+    "tipo": "territorio",
+    "cor": "#c2410c",
+    "wikiSlug": "Cultura_dos_Apeninos",
+    "wikiSlugEn": "Apennine_culture",
+    "resumoLocal": "Comunidades agrícolas e metalúrgicas da Península Itálica (Apeninos, Terramare e Remedello), precursoras dos etruscos e povos itálicos.",
+    "resumoLocalEn": "Agricultural and Bronze Age communities of mainland Italy (Apennine and Terramare cultures), precursors to the Etruscans and Italic peoples.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      12.155,
+      42.433
+    ]
+  },
+  {
+    "nome": "Gália Cisalpina (Celtas & Vênetos)",
+    "nomeEn": "Cisalpine Gaul (Celts & Veneti)",
+    "tipo": "territorio",
+    "cor": "#15803d",
+    "wikiSlug": "Gália_Cisalpina",
+    "wikiSlugEn": "Cisalpine_Gaul",
+    "resumoLocal": "Planície do Pó no norte da Itália habitada por tribos celtas (Ínsubres, Boios) e pelos vênetos antes da expansão romana.",
+    "resumoLocalEn": "Northern Italy's Po Valley inhabited by Celtic tribes (Insubres, Boii) and the Veneti prior to Roman conquest.",
+    "anoInicio": -350,
+    "anoFim": -241,
+    "anoDestaque": -323,
+    "coordenadas": [
+      12.155,
+      42.433
+    ]
+  },
+  {
     "nome": "Dinastia Idríssida (Marrocos)",
     "nomeEn": "Idrisid Dynasty (Morocco)",
     "tipo": "territorio",
@@ -1479,37 +1564,37 @@
     ]
   },
   {
-    "nome": "República das Duas Nações",
-    "nomeEn": "Polish–Lithuanian Commonwealth",
+    "nome": "Culturas Neolíticas e do Bronze dos Balcãs",
+    "nomeEn": "Balkan Neolithic & Bronze Age Cultures",
     "tipo": "territorio",
-    "cor": "#e11d48",
-    "wikiSlug": "República_das_Duas_Nações",
-    "wikiSlugEn": "Polish–Lithuanian_Commonwealth",
-    "resumoLocal": "União polaco-lituana nos séculos XVI–XVIII.",
-    "resumoLocalEn": "Elective Polish–Lithuanian federal monarchy spanning East-Central Europe from the 16th to the 18th century.",
-    "anoInicio": 1661,
-    "anoFim": 1788,
-    "anoDestaque": 1700,
+    "cor": "#0284c7",
+    "wikiSlug": "Cultura_de_Vinča",
+    "wikiSlugEn": "Vinča_culture",
+    "resumoLocal": "Sociedades agrícolas e metalúrgicas pioneiras nos Balcãs e costa adriática (tradições de Vinča e Cetina).",
+    "resumoLocalEn": "Pioneering agricultural and early copper-working societies of the Balkans and Adriatic coast (Vinča and Cetina traditions).",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
     "coordenadas": [
-      24.485,
-      50.473
+      18.544,
+      43.808
     ]
   },
   {
-    "nome": "Ucrânia",
-    "nomeEn": "Ukraine",
+    "nome": "Ilírios (Costa do Adriático)",
+    "nomeEn": "Illyrians (Adriatic Coast)",
     "tipo": "territorio",
-    "cor": "#eab308",
-    "wikiSlug": "Ucrânia",
-    "wikiSlugEn": "Ukraine",
-    "resumoLocal": "República Ucraniana no pós-Primeira Guerra Mundial.",
-    "resumoLocalEn": "Ukrainian republic formed amid the collapse of the Russian and Austro-Hungarian empires after World War I.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
+    "cor": "#0284c7",
+    "wikiSlug": "Ilírios",
+    "wikiSlugEn": "Illyrians",
+    "resumoLocal": "Reinos e tribos ilírias da Dalmácia e Balcãs ocidentais, célebres pela navegação e confrontos com a Macedônia e Roma.",
+    "resumoLocalEn": "Illyrian tribes and kingdoms of Dalmatia and the western Balkans, famed for Adriatic seafaring and wars with Macedon and Rome.",
+    "anoInicio": -350,
+    "anoFim": -31,
+    "anoDestaque": -323,
     "coordenadas": [
-      33.543,
-      49.268
+      18.544,
+      43.808
     ]
   },
   {
@@ -1530,6 +1615,40 @@
     ]
   },
   {
+    "nome": "Império Espanhol (Espanha)",
+    "nomeEn": "Spanish Empire (Spain)",
+    "tipo": "territorio",
+    "cor": "#f59e0b",
+    "wikiSlug": "Império_Espanhol",
+    "wikiSlugEn": "Spanish_Empire",
+    "resumoLocal": "Monarquia hispânica que dominou o Mediterrâneo Ocidental (Nápoles, Sicília, Milão) e liderou a Liga Santa em Lepanto.",
+    "resumoLocalEn": "Global Hispanic monarchy that dominated the Western Mediterranean (Naples, Sicily, Milan) and led the Holy League at Lepanto (1571).",
+    "anoInicio": 1516,
+    "anoFim": 1922,
+    "anoDestaque": 1530,
+    "coordenadas": [
+      -3.542,
+      39.794
+    ]
+  },
+  {
+    "nome": "Reinos da Galácia e Capadócia (Anatólia Central)",
+    "nomeEn": "Galatia & Cappadocia (Central Anatolia)",
+    "tipo": "territorio",
+    "cor": "#b45309",
+    "wikiSlug": "Galácia",
+    "wikiSlugEn": "Galatia",
+    "resumoLocal": "Reinos anatólio-celtas e helenísticos do planalto central da Anatólia, entre Pérgamo, o Ponto, os Selêucidas e Roma.",
+    "resumoLocalEn": "Celtic-Anatolian and Hellenistic kingdoms of central Anatolia positioned between Pergamon, Pontus, the Seleucids, and Rome.",
+    "anoInicio": -240,
+    "anoFim": -31,
+    "anoDestaque": -200,
+    "coordenadas": [
+      33.953,
+      40.163
+    ]
+  },
+  {
     "nome": "Mandato Britânico da Mesopotâmia",
     "nomeEn": "British Mandate of Mesopotamia",
     "tipo": "territorio",
@@ -1547,23 +1666,6 @@
     ]
   },
   {
-    "nome": "Império Espanhol (Espanha)",
-    "nomeEn": "Spanish Empire (Spain)",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Império_Espanhol",
-    "wikiSlugEn": "Spanish_Empire",
-    "resumoLocal": "Monarquia hispânica que dominou o Mediterrâneo Ocidental (Nápoles, Sicília, Milão) e liderou a Liga Santa em Lepanto.",
-    "resumoLocalEn": "Global Hispanic monarchy that dominated the Western Mediterranean (Naples, Sicily, Milan) and led the Holy League at Lepanto (1571).",
-    "anoInicio": 1516,
-    "anoFim": 1922,
-    "anoDestaque": 1600,
-    "coordenadas": [
-      -3.542,
-      39.794
-    ]
-  },
-  {
     "nome": "Emirado de Córdoba (Al-Andalus)",
     "nomeEn": "Emirate of Córdoba (Al-Andalus)",
     "tipo": "territorio",
@@ -1578,23 +1680,6 @@
     "coordenadas": [
       -4.788,
       39.489
-    ]
-  },
-  {
-    "nome": "Império Alemão",
-    "nomeEn": "German Empire",
-    "tipo": "territorio",
-    "cor": "#475569",
-    "wikiSlug": "Império_Alemão",
-    "wikiSlugEn": "German_Empire",
-    "resumoLocal": "Império unificado em 1871, aliado do Império Otomano e da Áustria-Hungria na 1ª Guerra Mundial.",
-    "resumoLocalEn": "German nation-empire unified in 1871 and allied with Austria-Hungary and the Ottoman Empire during World War I.",
-    "anoInicio": 1911,
-    "anoFim": 1918,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      9.224,
-      50.163
     ]
   },
   {
@@ -1629,23 +1714,6 @@
     "coordenadas": [
       22.004,
       46.702
-    ]
-  },
-  {
-    "nome": "Alemanha",
-    "nomeEn": "Germany",
-    "tipo": "territorio",
-    "cor": "#475569",
-    "wikiSlug": "República_de_Weimar",
-    "wikiSlugEn": "Germany",
-    "resumoLocal": "Alemanha no pós-Primeira Guerra Mundial.",
-    "resumoLocalEn": "Post-World War I Germany during the Weimar era.",
-    "anoInicio": 1860,
-    "anoFim": 1922,
-    "anoDestaque": 1880,
-    "coordenadas": [
-      9.224,
-      50.163
     ]
   },
   {
@@ -1768,23 +1836,6 @@
     ]
   },
   {
-    "nome": "Négede (Arábia)",
-    "nomeEn": "Nejd (Arabia)",
-    "tipo": "territorio",
-    "cor": "#ca8a04",
-    "wikiSlug": "Négede",
-    "wikiSlugEn": "Nejd",
-    "resumoLocal": "Região central da Península Arábica.",
-    "resumoLocalEn": "Central plateau region and oasis emirates of the Arabian Peninsula.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      46.352,
-      23.569
-    ]
-  },
-  {
     "nome": "Canato da Crimeia",
     "nomeEn": "Crimean Khanate",
     "tipo": "territorio",
@@ -1799,23 +1850,6 @@
     "coordenadas": [
       34.858,
       46.981
-    ]
-  },
-  {
-    "nome": "Reino da Polônia",
-    "nomeEn": "Kingdom of Poland",
-    "tipo": "territorio",
-    "cor": "#e11d48",
-    "wikiSlug": "Reino_da_Polônia",
-    "wikiSlugEn": "Kingdom_of_Poland",
-    "resumoLocal": "Reino da Europa Centro-Oriental.",
-    "resumoLocalEn": "Major kingdom of East-Central Europe.",
-    "anoInicio": 921,
-    "anoFim": 1922,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      18.52,
-      50.601
     ]
   },
   {
@@ -1850,23 +1884,6 @@
     "coordenadas": [
       10.257,
       33.361
-    ]
-  },
-  {
-    "nome": "Cultura de Chernoles",
-    "nomeEn": "Chernoles Culture",
-    "tipo": "territorio",
-    "cor": "#475569",
-    "wikiSlug": "Idade_do_Ferro",
-    "wikiSlugEn": "Chernoles_culture",
-    "resumoLocal": "Cultura proto-eslava da floresta-estepe ao norte do Mar Negro.",
-    "resumoLocalEn": "Iron Age forest-steppe culture north of the Black Sea often associated with proto-Slavic populations.",
-    "anoInicio": -800,
-    "anoFim": -581,
-    "anoDestaque": -700,
-    "coordenadas": [
-      28.379,
-      49.423
     ]
   },
   {
@@ -1938,6 +1955,23 @@
     ]
   },
   {
+    "nome": "Cidades-Estado Sumérias (Uruk & Ur)",
+    "nomeEn": "Sumerian City-States (Uruk & Ur)",
+    "tipo": "territorio",
+    "cor": "#ca8a04",
+    "wikiSlug": "Suméria",
+    "wikiSlugEn": "Sumer",
+    "resumoLocal": "Berço da escrita cuneiforme e das primeiras cidades-estado da Mesopotâmia meridional (Uruk, Ur, Lagash, Eridu).",
+    "resumoLocalEn": "Cradle of cuneiform writing and the earliest city-states of southern Mesopotamia (Uruk, Ur, Lagash, Eridu).",
+    "anoInicio": -3500,
+    "anoFim": -2401,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      45.014,
+      32.552
+    ]
+  },
+  {
     "nome": "Terceira Dinastia de Ur (Suméria)",
     "nomeEn": "Third Dynasty of Ur (Sumer)",
     "tipo": "territorio",
@@ -1946,29 +1980,12 @@
     "wikiSlugEn": "Third_Dynasty_of_Ur",
     "resumoLocal": "Império sumério no sul da Mesopotâmia, marcado por zigurates, leis escritas e amplo comércio.",
     "resumoLocalEn": "Neo-Sumerian empire of southern Mesopotamia noted for monumental ziggurats, written law codes, and centralized trade.",
-    "anoInicio": -3500,
+    "anoInicio": -2400,
     "anoFim": -1651,
-    "anoDestaque": -3000,
+    "anoDestaque": -2000,
     "coordenadas": [
       45.014,
       32.552
-    ]
-  },
-  {
-    "nome": "Idade do Bronze Europeia",
-    "nomeEn": "European Bronze Age Cultures",
-    "tipo": "territorio",
-    "cor": "#a16207",
-    "wikiSlug": "Idade_do_Bronze",
-    "wikiSlugEn": "Bronze_Age_Europe",
-    "resumoLocal": "Redes culturais da Idade do Bronze na Europa.",
-    "resumoLocalEn": "Interconnected Bronze Age communities and trade networks of northern and central Europe.",
-    "anoInicio": -1650,
-    "anoFim": -581,
-    "anoDestaque": -1500,
-    "coordenadas": [
-      23.722,
-      51.251
     ]
   },
   {
@@ -2003,23 +2020,6 @@
     "coordenadas": [
       38.596,
       35.747
-    ]
-  },
-  {
-    "nome": "Caucasian Alans",
-    "nomeEn": "Caucasian Alans",
-    "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Caucasian_Alans",
-    "wikiSlugEn": "Caucasian_Alans",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Caucasian Alans).",
-    "resumoLocalEn": "Iranian-speaking Alanian confederation controlling key mountain passes of the North Caucasus.",
-    "anoInicio": 361,
-    "anoFim": 460,
-    "anoDestaque": 400,
-    "coordenadas": [
-      41.973,
-      45.076
     ]
   },
   {
@@ -2108,23 +2108,6 @@
     ]
   },
   {
-    "nome": "Principality of Galicia-Volhynia",
-    "nomeEn": "Principality of Galicia-Volhynia",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Principality_of_Galicia-Volhynia",
-    "wikiSlugEn": "Principality_of_Galicia-Volhynia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Principality of Galicia-Volhynia).",
-    "resumoLocalEn": "Southwestern Rus' principality (later Kingdom of Ruthenia) linking the Carpathians to Black Sea trade.",
-    "anoInicio": 1161,
-    "anoFim": 1260,
-    "anoDestaque": 1200,
-    "coordenadas": [
-      25.275,
-      49.348
-    ]
-  },
-  {
     "nome": "Trácia (Reino Odrísio)",
     "nomeEn": "Thrace (Odrysian Kingdom)",
     "tipo": "territorio",
@@ -2173,6 +2156,23 @@
     "coordenadas": [
       45.037,
       39.903
+    ]
+  },
+  {
+    "nome": "Egito Antigo",
+    "nomeEn": "Ancient Egypt",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Egito_Antigo",
+    "wikiSlugEn": "Ancient_Egypt",
+    "resumoLocal": "Civilização do Vale do Nilo, potência agrícola, arquitetônica e comercial do Mediterrâneo Oriental.",
+    "resumoLocalEn": "Nile Valley civilization and enduring agricultural, monumental, and commercial power of the Eastern Mediterranean.",
+    "anoInicio": -3500,
+    "anoFim": -581,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      32.174,
+      26.121
     ]
   },
   {
@@ -2227,20 +2227,20 @@
     ]
   },
   {
-    "nome": "Astrakhan Khanate",
-    "nomeEn": "Astrakhan Khanate",
+    "nome": "Coroa de Aragão",
+    "nomeEn": "Crown of Aragon",
     "tipo": "territorio",
-    "cor": "#06b6d4",
-    "wikiSlug": "Astrakhan_Khanate",
-    "wikiSlugEn": "Astrakhan_Khanate",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Astrakhan Khanate).",
-    "resumoLocalEn": "Tatar khanate at the Volga estuary on the Caspian Sea formed after the fragmentation of the Golden Horde.",
-    "anoInicio": 1516,
-    "anoFim": 1570,
-    "anoDestaque": 1530,
+    "cor": "#ea580c",
+    "wikiSlug": "Coroa_de_Aragão",
+    "wikiSlugEn": "Crown_of_Aragon",
+    "resumoLocal": "Talassocracia ibérica que controlou Catalunha, Valência, Baleares, Sardenha, Sicília e Nápoles.",
+    "resumoLocalEn": "Iberian-Mediterranean composite monarchy uniting Aragon, Catalonia, Valencia, the Balearics, Sardinia, Sicily, and Naples.",
+    "anoInicio": 921,
+    "anoFim": 1515,
+    "anoDestaque": 1492,
     "coordenadas": [
-      43.194,
-      44.093
+      -1.019,
+      39.929
     ]
   },
   {
@@ -2258,23 +2258,6 @@
     "coordenadas": [
       34.085,
       40.106
-    ]
-  },
-  {
-    "nome": "Coroa de Aragão",
-    "nomeEn": "Crown of Aragon",
-    "tipo": "territorio",
-    "cor": "#ea580c",
-    "wikiSlug": "Coroa_de_Aragão",
-    "wikiSlugEn": "Crown_of_Aragon",
-    "resumoLocal": "Talassocracia ibérica que controlou Catalunha, Valência, Baleares, Sardenha, Sicília e Nápoles.",
-    "resumoLocalEn": "Iberian-Mediterranean composite monarchy uniting Aragon, Catalonia, Valencia, the Balearics, Sardinia, Sicily, and Naples.",
-    "anoInicio": 921,
-    "anoFim": 1515,
-    "anoDestaque": 1492,
-    "coordenadas": [
-      -1.019,
-      39.929
     ]
   },
   {
@@ -2329,23 +2312,6 @@
     ]
   },
   {
-    "nome": "English territory",
-    "nomeEn": "English Territories",
-    "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "English_territory",
-    "wikiSlugEn": "English_territory",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (English territory).",
-    "resumoLocalEn": "Territories of the late medieval Kingdom of England.",
-    "anoInicio": 1261,
-    "anoFim": 1452,
-    "anoDestaque": 1300,
-    "coordenadas": [
-      -1.12,
-      51.514
-    ]
-  },
-  {
     "nome": "Búlgaros",
     "nomeEn": "Bulgars",
     "tipo": "territorio",
@@ -2363,20 +2329,20 @@
     ]
   },
   {
-    "nome": "Cultura Lusaciana",
-    "nomeEn": "Lusatian Culture",
+    "nome": "Grécia Heládica (Idade do Bronze)",
+    "nomeEn": "Helladic Greece (Early & Middle Bronze Age)",
     "tipo": "territorio",
-    "cor": "#78716c",
-    "wikiSlug": "Cultura_lusaciana",
-    "wikiSlugEn": "Lusatian_culture",
-    "resumoLocal": "Cultura da Idade do Bronze e Ferro na Europa Central.",
-    "resumoLocalEn": "Late Bronze and Early Iron Age culture extending across Central and East-Central Europe.",
-    "anoInicio": -800,
-    "anoFim": -581,
-    "anoDestaque": -700,
+    "cor": "#2563eb",
+    "wikiSlug": "Período_heládico",
+    "wikiSlugEn": "Helladic_chronology",
+    "resumoLocal": "Comunidades da Idade do Bronze na Grécia continental (Lerna, Tebas, Orcomeno) que precederam a civilização micênica.",
+    "resumoLocalEn": "Early and Middle Bronze Age communities of mainland Greece (Lerna, Thebes, Orchomenus) preceding Mycenaean civilization.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
     "coordenadas": [
-      18.55,
-      52.026
+      21.67,
+      39.691
     ]
   },
   {
@@ -2414,23 +2380,6 @@
     ]
   },
   {
-    "nome": "Reino da Prússia",
-    "nomeEn": "Kingdom of Prussia",
-    "tipo": "territorio",
-    "cor": "#334155",
-    "wikiSlug": "Reino_da_Prússia",
-    "wikiSlugEn": "Kingdom_of_Prussia",
-    "resumoLocal": "Potência militar alemã protagonista no século XIX.",
-    "resumoLocalEn": "North German military power that spearheaded German unification in the 19th century.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      16.395,
-      51.42
-    ]
-  },
-  {
     "nome": "Cultura Campaniforme",
     "nomeEn": "Bell Beaker Culture",
     "tipo": "territorio",
@@ -2465,40 +2414,6 @@
     ]
   },
   {
-    "nome": "Culturas da Idade do Ferro (Europa Oriental)",
-    "nomeEn": "Iron Age Cultures (Eastern Europe)",
-    "tipo": "territorio",
-    "cor": "#64748b",
-    "wikiSlug": "Idade_do_Ferro",
-    "wikiSlugEn": "Iron_Age_Europe",
-    "resumoLocal": "Comunidades da Idade do Ferro na Europa Centro-Oriental.",
-    "resumoLocalEn": "Iron Age communities of East-Central Europe.",
-    "anoInicio": -580,
-    "anoFim": 250,
-    "anoDestaque": -500,
-    "coordenadas": [
-      21.044,
-      50.896
-    ]
-  },
-  {
-    "nome": "Média Atropatene",
-    "nomeEn": "Media Atropatene",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Atropatene",
-    "wikiSlugEn": "Atropatene",
-    "resumoLocal": "Reino iraniano no atual Azerbaijão, preservado após a conquista de Alexandre.",
-    "resumoLocalEn": "Iranian kingdom in northwestern Iran and Azerbaijan that preserved local dynastic rule after Alexander's conquests.",
-    "anoInicio": -350,
-    "anoFim": -241,
-    "anoDestaque": -323,
-    "coordenadas": [
-      46.322,
-      38.074
-    ]
-  },
-  {
     "nome": "Bulgária",
     "nomeEn": "Bulgaria",
     "tipo": "territorio",
@@ -2516,6 +2431,23 @@
     ]
   },
   {
+    "nome": "Lusitanos e Cultura Castreja (Portugal)",
+    "nomeEn": "Lusitanians & Castro Culture (Portugal)",
+    "tipo": "territorio",
+    "cor": "#ea580c",
+    "wikiSlug": "Lusitanos",
+    "wikiSlugEn": "Lusitanians",
+    "resumoLocal": "Povos pré-romanos do atual território português (lusitanos, galaicos e cónios), famosos pelas citânias fortificadas e resistência a Roma.",
+    "resumoLocalEn": "Pre-Roman peoples of Portugal (Lusitanians, Gallaeci, and Conii), known for fortified hilltop settlements and fierce resistance to Rome.",
+    "anoInicio": -580,
+    "anoFim": -141,
+    "anoDestaque": -500,
+    "coordenadas": [
+      -7.793,
+      39.552
+    ]
+  },
+  {
     "nome": "Reino da Frígia",
     "nomeEn": "Kingdom of Phrygia",
     "tipo": "territorio",
@@ -2530,23 +2462,6 @@
     "coordenadas": [
       29.571,
       39.528
-    ]
-  },
-  {
-    "nome": "Other Rus Principalities",
-    "nomeEn": "Rus' Principalities",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Other_Rus_Principalities",
-    "wikiSlugEn": "Other_Rus_Principalities",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Other Rus Principalities).",
-    "resumoLocalEn": "Appanage East Slavic principalities formed during the political fragmentation of Kievan Rus'.",
-    "anoInicio": 1161,
-    "anoFim": 1260,
-    "anoDestaque": 1200,
-    "coordenadas": [
-      31.214,
-      51.54
     ]
   },
   {
@@ -2635,74 +2550,6 @@
     ]
   },
   {
-    "nome": "White Horde",
-    "nomeEn": "White Horde",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "White_Horde",
-    "wikiSlugEn": "White_Horde",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (White Horde).",
-    "resumoLocalEn": "Eastern Jochid Mongol khanate across the Kazakh and Ural-Caspian steppes.",
-    "anoInicio": 1361,
-    "anoFim": 1515,
-    "anoDestaque": 1400,
-    "coordenadas": [
-      50.742,
-      50.055
-    ]
-  },
-  {
-    "nome": "Tchecoslováquia",
-    "nomeEn": "Czechoslovakia",
-    "tipo": "territorio",
-    "cor": "#3b82f6",
-    "wikiSlug": "Checoslováquia",
-    "wikiSlugEn": "Czechoslovakia",
-    "resumoLocal": "República formada em 1918 após a queda do Império Austro-Húngaro.",
-    "resumoLocalEn": "Central European republic founded in 1918 following the dissolution of Austria-Hungary.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      15.831,
-      49.475
-    ]
-  },
-  {
-    "nome": "Inglaterra e Irlanda",
-    "nomeEn": "England and Ireland",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Reino_da_Inglaterra",
-    "wikiSlugEn": "Kingdom_of_England",
-    "resumoLocal": "Coroa inglesa nos séculos XVI–XVII.",
-    "resumoLocalEn": "Tudor and Stuart realms of England and Ireland in the 16th and 17th centuries.",
-    "anoInicio": 1516,
-    "anoFim": 1788,
-    "anoDestaque": 1530,
-    "coordenadas": [
-      -1.12,
-      51.514
-    ]
-  },
-  {
-    "nome": "Reino da Inglaterra",
-    "nomeEn": "Kingdom of England",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Reino_da_Inglaterra",
-    "wikiSlugEn": "Kingdom_of_England",
-    "resumoLocal": "Monarquia inglesa com atuação nas Cruzadas e no comércio europeu.",
-    "resumoLocalEn": "Medieval English monarchy active in the Crusades and European maritime trade.",
-    "anoInicio": 921,
-    "anoFim": 1515,
-    "anoDestaque": 1492,
-    "coordenadas": [
-      -1.12,
-      51.514
-    ]
-  },
-  {
     "nome": "Reino de Ouarsenis",
     "nomeEn": "Kingdom of the Ouarsenis",
     "tipo": "territorio",
@@ -2771,23 +2618,6 @@
     ]
   },
   {
-    "nome": "Cultura de Milograd",
-    "nomeEn": "Milograd Culture",
-    "tipo": "territorio",
-    "cor": "#64748b",
-    "wikiSlug": "Idade_do_Ferro",
-    "wikiSlugEn": "Milograd_culture",
-    "resumoLocal": "Cultura da Idade do Ferro no leste europeu.",
-    "resumoLocalEn": "Iron Age culture of the Pripyat and upper Dnieper basins in Eastern Europe.",
-    "anoInicio": -800,
-    "anoFim": 250,
-    "anoDestaque": -700,
-    "coordenadas": [
-      25.614,
-      52.225
-    ]
-  },
-  {
     "nome": "Tunísia",
     "nomeEn": "Tunisia",
     "tipo": "territorio",
@@ -2839,23 +2669,6 @@
     ]
   },
   {
-    "nome": "Sudão Anglo-Egípcio",
-    "nomeEn": "Anglo-Egyptian Sudan",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Sudão_Anglo-Egípcio",
-    "wikiSlugEn": "Anglo-Egyptian_Sudan",
-    "resumoLocal": "Condomínio britânico-egípcio no vale do Nilo.",
-    "resumoLocalEn": "Joint British-Egyptian condominium governing the Upper Nile Valley (1899–1956).",
-    "anoInicio": 1911,
-    "anoFim": 1918,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      28.532,
-      21.407
-    ]
-  },
-  {
     "nome": "Reinos de Israel e Judá",
     "nomeEn": "Kingdoms of Israel and Judah",
     "tipo": "territorio",
@@ -2887,40 +2700,6 @@
     "coordenadas": [
       24.267,
       45.849
-    ]
-  },
-  {
-    "nome": "Azerbaijan",
-    "nomeEn": "Azerbaijan",
-    "tipo": "territorio",
-    "cor": "#7c3aed",
-    "wikiSlug": "Azerbaijan",
-    "wikiSlugEn": "Azerbaijan",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Azerbaijan).",
-    "resumoLocalEn": "Eastern South Caucasus state on the western shore of the Caspian Sea.",
-    "anoInicio": 1911,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      46.592,
-      40.098
-    ]
-  },
-  {
-    "nome": "Neustria",
-    "nomeEn": "Neustria",
-    "tipo": "territorio",
-    "cor": "#3b82f6",
-    "wikiSlug": "Neustria",
-    "wikiSlugEn": "Neustria",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Neustria).",
-    "resumoLocalEn": "Western Frankish sub-kingdom of Merovingian Gaul between the Loire and the Seine.",
-    "anoInicio": 541,
-    "anoFim": 755,
-    "anoDestaque": 600,
-    "coordenadas": [
-      0.322,
-      49.017
     ]
   },
   {
@@ -2975,23 +2754,6 @@
     ]
   },
   {
-    "nome": "Principality of Kyiv",
-    "nomeEn": "Principality of Kyiv",
-    "tipo": "territorio",
-    "cor": "#06b6d4",
-    "wikiSlug": "Principality_of_Kyiv",
-    "wikiSlugEn": "Principality_of_Kyiv",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Principality of Kyiv).",
-    "resumoLocalEn": "Historic East Slavic core principality on the middle Dnieper centered on Kyiv.",
-    "anoInicio": 1161,
-    "anoFim": 1260,
-    "anoDestaque": 1200,
-    "coordenadas": [
-      29.8,
-      50.043
-    ]
-  },
-  {
     "nome": "Império Babilônico",
     "nomeEn": "Babylonian Empire",
     "tipo": "territorio",
@@ -3009,40 +2771,6 @@
     ]
   },
   {
-    "nome": "Volga Bulgars",
-    "nomeEn": "Volga Bulgaria",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Volga_Bulgars",
-    "wikiSlugEn": "Volga_Bulgars",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Volga Bulgars).",
-    "resumoLocalEn": "Islamic Bulgar trading state at the Volga-Kama confluence linking northern forests with Caspian and Near Eastern markets.",
-    "anoInicio": 921,
-    "anoFim": 1260,
-    "anoDestaque": 1000,
-    "coordenadas": [
-      47.214,
-      52.299
-    ]
-  },
-  {
-    "nome": "Maan",
-    "nomeEn": "Minaean Kingdom (Ma'in)",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Maan",
-    "wikiSlugEn": "Maan",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Maan).",
-    "resumoLocalEn": "Arabian caravan trading polity along the western Arabian incense route.",
-    "anoInicio": -240,
-    "anoFim": -31,
-    "anoDestaque": -200,
-    "coordenadas": [
-      39.746,
-      23.336
-    ]
-  },
-  {
     "nome": "Reino de Leão",
     "nomeEn": "Kingdom of León",
     "tipo": "territorio",
@@ -3057,23 +2785,6 @@
     "coordenadas": [
       -6.787,
       42.099
-    ]
-  },
-  {
-    "nome": "Sudão",
-    "nomeEn": "Sudan",
-    "tipo": "territorio",
-    "cor": "#b45309",
-    "wikiSlug": "Sudão",
-    "wikiSlugEn": "Sudan",
-    "resumoLocal": "Território do alto Nilo ao sul do Egito.",
-    "resumoLocalEn": "Upper Nile region south of Egypt linking the Mediterranean world to interior Africa.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      30.989,
-      21.407
     ]
   },
   {
@@ -3128,23 +2839,6 @@
     ]
   },
   {
-    "nome": "Rio do Ouro (Saara Espanhol)",
-    "nomeEn": "Río de Oro (Spanish Sahara)",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Saara_Espanhol",
-    "wikiSlugEn": "Río_de_Oro",
-    "resumoLocal": "Colônia espanhola no litoral atlântico do Saara.",
-    "resumoLocalEn": "Spanish colonial territory along the Atlantic coast of the Sahara.",
-    "anoInicio": 1911,
-    "anoFim": 1922,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      -13.503,
-      23.45
-    ]
-  },
-  {
     "nome": "Sérvia",
     "nomeEn": "Serbia",
     "tipo": "territorio",
@@ -3159,23 +2853,6 @@
     "coordenadas": [
       21.451,
       43.035
-    ]
-  },
-  {
-    "nome": "Hail",
-    "nomeEn": "Emirate of Ha'il (Jabal Shammar)",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Hail",
-    "wikiSlugEn": "Hail",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Hail).",
-    "resumoLocalEn": "North Arabian Rashidi emirate of Jabal Shammar centered on the oasis city of Ha'il.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      41.043,
-      26.364
     ]
   },
   {
@@ -3281,23 +2958,6 @@
     ]
   },
   {
-    "nome": "Reino da Baviera",
-    "nomeEn": "Kingdom of Bavaria",
-    "tipo": "territorio",
-    "cor": "#0284c7",
-    "wikiSlug": "Reino_da_Baviera",
-    "wikiSlugEn": "Kingdom_of_Bavaria",
-    "resumoLocal": "Estado alemão meridional.",
-    "resumoLocalEn": "Major southern German kingdom centered on Munich.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      11.733,
-      48.908
-    ]
-  },
-  {
     "nome": "Reino de Portugal",
     "nomeEn": "Kingdom of Portugal",
     "tipo": "territorio",
@@ -3332,23 +2992,6 @@
     ]
   },
   {
-    "nome": "Polanes",
-    "nomeEn": "Polans",
-    "tipo": "territorio",
-    "cor": "#84cc16",
-    "wikiSlug": "Polanes",
-    "wikiSlugEn": "Polanes",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Polanes).",
-    "resumoLocalEn": "West Slavic tribe of Greater Poland around Gniezno and Poznań that formed the core of the Polish state.",
-    "anoInicio": 641,
-    "anoFim": 755,
-    "anoDestaque": 700,
-    "coordenadas": [
-      18.748,
-      51.488
-    ]
-  },
-  {
     "nome": "Beilicato de Túnis",
     "nomeEn": "Beylik of Tunis",
     "tipo": "territorio",
@@ -3363,40 +3006,6 @@
     "coordenadas": [
       9.616,
       35.005
-    ]
-  },
-  {
-    "nome": "Turingians",
-    "nomeEn": "Thuringians",
-    "tipo": "territorio",
-    "cor": "#14b8a6",
-    "wikiSlug": "Turingians",
-    "wikiSlugEn": "Turingians",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Turingians).",
-    "resumoLocalEn": "Early medieval Germanic kingdom in central Germany prior to Frankish conquest in 531.",
-    "anoInicio": 461,
-    "anoFim": 540,
-    "anoDestaque": 500,
-    "coordenadas": [
-      9.412,
-      50.237
-    ]
-  },
-  {
-    "nome": "Império Elamita",
-    "nomeEn": "Elamite Empire",
-    "tipo": "territorio",
-    "cor": "#a16207",
-    "wikiSlug": "Elão",
-    "wikiSlugEn": "Elam",
-    "resumoLocal": "Antiga civilização no sudoeste do Irã, vizinha e rival da Suméria, Babilônia e Assíria.",
-    "resumoLocalEn": "Ancient civilization of southwestern Iran, neighbor and long-standing rival of Sumer, Babylonia, and Assyria.",
-    "anoInicio": -7000,
-    "anoFim": -581,
-    "anoDestaque": -1500,
-    "coordenadas": [
-      50.615,
-      30.349
     ]
   },
   {
@@ -3468,40 +3077,6 @@
     ]
   },
   {
-    "nome": "Saara Espanhol",
-    "nomeEn": "Spanish Sahara",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Saara_Espanhol",
-    "wikiSlugEn": "Spanish_Sahara",
-    "resumoLocal": "Território colonial espanhol na costa atlântica do Saara.",
-    "resumoLocalEn": "Spanish colonial territory along the northwestern Saharan coast facing the Atlantic.",
-    "anoInicio": 1911,
-    "anoFim": 1922,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      -11.275,
-      26.432
-    ]
-  },
-  {
-    "nome": "Western Gokturk Khaganate",
-    "nomeEn": "Western Göktürk Khaganate",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Western_Gokturk_Khaganate",
-    "wikiSlugEn": "Western_Gokturk_Khaganate",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Western Gokturk Khaganate).",
-    "resumoLocalEn": "Western wing of the Göktürk Empire extending across Central Asia to the Caspian-Pontic steppes.",
-    "anoInicio": 641,
-    "anoFim": 755,
-    "anoDestaque": 700,
-    "coordenadas": [
-      49.369,
-      47.075
-    ]
-  },
-  {
     "nome": "Numídia Oriental (Massinissa)",
     "nomeEn": "Eastern Numidia (Masinissa)",
     "tipo": "territorio",
@@ -3516,40 +3091,6 @@
     "coordenadas": [
       6.988,
       34.736
-    ]
-  },
-  {
-    "nome": "Cantia",
-    "nomeEn": "Cantia (Kent)",
-    "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Cantia",
-    "wikiSlugEn": "Cantia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Cantia).",
-    "resumoLocalEn": "Early Anglo-Saxon kingdom in southeastern Britain facing the Strait of Dover.",
-    "anoInicio": 541,
-    "anoFim": 755,
-    "anoDestaque": 600,
-    "coordenadas": [
-      -0.725,
-      51.857
-    ]
-  },
-  {
-    "nome": "Boihaenum",
-    "nomeEn": "Boiohaemum (Bohemia)",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Boihaenum",
-    "wikiSlugEn": "Boihaenum",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Boihaenum).",
-    "resumoLocalEn": "Ancient Celtic and early Germanic territory centered in the Bohemian Basin.",
-    "anoInicio": -30,
-    "anoFim": 250,
-    "anoDestaque": -1,
-    "coordenadas": [
-      17.694,
-      48.725
     ]
   },
   {
@@ -3655,40 +3196,6 @@
     ]
   },
   {
-    "nome": "French Equatorial Africa",
-    "nomeEn": "French Equatorial Africa",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "French_Equatorial_Africa",
-    "wikiSlugEn": "French_Equatorial_Africa",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (French Equatorial Africa).",
-    "resumoLocalEn": "Federation of French colonial possessions extending from Central Africa northward into the Chad-Saharan borderlands.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      16.752,
-      22.193
-    ]
-  },
-  {
-    "nome": "Habsburg Netherlands",
-    "nomeEn": "Habsburg Netherlands",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Habsburg_Netherlands",
-    "wikiSlugEn": "Habsburg_Netherlands",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Habsburg Netherlands).",
-    "resumoLocalEn": "Low Countries provinces ruled by the Spanish and Austrian Habsburgs, a major hub of European commerce.",
-    "anoInicio": 1516,
-    "anoFim": 1660,
-    "anoDestaque": 1530,
-    "coordenadas": [
-      4.392,
-      51.185
-    ]
-  },
-  {
     "nome": "Reinos Hurritas / Mitani",
     "nomeEn": "Hurrian Kingdoms / Mitanni",
     "tipo": "territorio",
@@ -3757,74 +3264,6 @@
     ]
   },
   {
-    "nome": "Mercia",
-    "nomeEn": "Kingdom of Mercia",
-    "tipo": "territorio",
-    "cor": "#3b82f6",
-    "wikiSlug": "Mercia",
-    "wikiSlugEn": "Mercia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mercia).",
-    "resumoLocalEn": "Anglo-Saxon kingdom of the English Midlands that held hegemony over southern England in the 8th century.",
-    "anoInicio": 756,
-    "anoFim": 920,
-    "anoDestaque": 800,
-    "coordenadas": [
-      -1.797,
-      51.512
-    ]
-  },
-  {
-    "nome": "Severians",
-    "nomeEn": "Severians",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Severians",
-    "wikiSlugEn": "Severians",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Severians).",
-    "resumoLocalEn": "East Slavic tribal union settled along the Desna, Seym, and Sula rivers northeast of Kyiv.",
-    "anoInicio": 641,
-    "anoFim": 755,
-    "anoDestaque": 700,
-    "coordenadas": [
-      31.414,
-      50.328
-    ]
-  },
-  {
-    "nome": "Albânia Caucasiana",
-    "nomeEn": "Caucasian Albania",
-    "tipo": "territorio",
-    "cor": "#0891b2",
-    "wikiSlug": "Albânia_Caucasiana",
-    "wikiSlugEn": "Caucasian_Albania",
-    "resumoLocal": "Antigo reino caucasiano entre a Armênia e o Mar Cáspio.",
-    "resumoLocalEn": "Ancient Caucasian kingdom situated between Armenia and the Caspian Sea.",
-    "anoInicio": 641,
-    "anoFim": 755,
-    "anoDestaque": 700,
-    "coordenadas": [
-      47.148,
-      41.164
-    ]
-  },
-  {
-    "nome": "Culturas Neolíticas/Ferro do Leste",
-    "nomeEn": "Eastern European Farming Cultures",
-    "tipo": "territorio",
-    "cor": "#64748b",
-    "wikiSlug": "Idade_do_Ferro",
-    "wikiSlugEn": "Iron_Age_Europe",
-    "resumoLocal": "Comunidades agrícolas da Europa Oriental.",
-    "resumoLocalEn": "Early farming communities of Eastern Europe.",
-    "anoInicio": -580,
-    "anoFim": 250,
-    "anoDestaque": -500,
-    "coordenadas": [
-      33.684,
-      51.796
-    ]
-  },
-  {
     "nome": "Reino de Jerusalém (Estados Cruzados)",
     "nomeEn": "Kingdom of Jerusalem (Crusader States)",
     "tipo": "territorio",
@@ -3839,23 +3278,6 @@
     "coordenadas": [
       35.967,
       33.558
-    ]
-  },
-  {
-    "nome": "Luxemburgo",
-    "nomeEn": "Luxembourg",
-    "tipo": "territorio",
-    "cor": "#38bdf8",
-    "wikiSlug": "Luxemburgo",
-    "wikiSlugEn": "Luxembourg",
-    "resumoLocal": "Ducado europeu entre França e Alemanha.",
-    "resumoLocalEn": "European grand duchy situated between France, Belgium, and Germany.",
-    "anoInicio": 1661,
-    "anoFim": 1922,
-    "anoDestaque": 1700,
-    "coordenadas": [
-      4.142,
-      50.494
     ]
   },
   {
@@ -3876,23 +3298,6 @@
     ]
   },
   {
-    "nome": "Anglo-Saxons",
-    "nomeEn": "Anglo-Saxons",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Anglo-Saxons",
-    "wikiSlugEn": "Anglo-Saxons",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Anglo-Saxons).",
-    "resumoLocalEn": "Germanic peoples who migrated to post-Roman Britain and established the early medieval English kingdoms.",
-    "anoInicio": 461,
-    "anoFim": 540,
-    "anoDestaque": 500,
-    "coordenadas": [
-      -0.529,
-      51.822
-    ]
-  },
-  {
     "nome": "Reino de Nápoles",
     "nomeEn": "Kingdom of Naples",
     "tipo": "territorio",
@@ -3910,37 +3315,20 @@
     ]
   },
   {
-    "nome": "Andronovo",
-    "nomeEn": "Andronovo Culture",
+    "nome": "República de Veneza",
+    "nomeEn": "Republic of Venice",
     "tipo": "territorio",
-    "cor": "#84cc16",
-    "wikiSlug": "Andronovo",
-    "wikiSlugEn": "Andronovo",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Andronovo).",
-    "resumoLocalEn": "Bronze Age Indo-Iranian steppe archaeological horizon stretching eastward from the Ural-Caspian region.",
-    "anoInicio": -2400,
-    "anoFim": -1651,
-    "anoDestaque": -2000,
+    "cor": "#e11d48",
+    "wikiSlug": "República_de_Veneza",
+    "wikiSlugEn": "Republic_of_Venice",
+    "resumoLocal": "Sereníssima república marítima que dominou o Adriático, Creta, Chipre e o comércio de especiarias com o Levante.",
+    "resumoLocalEn": "Most Serene Maritime Republic that dominated the Adriatic, Crete, Cyprus, and the lucrative Levantine spice trade.",
+    "anoInicio": 921,
+    "anoFim": 1788,
+    "anoDestaque": 1492,
     "coordenadas": [
-      51.574,
-      49.837
-    ]
-  },
-  {
-    "nome": "Sabirs",
-    "nomeEn": "Sabirs",
-    "tipo": "territorio",
-    "cor": "#3b82f6",
-    "wikiSlug": "Sabirs",
-    "wikiSlugEn": "Sabirs",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Sabirs).",
-    "resumoLocalEn": "Nomadic Turkic steppe people north of the Caucasus who fought as allies and mercenaries in Byzantine-Sasanian wars.",
-    "anoInicio": 641,
-    "anoFim": 755,
-    "anoDestaque": 700,
-    "coordenadas": [
-      40.589,
-      45.453
+      12.356,
+      45.934
     ]
   },
   {
@@ -3992,23 +3380,6 @@
     "coordenadas": [
       16.458,
       39.479
-    ]
-  },
-  {
-    "nome": "Saxões",
-    "nomeEn": "Saxons",
-    "tipo": "territorio",
-    "cor": "#475569",
-    "wikiSlug": "Saxões",
-    "wikiSlugEn": "Saxons",
-    "resumoLocal": "Confederação germânica do norte da Europa.",
-    "resumoLocalEn": "Germanic tribal confederation of northern Germany and the North Sea coast.",
-    "anoInicio": 461,
-    "anoFim": 755,
-    "anoDestaque": 500,
-    "coordenadas": [
-      7.379,
-      51.929
     ]
   },
   {
@@ -4097,23 +3468,6 @@
     ]
   },
   {
-    "nome": "Celtic kingdoms",
-    "nomeEn": "Celtic Kingdoms",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Celtic_kingdoms",
-    "wikiSlugEn": "Celtic_kingdoms",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Celtic kingdoms).",
-    "resumoLocalEn": "Gaelic provincial kingdoms of medieval Ireland prior to full Anglo-Norman expansion.",
-    "anoInicio": 921,
-    "anoFim": 1260,
-    "anoDestaque": 1000,
-    "coordenadas": [
-      -8.392,
-      52.232
-    ]
-  },
-  {
     "nome": "Principado da Moldávia",
     "nomeEn": "Principality of Moldavia",
     "tipo": "territorio",
@@ -4131,23 +3485,6 @@
     ]
   },
   {
-    "nome": "Czechs",
-    "nomeEn": "Czechs (Bohemia)",
-    "tipo": "territorio",
-    "cor": "#f97316",
-    "wikiSlug": "Czechs",
-    "wikiSlugEn": "Czechs",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Czechs).",
-    "resumoLocalEn": "Early medieval West Slavic tribes of the Bohemian Basin.",
-    "anoInicio": 641,
-    "anoFim": 920,
-    "anoDestaque": 700,
-    "coordenadas": [
-      14.464,
-      49.842
-    ]
-  },
-  {
     "nome": "Reino de Cuxe (Núbia)",
     "nomeEn": "Kingdom of Kush (Nubia)",
     "tipo": "territorio",
@@ -4162,57 +3499,6 @@
     "coordenadas": [
       32.376,
       22.209
-    ]
-  },
-  {
-    "nome": "White Russia",
-    "nomeEn": "Belarus (White Russia)",
-    "tipo": "territorio",
-    "cor": "#84cc16",
-    "wikiSlug": "White_Russia",
-    "wikiSlugEn": "White_Russia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (White Russia).",
-    "resumoLocalEn": "Belarusian territory in Eastern Europe following World War I.",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      29.535,
-      52.145
-    ]
-  },
-  {
-    "nome": "Karasuk culture",
-    "nomeEn": "Karasuk Culture",
-    "tipo": "territorio",
-    "cor": "#06b6d4",
-    "wikiSlug": "Karasuk_culture",
-    "wikiSlugEn": "Karasuk_culture",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Karasuk culture).",
-    "resumoLocalEn": "Late Bronze Age Eurasian steppe metallurgical culture east of the Caspian periphery.",
-    "anoInicio": -1650,
-    "anoFim": -581,
-    "anoDestaque": -1500,
-    "coordenadas": [
-      51.408,
-      48.855
-    ]
-  },
-  {
-    "nome": "República de Veneza",
-    "nomeEn": "Republic of Venice",
-    "tipo": "territorio",
-    "cor": "#e11d48",
-    "wikiSlug": "República_de_Veneza",
-    "wikiSlugEn": "Republic_of_Venice",
-    "resumoLocal": "Sereníssima república marítima que dominou o Adriático, Creta, Chipre e o comércio de especiarias com o Levante.",
-    "resumoLocalEn": "Most Serene Maritime Republic that dominated the Adriatic, Crete, Cyprus, and the lucrative Levantine spice trade.",
-    "anoInicio": 921,
-    "anoFim": 1788,
-    "anoDestaque": 1492,
-    "coordenadas": [
-      12.356,
-      45.934
     ]
   },
   {
@@ -4250,6 +3536,23 @@
     ]
   },
   {
+    "nome": "Ostrogodos (Mar Negro e Panônia)",
+    "nomeEn": "Ostrogoths (Black Sea & Pannonia)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Ostrogodos",
+    "wikiSlugEn": "Ostrogoths",
+    "resumoLocal": "Confederação gótica oriental nas estepes do Mar Negro e Panônia sob pressão huna, antes de migrar para a Itália em 489.",
+    "resumoLocalEn": "Eastern Gothic confederation on the Black Sea steppes and Pannonia under Hunnic pressure, prior to entering Italy in 489.",
+    "anoInicio": 361,
+    "anoFim": 460,
+    "anoDestaque": 400,
+    "coordenadas": [
+      29.85,
+      46.633
+    ]
+  },
+  {
     "nome": "Cirenaica",
     "nomeEn": "Cyrenaica",
     "tipo": "territorio",
@@ -4264,23 +3567,6 @@
     "coordenadas": [
       21.43,
       31.536
-    ]
-  },
-  {
-    "nome": "Cultura Masuriana Oriental",
-    "nomeEn": "Eastern Masurian Culture",
-    "tipo": "territorio",
-    "cor": "#64748b",
-    "wikiSlug": "Idade_do_Ferro",
-    "wikiSlugEn": "Iron_Age_Europe",
-    "resumoLocal": "Cultura regional do norte europeu.",
-    "resumoLocalEn": "Regional Iron Age culture of northeastern Europe.",
-    "anoInicio": -580,
-    "anoFim": 250,
-    "anoDestaque": -500,
-    "coordenadas": [
-      23.125,
-      52.348
     ]
   },
   {
@@ -4318,20 +3604,54 @@
     ]
   },
   {
-    "nome": "Suíça",
-    "nomeEn": "Switzerland",
+    "nome": "Colônias Gregas e Fenícias da Sicília",
+    "nomeEn": "Greek & Phoenician Sicily",
     "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "Suíça",
-    "wikiSlugEn": "Switzerland",
-    "resumoLocal": "Confederação alpina neutra.",
-    "resumoLocalEn": "Neutral Alpine confederation in the heart of Western Europe.",
-    "anoInicio": 1789,
-    "anoFim": 1922,
-    "anoDestaque": 1815,
+    "cor": "#2563eb",
+    "wikiSlug": "Magna_Grécia",
+    "wikiSlugEn": "Sicily_(antiquity)",
+    "resumoLocal": "Mosaico de pólis gregas (Siracusa, Gela, Agrigento) no leste e portos fenício-púnicos (Mótia, Palermo) no oeste da ilha.",
+    "resumoLocalEn": "Mosaic of Greek poleis (Syracuse, Gela, Akragas) in eastern Sicily and Phoenician-Punic ports (Motya, Palermo) in the west.",
+    "anoInicio": -800,
+    "anoFim": -581,
+    "anoDestaque": -700,
     "coordenadas": [
-      8.341,
-      46.776
+      13.965,
+      37.475
+    ]
+  },
+  {
+    "nome": "Culturas do Bronze da Sicília (Castelluccio)",
+    "nomeEn": "Bronze Age Sicily (Castelluccio Culture)",
+    "tipo": "territorio",
+    "cor": "#c2410c",
+    "wikiSlug": "Sicília",
+    "wikiSlugEn": "Castelluccio_culture",
+    "resumoLocal": "Comunidades agrícolas e metalúrgicas da Sicília pré-clássica conectadas às rotas do Mar Tirreno e do Egeu.",
+    "resumoLocalEn": "Early Bronze Age farming and metallurgical communities of Sicily linked to Tyrrhenian and Aegean maritime trade.",
+    "anoInicio": -3500,
+    "anoFim": -1651,
+    "anoDestaque": -3000,
+    "coordenadas": [
+      13.965,
+      37.475
+    ]
+  },
+  {
+    "nome": "Sicanos, Sículos e Élimos (Sicília)",
+    "nomeEn": "Sicani, Sicels & Elymians (Sicily)",
+    "tipo": "territorio",
+    "cor": "#d97706",
+    "wikiSlug": "Sículos",
+    "wikiSlugEn": "Sicels",
+    "resumoLocal": "Povos antigos da Sicília que precederam e conviveram com as colônias fenícias e gregas (Siracusa, Agrigento, Segesta).",
+    "resumoLocalEn": "Indigenous peoples of ancient Sicily who preceded and interacted with Phoenician and Greek colonies (Syracuse, Akragas, Segesta).",
+    "anoInicio": -1650,
+    "anoFim": -801,
+    "anoDestaque": -1500,
+    "coordenadas": [
+      13.965,
+      37.475
     ]
   },
   {
@@ -4352,23 +3672,6 @@
     ]
   },
   {
-    "nome": "Duchy of Swabia",
-    "nomeEn": "Duchy of Swabia",
-    "tipo": "territorio",
-    "cor": "#14b8a6",
-    "wikiSlug": "Duchy_of_Swabia",
-    "wikiSlugEn": "Duchy_of_Swabia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Duchy of Swabia).",
-    "resumoLocalEn": "Medieval German stem duchy spanning southwestern Germany, Alsace, and eastern Switzerland.",
-    "anoInicio": 921,
-    "anoFim": 1060,
-    "anoDestaque": 1000,
-    "coordenadas": [
-      8.587,
-      47.622
-    ]
-  },
-  {
     "nome": "Reino da Judeia",
     "nomeEn": "Kingdom of Judea",
     "tipo": "territorio",
@@ -4386,20 +3689,20 @@
     ]
   },
   {
-    "nome": "Moravians",
-    "nomeEn": "Moravians",
+    "nome": "Civilização Nurágica (Sardenha)",
+    "nomeEn": "Nuragic Civilization (Sardinia)",
     "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Moravians",
-    "wikiSlugEn": "Moravians",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Moravians).",
-    "resumoLocalEn": "West Slavic tribes of the Morava River basin, nucleus of the 9th-century Great Moravian realm.",
-    "anoInicio": 641,
-    "anoFim": 755,
-    "anoDestaque": 700,
+    "cor": "#0891b2",
+    "wikiSlug": "Civilização_nurágica",
+    "wikiSlugEn": "Nuragic_civilization",
+    "resumoLocal": "Civilização da Idade do Bronze na Sardenha marcada por milhares de torres megalíticas (nuragues) e intensa navegação mediterrânea.",
+    "resumoLocalEn": "Bronze Age civilization of Sardinia defined by thousands of megalithic stone towers (nuraghi) and active Mediterranean seafaring.",
+    "anoInicio": -3500,
+    "anoFim": -581,
+    "anoDestaque": -3000,
     "coordenadas": [
-      17.545,
-      49.228
+      8.991,
+      40.081
     ]
   },
   {
@@ -4420,82 +3723,14 @@
     ]
   },
   {
-    "nome": "Frisians",
-    "nomeEn": "Frisians",
+    "nome": "Boios (Gália Cisalpina)",
+    "nomeEn": "Boii (Cisalpine Gaul)",
     "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Frisians",
-    "wikiSlugEn": "Frisians",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Frisians).",
-    "resumoLocalEn": "Early medieval Germanic coastal people along the North Sea renowned for maritime commerce.",
-    "anoInicio": 541,
-    "anoFim": 755,
-    "anoDestaque": 600,
-    "coordenadas": [
-      5.942,
-      52.124
-    ]
-  },
-  {
-    "nome": "Confederação Suíça",
-    "nomeEn": "Old Swiss Confederacy",
-    "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "Antiga_Confederação_Suíça",
-    "wikiSlugEn": "Old_Swiss_Confederacy",
-    "resumoLocal": "Confederação dos cantões suíços.",
-    "resumoLocalEn": "Alpine confederation of self-governing Swiss cantons.",
-    "anoInicio": 1453,
-    "anoFim": 1788,
-    "anoDestaque": 1700,
-    "coordenadas": [
-      8.372,
-      46.836
-    ]
-  },
-  {
-    "nome": "Cultura de Únětice",
-    "nomeEn": "Únětice Culture",
-    "tipo": "territorio",
-    "cor": "#b45309",
-    "wikiSlug": "Cultura_de_Unetice",
-    "wikiSlugEn": "Unetice_culture",
-    "resumoLocal": "Importante centro metalúrgico da Idade do Bronze na Europa Central.",
-    "resumoLocalEn": "Major Early Bronze Age bronze-working culture of Central Europe.",
-    "anoInicio": -2400,
-    "anoFim": -1651,
-    "anoDestaque": -2000,
-    "coordenadas": [
-      11.013,
-      52.142
-    ]
-  },
-  {
-    "nome": "Nemay",
-    "nomeEn": "Neman Culture",
-    "tipo": "territorio",
-    "cor": "#7c3aed",
-    "wikiSlug": "Nemay",
-    "wikiSlugEn": "Nemay",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Nemay).",
-    "resumoLocalEn": "Sub-Neolithic foraging and pottery-making culture of the Neman and upper Pripyat river basins.",
-    "anoInicio": -7000,
-    "anoFim": -3501,
-    "anoDestaque": -5000,
-    "coordenadas": [
-      26.076,
-      52.565
-    ]
-  },
-  {
-    "nome": "Boii",
-    "nomeEn": "Boii",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Boii",
+    "cor": "#15803d",
+    "wikiSlug": "Boios",
     "wikiSlugEn": "Boii",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Boii).",
-    "resumoLocalEn": "Prominent Celtic tribe settled across Cisalpine Gaul (northern Italy) and Bohemia.",
+    "resumoLocal": "Tribo celta estabelecida no norte da Itália (atual Emília-Romanha/Bolonha), rival da República Romana.",
+    "resumoLocalEn": "Celtic tribe settled in northern Italy (modern Emilia-Romagna/Bologna), frequent adversary of the Roman Republic.",
     "anoInicio": -580,
     "anoFim": -351,
     "anoDestaque": -500,
@@ -4539,23 +3774,6 @@
     ]
   },
   {
-    "nome": "Bélgica",
-    "nomeEn": "Belgium",
-    "tipo": "territorio",
-    "cor": "#eab308",
-    "wikiSlug": "Bélgica",
-    "wikiSlugEn": "Belgium",
-    "resumoLocal": "Reino da Bélgica independente desde 1830.",
-    "resumoLocalEn": "Constitutional Kingdom of Belgium, independent since 1830.",
-    "anoInicio": 1860,
-    "anoFim": 1922,
-    "anoDestaque": 1880,
-    "coordenadas": [
-      4.812,
-      50.484
-    ]
-  },
-  {
     "nome": "Reino da Dardânia",
     "nomeEn": "Kingdom of Dardania",
     "tipo": "territorio",
@@ -4570,23 +3788,6 @@
     "coordenadas": [
       22.068,
       42.394
-    ]
-  },
-  {
-    "nome": "Irlanda",
-    "nomeEn": "Ireland",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Irlanda",
-    "wikiSlugEn": "Irlanda",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Irlanda).",
-    "resumoLocalEn": "Early medieval Gaelic kingdoms of the island of Ireland, renowned for monastic scholarship.",
-    "anoInicio": 756,
-    "anoFim": 920,
-    "anoDestaque": 800,
-    "coordenadas": [
-      -8.392,
-      52.232
     ]
   },
   {
@@ -4624,23 +3825,6 @@
     ]
   },
   {
-    "nome": "Reino Himiarita",
-    "nomeEn": "Himyarite Kingdom",
-    "tipo": "territorio",
-    "cor": "#b45309",
-    "wikiSlug": "Reino_Himiarita",
-    "wikiSlugEn": "Himyarite_Kingdom",
-    "resumoLocal": "Reino do sul da Arábia ligado ao comércio marítimo do Mar Vermelho.",
-    "resumoLocalEn": "South Arabian kingdom dominating the incense trade and Red Sea maritime commerce in Late Antiquity.",
-    "anoInicio": -30,
-    "anoFim": 540,
-    "anoDestaque": -1,
-    "coordenadas": [
-      40.29,
-      21.809
-    ]
-  },
-  {
     "nome": "Povos Eslavos",
     "nomeEn": "Slavic Peoples",
     "tipo": "territorio",
@@ -4655,57 +3839,6 @@
     "coordenadas": [
       14.52,
       46.226
-    ]
-  },
-  {
-    "nome": "Reino Unido dos Países Baixos",
-    "nomeEn": "United Kingdom of the Netherlands",
-    "tipo": "territorio",
-    "cor": "#ea580c",
-    "wikiSlug": "Reino_Unido_dos_Países_Baixos",
-    "wikiSlugEn": "United_Kingdom_of_the_Netherlands",
-    "resumoLocal": "Reino formado após o Congresso de Viena (1815–1830).",
-    "resumoLocalEn": "Low Countries monarchy uniting the northern Netherlands and Belgium after the Congress of Vienna (1815–1830).",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      5.058,
-      51.85
-    ]
-  },
-  {
-    "nome": "Países Baixos",
-    "nomeEn": "Netherlands",
-    "tipo": "territorio",
-    "cor": "#ea580c",
-    "wikiSlug": "Países_Baixos",
-    "wikiSlugEn": "Netherlands",
-    "resumoLocal": "Potência marítima e comercial europeia.",
-    "resumoLocalEn": "Western European maritime and commercial power.",
-    "anoInicio": 1860,
-    "anoFim": 1922,
-    "anoDestaque": 1880,
-    "coordenadas": [
-      5.058,
-      51.85
-    ]
-  },
-  {
-    "nome": "República Holandesa",
-    "nomeEn": "Dutch Republic",
-    "tipo": "territorio",
-    "cor": "#ea580c",
-    "wikiSlug": "República_das_Sete_Províncias_Unidas_dos_Países_Baixos",
-    "wikiSlugEn": "Dutch_Republic",
-    "resumoLocal": "Potência mercantil holandesa com presença naval no Mediterrâneo.",
-    "resumoLocalEn": "Dutch mercantile republic active in global shipping and Mediterranean naval and carrying trade.",
-    "anoInicio": 1571,
-    "anoFim": 1788,
-    "anoDestaque": 1600,
-    "coordenadas": [
-      5.058,
-      51.85
     ]
   },
   {
@@ -4811,23 +3944,6 @@
     ]
   },
   {
-    "nome": "Reino de Hanôver",
-    "nomeEn": "Kingdom of Hanover",
-    "tipo": "territorio",
-    "cor": "#b91c1c",
-    "wikiSlug": "Reino_de_Hanôver",
-    "wikiSlugEn": "Kingdom_of_Hanover",
-    "resumoLocal": "Estado do norte da Alemanha.",
-    "resumoLocalEn": "North German kingdom extending from the Lower Elbe to Weser and East Frisia.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      9.7,
-      52.329
-    ]
-  },
-  {
     "nome": "Croácia",
     "nomeEn": "Kingdom of Croatia",
     "tipo": "territorio",
@@ -4893,23 +4009,6 @@
     "coordenadas": [
       8.993,
       45.458
-    ]
-  },
-  {
-    "nome": "Cultura da Cerâmica Estriada",
-    "nomeEn": "Brushed Pottery Culture",
-    "tipo": "territorio",
-    "cor": "#64748b",
-    "wikiSlug": "Idade_do_Ferro",
-    "wikiSlugEn": "Brushed_Pottery_culture",
-    "resumoLocal": "Cultura da Idade do Ferro na Europa Oriental.",
-    "resumoLocalEn": "Iron Age archaeological culture of the forest belt of Eastern Europe.",
-    "anoInicio": -580,
-    "anoFim": 250,
-    "anoDestaque": -500,
-    "coordenadas": [
-      26.471,
-      52.506
     ]
   },
   {
@@ -4981,23 +4080,6 @@
     ]
   },
   {
-    "nome": "Prussians",
-    "nomeEn": "Old Prussians",
-    "tipo": "territorio",
-    "cor": "#dc2626",
-    "wikiSlug": "Prussians",
-    "wikiSlugEn": "Prussians",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Prussians).",
-    "resumoLocalEn": "Indigenous Baltic tribes inhabiting the southeastern Baltic region prior to the Northern Crusades.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      13.613,
-      52.674
-    ]
-  },
-  {
     "nome": "Grão-Ducado da Toscana",
     "nomeEn": "Grand Duchy of Tuscany",
     "tipo": "territorio",
@@ -5015,57 +4097,6 @@
     ]
   },
   {
-    "nome": "South Russia",
-    "nomeEn": "South Russia (White Movement)",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "South_Russia",
-    "wikiSlugEn": "South_Russia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (South Russia).",
-    "resumoLocalEn": "Anti-Bolshevik White Russian administration based in Crimea during the Russian Civil War (1919–1920).",
-    "anoInicio": 1919,
-    "anoFim": 1922,
-    "anoDestaque": 1920,
-    "coordenadas": [
-      34.081,
-      45.351
-    ]
-  },
-  {
-    "nome": "Armorica",
-    "nomeEn": "Armorica",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Armorica",
-    "wikiSlugEn": "Armorica",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Armorica).",
-    "resumoLocalEn": "Late antique Celtic coastal region of northwestern Gaul corresponding to modern Brittany.",
-    "anoInicio": 461,
-    "anoFim": 540,
-    "anoDestaque": 500,
-    "coordenadas": [
-      -3.201,
-      48.07
-    ]
-  },
-  {
-    "nome": "Ducado da Bretanha",
-    "nomeEn": "Duchy of Brittany",
-    "tipo": "territorio",
-    "cor": "#475569",
-    "wikiSlug": "Ducado_da_Bretanha",
-    "wikiSlugEn": "Duchy_of_Brittany",
-    "resumoLocal": "Ducado celta-atlântico no oeste da França.",
-    "resumoLocalEn": "Celtic-heritage Atlantic duchy on the northwestern peninsula of France.",
-    "anoInicio": 756,
-    "anoFim": 1570,
-    "anoDestaque": 800,
-    "coordenadas": [
-      -3.051,
-      48.14
-    ]
-  },
-  {
     "nome": "Reino Lombardo",
     "nomeEn": "Kingdom of the Lombards",
     "tipo": "territorio",
@@ -5080,23 +4111,6 @@
     "coordenadas": [
       9.774,
       45.931
-    ]
-  },
-  {
-    "nome": "Mordvinians",
-    "nomeEn": "Mordvins",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Mordvinians",
-    "wikiSlugEn": "Mordvinians",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mordvinians).",
-    "resumoLocalEn": "Finno-Ugric Mordvin peoples inhabiting the forest-steppe between the Oka and middle Volga rivers.",
-    "anoInicio": 756,
-    "anoFim": 920,
-    "anoDestaque": 800,
-    "coordenadas": [
-      51.151,
-      52.267
     ]
   },
   {
@@ -5151,57 +4165,6 @@
     ]
   },
   {
-    "nome": "Reino da Saxônia",
-    "nomeEn": "Kingdom of Saxony",
-    "tipo": "territorio",
-    "cor": "#0f766e",
-    "wikiSlug": "Reino_da_Saxônia",
-    "wikiSlugEn": "Kingdom_of_Saxony",
-    "resumoLocal": "Estado alemão da Europa Central.",
-    "resumoLocalEn": "Central European German kingdom centered on Dresden and Leipzig.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      13.256,
-      50.907
-    ]
-  },
-  {
-    "nome": "Welsh",
-    "nomeEn": "Welsh Kingdoms",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Welsh",
-    "wikiSlugEn": "Welsh",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Welsh).",
-    "resumoLocalEn": "Brittonic kingdoms and principalities of medieval Wales, including Gwynedd, Powys, and Deheubarth.",
-    "anoInicio": 756,
-    "anoFim": 920,
-    "anoDestaque": 800,
-    "coordenadas": [
-      -3.481,
-      52.371
-    ]
-  },
-  {
-    "nome": "Xirvão",
-    "nomeEn": "Shirvan",
-    "tipo": "territorio",
-    "cor": "#0f766e",
-    "wikiSlug": "Xirvão",
-    "wikiSlugEn": "Shirvan",
-    "resumoLocal": "Reino histórico no Cáucaso oriental.",
-    "resumoLocalEn": "Historic principality and shahdom of the eastern Caucasus along the Caspian coast.",
-    "anoInicio": 921,
-    "anoFim": 1160,
-    "anoDestaque": 1000,
-    "coordenadas": [
-      48.825,
-      40.327
-    ]
-  },
-  {
     "nome": "Caçadores-Coletores",
     "nomeEn": "Hunter-Gatherers",
     "tipo": "territorio",
@@ -5233,23 +4196,6 @@
     "coordenadas": [
       9.077,
       40.05
-    ]
-  },
-  {
-    "nome": "Lithuania",
-    "nomeEn": "Grand Duchy of Lithuania",
-    "tipo": "territorio",
-    "cor": "#f97316",
-    "wikiSlug": "Lithuania",
-    "wikiSlugEn": "Lithuania",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Lithuania).",
-    "resumoLocalEn": "Expanding Baltic grand duchy that grew into one of late medieval Eastern Europe's largest states.",
-    "anoInicio": 1261,
-    "anoFim": 1360,
-    "anoDestaque": 1300,
-    "coordenadas": [
-      24.554,
-      52.544
     ]
   },
   {
@@ -5321,142 +4267,6 @@
     ]
   },
   {
-    "nome": "Thuringia",
-    "nomeEn": "Thuringian States",
-    "tipo": "territorio",
-    "cor": "#84cc16",
-    "wikiSlug": "Thuringia",
-    "wikiSlugEn": "Thuringia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Thuringia).",
-    "resumoLocalEn": "Patchwork of Ernestine Saxon and Reuss principalities across Thuringia in central Germany.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      10.511,
-      50.597
-    ]
-  },
-  {
-    "nome": "Iranian pastoralists",
-    "nomeEn": "Iranian Steppe Pastoralists",
-    "tipo": "territorio",
-    "cor": "#7c3aed",
-    "wikiSlug": "Iranian_pastoralists",
-    "wikiSlugEn": "Iranian_pastoralists",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Iranian pastoralists).",
-    "resumoLocalEn": "Nomadic Indo-Iranian pastoralist communities inhabiting the steppes east of the Caspian Sea.",
-    "anoInicio": -1650,
-    "anoFim": -581,
-    "anoDestaque": -1500,
-    "coordenadas": [
-      51.532,
-      43.961
-    ]
-  },
-  {
-    "nome": "Khiva Khanate",
-    "nomeEn": "Khanate of Khiva",
-    "tipo": "territorio",
-    "cor": "#14b8a6",
-    "wikiSlug": "Khiva_Khanate",
-    "wikiSlugEn": "Khiva_Khanate",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Khiva Khanate).",
-    "resumoLocalEn": "Central Asian Uzbek khanate centered in the Khwarazm oasis east of the Caspian Sea.",
-    "anoInicio": 1516,
-    "anoFim": 1788,
-    "anoDestaque": 1530,
-    "coordenadas": [
-      51.532,
-      43.961
-    ]
-  },
-  {
-    "nome": "Oghuz",
-    "nomeEn": "Oghuz Turks",
-    "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Oghuz",
-    "wikiSlugEn": "Oghuz",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Oghuz).",
-    "resumoLocalEn": "Nomadic Oghuz Turkic confederation of the Transcaspian steppes from which the Seljuks emerged.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      51.532,
-      43.961
-    ]
-  },
-  {
-    "nome": "Turan",
-    "nomeEn": "Turan",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Turan",
-    "wikiSlugEn": "Turan",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Turan).",
-    "resumoLocalEn": "Transcaspian steppe and desert region east of the Caspian Sea inhabited by Turkmen tribes.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      51.532,
-      43.961
-    ]
-  },
-  {
-    "nome": "Kelteminar culture",
-    "nomeEn": "Kelteminar Culture",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Kelteminar_culture",
-    "wikiSlugEn": "Kelteminar_culture",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Kelteminar culture).",
-    "resumoLocalEn": "Neolithic hunting and fishing culture of the lower Amu Darya and Transcaspian desert oases.",
-    "anoInicio": -7000,
-    "anoFim": -3501,
-    "anoDestaque": -5000,
-    "coordenadas": [
-      51.532,
-      43.961
-    ]
-  },
-  {
-    "nome": "Akatziri",
-    "nomeEn": "Akatziri",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Akatziri",
-    "wikiSlugEn": "Akatziri",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Akatziri).",
-    "resumoLocalEn": "Nomadic steppe confederation north of the Black Sea allied with and later subjugated by the Huns.",
-    "anoInicio": 361,
-    "anoFim": 460,
-    "anoDestaque": 400,
-    "coordenadas": [
-      32.749,
-      47.095
-    ]
-  },
-  {
-    "nome": "Alamanos",
-    "nomeEn": "Alemanni",
-    "tipo": "territorio",
-    "cor": "#64748b",
-    "wikiSlug": "Alamanos",
-    "wikiSlugEn": "Alemanni",
-    "resumoLocal": "Confederação germânica do alto Reno.",
-    "resumoLocalEn": "Germanic tribal confederation settled along the Upper Rhine.",
-    "anoInicio": 361,
-    "anoFim": 460,
-    "anoDestaque": 400,
-    "coordenadas": [
-      8.856,
-      48.701
-    ]
-  },
-  {
     "nome": "Reino de Pérgamo",
     "nomeEn": "Kingdom of Pergamon",
     "tipo": "territorio",
@@ -5474,54 +4284,54 @@
     ]
   },
   {
-    "nome": "Syunik",
-    "nomeEn": "Kingdom of Syunik",
+    "nome": "Culturas Neolíticas e Calcolíticas de Chipre",
+    "nomeEn": "Neolithic & Chalcolithic Cyprus",
     "tipo": "territorio",
-    "cor": "#7c3aed",
-    "wikiSlug": "Syunik",
-    "wikiSlugEn": "Syunik",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Syunik).",
-    "resumoLocalEn": "Medieval Armenian highland kingdom in southeastern Armenia known for fortified monasteries such as Tatev.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
+    "cor": "#14b8a6",
+    "wikiSlug": "Khirokitia",
+    "wikiSlugEn": "Khirokitia",
+    "resumoLocal": "Aldeias neolíticas como Khirokitia e primeiros centros metalúrgicos de cobre na ilha de Chipre.",
+    "resumoLocalEn": "Neolithic settlements such as Khirokitia and early copper-working communities on the island of Cyprus.",
+    "anoInicio": -7000,
+    "anoFim": -1651,
+    "anoDestaque": -5000,
     "coordenadas": [
-      45.347,
-      39.798
+      33.428,
+      35.116
     ]
   },
   {
-    "nome": "Broërec",
-    "nomeEn": "Broërec",
+    "nome": "Reinos de Chipre (Fenícios e Gregos)",
+    "nomeEn": "City-Kingdoms of Cyprus (Phoenician & Greek)",
     "tipo": "territorio",
-    "cor": "#84cc16",
-    "wikiSlug": "Broërec",
-    "wikiSlugEn": "Broërec",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Broërec).",
-    "resumoLocalEn": "Early medieval Breton kingdom along the southern coast of Brittany around Vannes.",
-    "anoInicio": 541,
-    "anoFim": 755,
-    "anoDestaque": 600,
+    "cor": "#0d9488",
+    "wikiSlug": "História_do_Chipre",
+    "wikiSlugEn": "Ten_city-kingdoms_of_Cyprus",
+    "resumoLocal": "Cidades-reino cipriotas como Salamina, Kition e Pafos, encruzilhada entre fenícios, gregos e impérios do Oriente Próximo.",
+    "resumoLocalEn": "Cypriot city-kingdoms such as Salamis, Kition, and Paphos, crossroads of Phoenician, Greek, and Near Eastern powers.",
+    "anoInicio": -1100,
+    "anoFim": -581,
+    "anoDestaque": -1000,
     "coordenadas": [
-      -3.523,
-      48.153
+      33.428,
+      35.116
     ]
   },
   {
-    "nome": "Grão-Ducado de Baden",
-    "nomeEn": "Grand Duchy of Baden",
+    "nome": "Cultura Torreana (Córsega)",
+    "nomeEn": "Torrean Culture (Corsica)",
     "tipo": "territorio",
-    "cor": "#ca8a04",
-    "wikiSlug": "Grão-Ducado_de_Baden",
-    "wikiSlugEn": "Grand_Duchy_of_Baden",
-    "resumoLocal": "Estado alemão às margens do Reno.",
-    "resumoLocalEn": "Southwestern German grand duchy along the east bank of the Upper Rhine.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
+    "cor": "#0ea5e9",
+    "wikiSlug": "Córsega",
+    "wikiSlugEn": "Torrean_civilization",
+    "resumoLocal": "Sociedade megalítica e da Idade do Bronze na Córsega, aparentada à civilização nurágica da Sardenha.",
+    "resumoLocalEn": "Megalithic and Bronze Age society of Corsica, closely related to the Nuragic civilization of Sardinia.",
+    "anoInicio": -3500,
+    "anoFim": -581,
+    "anoDestaque": -3000,
     "coordenadas": [
-      8.174,
-      48.667
+      9.027,
+      42.186
     ]
   },
   {
@@ -5559,258 +4369,20 @@
     ]
   },
   {
-    "nome": "Reino de Württemberg",
-    "nomeEn": "Kingdom of Württemberg",
+    "nome": "Neolítico de Creta (Cnossos Inicial)",
+    "nomeEn": "Neolithic Crete (Early Knossos)",
     "tipo": "territorio",
-    "cor": "#b45309",
-    "wikiSlug": "Reino_de_Württemberg",
-    "wikiSlugEn": "Kingdom_of_Württemberg",
-    "resumoLocal": "Estado do sudoeste alemão.",
-    "resumoLocalEn": "Southwestern German kingdom centered on Stuttgart.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
+    "cor": "#0284c7",
+    "wikiSlug": "Cnossos",
+    "wikiSlugEn": "Knossos",
+    "resumoLocal": "Primeiras comunidades agrícolas neolíticas de Creta estabelecidas em Cnossos, precursoras da civilização minoica.",
+    "resumoLocalEn": "Earliest Neolithic farming communities of Crete settled at Knossos, precursors to the Minoan civilization.",
+    "anoInicio": -7000,
+    "anoFim": -3501,
+    "anoDestaque": -5000,
     "coordenadas": [
-      8.958,
-      48.473
-    ]
-  },
-  {
-    "nome": "Muscat",
-    "nomeEn": "Muscat and Oman",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Muscat",
-    "wikiSlugEn": "Muscat",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Muscat).",
-    "resumoLocalEn": "Maritime Arab state of southeastern Arabia active across Persian Gulf and Indian Ocean trade networks.",
-    "anoInicio": 1453,
-    "anoFim": 1515,
-    "anoDestaque": 1492,
-    "coordenadas": [
-      51.215,
-      24.811
-    ]
-  },
-  {
-    "nome": "Wessex",
-    "nomeEn": "Kingdom of Wessex",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Wessex",
-    "wikiSlugEn": "Wessex",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Wessex).",
-    "resumoLocalEn": "Anglo-Saxon kingdom of the West Saxons in southern England that later unified the English realm.",
-    "anoInicio": 756,
-    "anoFim": 920,
-    "anoDestaque": 800,
-    "coordenadas": [
-      -0.871,
-      51.173
-    ]
-  },
-  {
-    "nome": "Kuwait",
-    "nomeEn": "Kuwait",
-    "tipo": "territorio",
-    "cor": "#0d9488",
-    "wikiSlug": "Kuwait",
-    "wikiSlugEn": "Kuwait",
-    "resumoLocal": "Emirado no topo do Golfo Pérsico.",
-    "resumoLocalEn": "Trading emirate at the northwestern head of the Persian Gulf.",
-    "anoInicio": 1911,
-    "anoFim": 1918,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      47.376,
-      29.082
-    ]
-  },
-  {
-    "nome": "Kakheti-Hereti",
-    "nomeEn": "Kingdom of Kakheti-Hereti",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Kakheti-Hereti",
-    "wikiSlugEn": "Kakheti-Hereti",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Kakheti-Hereti).",
-    "resumoLocalEn": "Medieval eastern Georgian kingdom in the Alazani and Iori valleys south of the Greater Caucasus.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      46.533,
-      41.444
-    ]
-  },
-  {
-    "nome": "Pomerania",
-    "nomeEn": "Pomerania",
-    "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Pomerania",
-    "wikiSlugEn": "Pomerania",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Pomerania).",
-    "resumoLocalEn": "West Slavic duchy along the southern shore of the Baltic Sea.",
-    "anoInicio": 921,
-    "anoFim": 1060,
-    "anoDestaque": 1000,
-    "coordenadas": [
-      12.621,
-      52.741
-    ]
-  },
-  {
-    "nome": "Dumnonia",
-    "nomeEn": "Dumnonia",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Dumnonia",
-    "wikiSlugEn": "Dumnonia",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Dumnonia).",
-    "resumoLocalEn": "Post-Roman Brittonic kingdom in southwestern Britain encompassing Cornwall and Devon.",
-    "anoInicio": 541,
-    "anoFim": 755,
-    "anoDestaque": 600,
-    "coordenadas": [
-      -3.98,
-      50.669
-    ]
-  },
-  {
-    "nome": "Dumonii",
-    "nomeEn": "Dumnonii",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Dumonii",
-    "wikiSlugEn": "Dumonii",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Dumonii).",
-    "resumoLocalEn": "Brittonic Celtic tribe of southwestern Britain active in ancient tin trade routes.",
-    "anoInicio": -30,
-    "anoFim": 460,
-    "anoDestaque": -1,
-    "coordenadas": [
-      -4.035,
-      50.653
-    ]
-  },
-  {
-    "nome": "Tashir",
-    "nomeEn": "Kingdom of Tashir-Dzoraget",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Tashir",
-    "wikiSlugEn": "Tashir",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Tashir).",
-    "resumoLocalEn": "Medieval Armenian Bagratid Kingdom of Tashir-Dzoraget (Lori) in the northern Armenian-Georgian marchlands.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      45.651,
-      40.703
-    ]
-  },
-  {
-    "nome": "Franche-Comté",
-    "nomeEn": "Franche-Comté",
-    "tipo": "territorio",
-    "cor": "#3b82f6",
-    "wikiSlug": "Franche-Comté",
-    "wikiSlugEn": "Franche-Comté",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Franche-Comté).",
-    "resumoLocalEn": "Free County of Burgundy in eastern France between the Saône Valley and the Jura Mountains.",
-    "anoInicio": 1661,
-    "anoFim": 1788,
-    "anoDestaque": 1700,
-    "coordenadas": [
-      6.174,
-      47.081
-    ]
-  },
-  {
-    "nome": "Artsakh",
-    "nomeEn": "Principality of Artsakh",
-    "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Artsakh",
-    "wikiSlugEn": "Artsakh",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Artsakh).",
-    "resumoLocalEn": "Medieval Armenian highland principality in the eastern Lesser Caucasus.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      46.598,
-      39.852
-    ]
-  },
-  {
-    "nome": "Skirii",
-    "nomeEn": "Sciri",
-    "tipo": "territorio",
-    "cor": "#14b8a6",
-    "wikiSlug": "Skirii",
-    "wikiSlugEn": "Skirii",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Skirii).",
-    "resumoLocalEn": "East Germanic tribe between the Carpathians and Black Sea from whose ranks Odoacer later emerged.",
-    "anoInicio": 361,
-    "anoFim": 460,
-    "anoDestaque": 400,
-    "coordenadas": [
-      30.294,
-      48.157
-    ]
-  },
-  {
-    "nome": "Songhai",
-    "nomeEn": "Songhai Empire",
-    "tipo": "territorio",
-    "cor": "#7c3aed",
-    "wikiSlug": "Songhai",
-    "wikiSlugEn": "Songhai",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Songhai).",
-    "resumoLocalEn": "West African empire centered on Gao and Timbuktu controlling the southern termini of trans-Saharan trade.",
-    "anoInicio": 1516,
-    "anoFim": 1660,
-    "anoDestaque": 1530,
-    "coordenadas": [
-      -1.865,
-      21.416
-    ]
-  },
-  {
-    "nome": "Electoral Hesse",
-    "nomeEn": "Electorate of Hesse",
-    "tipo": "territorio",
-    "cor": "#7c3aed",
-    "wikiSlug": "Electoral_Hesse",
-    "wikiSlugEn": "Electoral_Hesse",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Electoral Hesse).",
-    "resumoLocalEn": "Central German principality (Hesse-Kassel) restored after the Congress of Vienna.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      9.227,
-      50.848
-    ]
-  },
-  {
-    "nome": "Cultura Masuriana Ocidental",
-    "nomeEn": "Western Masurian Culture",
-    "tipo": "territorio",
-    "cor": "#64748b",
-    "wikiSlug": "Idade_do_Ferro",
-    "wikiSlugEn": "Iron_Age_Europe",
-    "resumoLocal": "Cultura regional do norte europeu.",
-    "resumoLocalEn": "Regional Iron Age culture of northeastern Europe.",
-    "anoInicio": -580,
-    "anoFim": 250,
-    "anoDestaque": -500,
-    "coordenadas": [
-      20.223,
-      52.75
+      24.907,
+      35.291
     ]
   },
   {
@@ -5848,54 +4420,20 @@
     ]
   },
   {
-    "nome": "Arrã",
-    "nomeEn": "Arran",
+    "nome": "Cultura Talaiótica (Ilhas Baleares)",
+    "nomeEn": "Talaiotic Culture (Balearic Islands)",
     "tipo": "territorio",
-    "cor": "#0e7490",
-    "wikiSlug": "Arrã",
-    "wikiSlugEn": "Arran_(Caucasus)",
-    "resumoLocal": "Região histórica caucasiana.",
-    "resumoLocalEn": "Historic eastern Caucasian region between the Kura and Aras rivers.",
-    "anoInicio": 921,
-    "anoFim": 1160,
-    "anoDestaque": 1000,
+    "cor": "#b45309",
+    "wikiSlug": "Cultura_talaiótica",
+    "wikiSlugEn": "Talaiotic_culture",
+    "resumoLocal": "Cultura megalítica e da Idade do Bronze/Ferro em Maiorca e Menorca, célebre pelas torres de pedra (talaiots) e fundibulários.",
+    "resumoLocalEn": "Megalithic Bronze and Iron Age culture of Mallorca and Menorca, famous for its stone towers (talaiots) and slingers.",
+    "anoInicio": -7000,
+    "anoFim": -581,
+    "anoDestaque": -5000,
     "coordenadas": [
-      47.437,
-      40.256
-    ]
-  },
-  {
-    "nome": "Palatinate",
-    "nomeEn": "Electoral Palatinate",
-    "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Palatinate",
-    "wikiSlugEn": "Palatinate",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Palatinate).",
-    "resumoLocalEn": "Rhenish German territory on the left bank of the middle Rhine.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      7.701,
-      49.484
-    ]
-  },
-  {
-    "nome": "Maskat",
-    "nomeEn": "Maskut (Caspian Albania)",
-    "tipo": "territorio",
-    "cor": "#ec4899",
-    "wikiSlug": "Maskat",
-    "wikiSlugEn": "Maskat",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Maskat).",
-    "resumoLocalEn": "Medieval eastern Caucasian coastal district (Maskut/Mushkur) south of Derbent along the Caspian Sea.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      48.544,
-      41.271
+      2.916,
+      39.606
     ]
   },
   {
@@ -5916,74 +4454,6 @@
     ]
   },
   {
-    "nome": "Grand Duchy of Hesse",
-    "nomeEn": "Grand Duchy of Hesse",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Grand_Duchy_of_Hesse",
-    "wikiSlugEn": "Grand_Duchy_of_Hesse",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Grand Duchy of Hesse).",
-    "resumoLocalEn": "German grand duchy on the middle Rhine governed from Darmstadt.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      8.386,
-      49.722
-    ]
-  },
-  {
-    "nome": "Essex",
-    "nomeEn": "Kingdom of Essex",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Essex",
-    "wikiSlugEn": "Essex",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Essex).",
-    "resumoLocalEn": "Anglo-Saxon kingdom of the East Saxons north of the Thames estuary.",
-    "anoInicio": 756,
-    "anoFim": 920,
-    "anoDestaque": 800,
-    "coordenadas": [
-      0.085,
-      51.822
-    ]
-  },
-  {
-    "nome": "Catar",
-    "nomeEn": "Qatar",
-    "tipo": "territorio",
-    "cor": "#0f766e",
-    "wikiSlug": "Catar",
-    "wikiSlugEn": "Qatar",
-    "resumoLocal": "Emirado do Golfo Pérsico.",
-    "resumoLocalEn": "Maritime Arab emirate on the western shore of the Persian Gulf.",
-    "anoInicio": 1860,
-    "anoFim": 1922,
-    "anoDestaque": 1880,
-    "coordenadas": [
-      51.217,
-      25.136
-    ]
-  },
-  {
-    "nome": "Leks",
-    "nomeEn": "Leks (Lezgians)",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Leks",
-    "wikiSlugEn": "Leks",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Leks).",
-    "resumoLocalEn": "Lezgian mountain communities of the eastern Greater Caucasus and southern Dagestan.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      47.72,
-      41.421
-    ]
-  },
-  {
     "nome": "Córsega",
     "nomeEn": "Corsica",
     "tipo": "territorio",
@@ -5998,23 +4468,6 @@
     "coordenadas": [
       9.022,
       42.19
-    ]
-  },
-  {
-    "nome": "Pomeranian culture",
-    "nomeEn": "Pomeranian Culture",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Pomeranian_culture",
-    "wikiSlugEn": "Pomeranian_culture",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Pomeranian culture).",
-    "resumoLocalEn": "Early Iron Age archaeological culture of northern Poland famed for face-urn cremation burials.",
-    "anoInicio": -580,
-    "anoFim": 250,
-    "anoDestaque": -500,
-    "coordenadas": [
-      17.863,
-      52.815
     ]
   },
   {
@@ -6103,227 +4556,6 @@
     ]
   },
   {
-    "nome": "Trucial Oman",
-    "nomeEn": "Trucial States (Trucial Oman)",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "Trucial_Oman",
-    "wikiSlugEn": "Trucial_Oman",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Trucial Oman).",
-    "resumoLocalEn": "Arab sheikhdoms of the southern Persian Gulf coast bound by maritime truces with the British Empire.",
-    "anoInicio": 1860,
-    "anoFim": 1922,
-    "anoDestaque": 1880,
-    "coordenadas": [
-      51.579,
-      23.92
-    ]
-  },
-  {
-    "nome": "Durdzuks",
-    "nomeEn": "Durdzuks",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Durdzuks",
-    "wikiSlugEn": "Durdzuks",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Durdzuks).",
-    "resumoLocalEn": "Medieval Nakh highland communities inhabiting the central North Caucasus mountains.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      46.718,
-      42.526
-    ]
-  },
-  {
-    "nome": "Khundzi",
-    "nomeEn": "Sarir (Khundzia)",
-    "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "Khundzi",
-    "wikiSlugEn": "Khundzi",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Khundzi).",
-    "resumoLocalEn": "Medieval highland polity (Sarir) in the Avar mountains of Dagestan in the northeastern Caucasus.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      47.371,
-      42.38
-    ]
-  },
-  {
-    "nome": "British Protectorate",
-    "nomeEn": "British Persian Gulf Protectorate",
-    "tipo": "territorio",
-    "cor": "#059669",
-    "wikiSlug": "British_Protectorate",
-    "wikiSlugEn": "British_Protectorate",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (British Protectorate).",
-    "resumoLocalEn": "Arab Gulf sheikhdoms under British maritime treaties and imperial protection in eastern Arabia.",
-    "anoInicio": 1911,
-    "anoFim": 1918,
-    "anoDestaque": 1914,
-    "coordenadas": [
-      51.792,
-      23.421
-    ]
-  },
-  {
-    "nome": "Republic of the Seven Zenden",
-    "nomeEn": "Republic of the Seven Zenden (Valais)",
-    "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "Republic_of_the_Seven_Zenden",
-    "wikiSlugEn": "Republic_of_the_Seven_Zenden",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Republic of the Seven Zenden).",
-    "resumoLocalEn": "Independent Alpine federation of Upper Valais allied with the Old Swiss Confederacy, controlling the Simplon Pass.",
-    "anoInicio": 1516,
-    "anoFim": 1788,
-    "anoDestaque": 1600,
-    "coordenadas": [
-      7.479,
-      46.165
-    ]
-  },
-  {
-    "nome": "Kent",
-    "nomeEn": "Kingdom of Kent",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Kent",
-    "wikiSlugEn": "Kent",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Kent).",
-    "resumoLocalEn": "Anglo-Saxon kingdom in southeastern England closely linked to continental Frankish trade.",
-    "anoInicio": 756,
-    "anoFim": 920,
-    "anoDestaque": 800,
-    "coordenadas": [
-      0.744,
-      51.119
-    ]
-  },
-  {
-    "nome": "Republic of Kraków",
-    "nomeEn": "Free City of Kraków",
-    "tipo": "territorio",
-    "cor": "#06b6d4",
-    "wikiSlug": "Republic_of_Kraków",
-    "wikiSlugEn": "Republic_of_Kraków",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Republic of Kraków).",
-    "resumoLocalEn": "Autonomous city-republic established at Kraków by the Congress of Vienna (1815–1846).",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      19.499,
-      50.019
-    ]
-  },
-  {
-    "nome": "Goghtn",
-    "nomeEn": "Goghtn",
-    "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "Goghtn",
-    "wikiSlugEn": "Goghtn",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Goghtn).",
-    "resumoLocalEn": "Historic Armenian district along the middle Aras River valley in the South Caucasus.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      45.477,
-      39.234
-    ]
-  },
-  {
-    "nome": "Anhalt",
-    "nomeEn": "Duchy of Anhalt",
-    "tipo": "territorio",
-    "cor": "#10b981",
-    "wikiSlug": "Anhalt",
-    "wikiSlugEn": "Anhalt",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Anhalt).",
-    "resumoLocalEn": "Central German principality along the Elbe and Mulde rivers governed by the House of Ascania.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      11.769,
-      51.816
-    ]
-  },
-  {
-    "nome": "Nassau",
-    "nomeEn": "Duchy of Nassau",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Nassau",
-    "wikiSlugEn": "Nassau",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Nassau).",
-    "resumoLocalEn": "Western German duchy situated between the Rhine, Main, and Lahn rivers.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      7.956,
-      50.4
-    ]
-  },
-  {
-    "nome": "Oldenburg",
-    "nomeEn": "Grand Duchy of Oldenburg",
-    "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "Oldenburg",
-    "wikiSlugEn": "Oldenburg",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Oldenburg).",
-    "resumoLocalEn": "Northwestern German grand duchy bordering the North Sea and Lower Weser.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      8.037,
-      52.682
-    ]
-  },
-  {
-    "nome": "Emirado de Tiflis",
-    "nomeEn": "Emirate of Tbilisi",
-    "tipo": "territorio",
-    "cor": "#047857",
-    "wikiSlug": "Emirado_de_Tiflis",
-    "wikiSlugEn": "Emirate_of_Tbilisi",
-    "resumoLocal": "Emirado islâmico medieval centrado em Tbilisi.",
-    "resumoLocalEn": "Medieval Islamic emirate in eastern Georgia centered on Tbilisi.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      45.482,
-      41.394
-    ]
-  },
-  {
-    "nome": "Guanches (Ilhas Canárias)",
-    "nomeEn": "Guanches (Canary Islands)",
-    "tipo": "territorio",
-    "cor": "#a16207",
-    "wikiSlug": "Guanches",
-    "wikiSlugEn": "Guanches",
-    "resumoLocal": "Povo autóctone de origem berbere das Ilhas Canárias.",
-    "resumoLocalEn": "Indigenous Berber-related inhabitants of the Canary Islands prior to Castilian conquest.",
-    "anoInicio": -1650,
-    "anoFim": 1859,
-    "anoDestaque": -1500,
-    "coordenadas": [
-      -14.004,
-      28.419
-    ]
-  },
-  {
     "nome": "Civilização Cicládica",
     "nomeEn": "Cycladic Civilization",
     "tipo": "territorio",
@@ -6358,156 +4590,20 @@
     ]
   },
   {
-    "nome": "Lippe-Detmold",
-    "nomeEn": "Principality of Lippe",
+    "nome": "Pontremoli (Toscana)",
+    "nomeEn": "Pontremoli (Tuscany)",
     "tipo": "territorio",
-    "cor": "#3b82f6",
-    "wikiSlug": "Lippe-Detmold",
-    "wikiSlugEn": "Lippe-Detmold",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Lippe-Detmold).",
-    "resumoLocalEn": "German principality in eastern Westphalia governed from Detmold.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      8.741,
-      51.903
-    ]
-  },
-  {
-    "nome": "Brunswick",
-    "nomeEn": "Duchy of Brunswick",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Brunswick",
-    "wikiSlugEn": "Brunswick",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Brunswick).",
-    "resumoLocalEn": "North German duchy ruled by the House of Welf following the Congress of Vienna.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      9.315,
-      51.723
-    ]
-  },
-  {
-    "nome": "Derbent",
-    "nomeEn": "Emirate of Derbent",
-    "tipo": "territorio",
-    "cor": "#ef4444",
-    "wikiSlug": "Derbent",
-    "wikiSlugEn": "Derbent",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Derbent).",
-    "resumoLocalEn": "Fortified Islamic emirate guarding the strategic Caspian coastal pass at Derbent in the eastern Caucasus.",
-    "anoInicio": 1061,
-    "anoFim": 1160,
-    "anoDestaque": 1100,
-    "coordenadas": [
-      48.167,
-      42.059
-    ]
-  },
-  {
-    "nome": "Waldeck",
-    "nomeEn": "Principality of Waldeck",
-    "tipo": "territorio",
-    "cor": "#84cc16",
-    "wikiSlug": "Waldeck",
-    "wikiSlugEn": "Waldeck",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Waldeck).",
-    "resumoLocalEn": "Small central German principality situated between Westphalia and Hesse.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      8.721,
-      51.17
-    ]
-  },
-  {
-    "nome": "Bantu",
-    "nomeEn": "Bantu Peoples",
-    "tipo": "territorio",
-    "cor": "#14b8a6",
-    "wikiSlug": "Bantu",
-    "wikiSlugEn": "Bantu",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Bantu).",
-    "resumoLocalEn": "Bantu-speaking agricultural and ironworking communities of Sub-Saharan Africa.",
-    "anoInicio": -7000,
-    "anoFim": -1651,
-    "anoDestaque": -5000,
-    "coordenadas": [
-      -14.773,
-      21.138
-    ]
-  },
-  {
-    "nome": "Pontremoli",
-    "nomeEn": "Pontremoli",
-    "tipo": "territorio",
-    "cor": "#059669",
+    "cor": "#0891b2",
     "wikiSlug": "Pontremoli",
     "wikiSlugEn": "Pontremoli",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Pontremoli).",
-    "resumoLocalEn": "Strategic Apennine pass territory between Tuscany, Emilia, and Liguria.",
+    "resumoLocal": "Principado estratégico na passagem dos Apeninos entre a Toscana, a Ligúria e o Ducado de Parma.",
+    "resumoLocalEn": "Strategic Apennine pass principality linking Tuscany, Liguria, and the Duchy of Parma.",
     "anoInicio": 1661,
     "anoFim": 1859,
     "anoDestaque": 1700,
     "coordenadas": [
       9.755,
       44.497
-    ]
-  },
-  {
-    "nome": "Mecklenburg-Strelitz",
-    "nomeEn": "Grand Duchy of Mecklenburg-Strelitz",
-    "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Mecklenburg-Strelitz",
-    "wikiSlugEn": "Mecklenburg-Strelitz",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mecklenburg-Strelitz).",
-    "resumoLocalEn": "North German grand duchy in eastern Mecklenburg established within the German Confederation.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      13.113,
-      52.812
-    ]
-  },
-  {
-    "nome": "Hohenzollern",
-    "nomeEn": "Hohenzollern",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Hohenzollern",
-    "wikiSlugEn": "Hohenzollern",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Hohenzollern).",
-    "resumoLocalEn": "Swabian ancestral principalities of the House of Hohenzollern in southwestern Germany.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      8.531,
-      48.172
-    ]
-  },
-  {
-    "nome": "Wetzlar",
-    "nomeEn": "Principality of Aschaffenburg-Wetzlar",
-    "tipo": "territorio",
-    "cor": "#8b5cf6",
-    "wikiSlug": "Wetzlar",
-    "wikiSlugEn": "Wetzlar",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Wetzlar).",
-    "resumoLocalEn": "Rhenish German principality centered on Aschaffenburg, Frankfurt, and Wetzlar.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      8.282,
-      50.436
     ]
   },
   {
@@ -6528,71 +4624,20 @@
     ]
   },
   {
-    "nome": "Geneva",
-    "nomeEn": "Republic of Geneva",
-    "tipo": "territorio",
-    "cor": "#f59e0b",
-    "wikiSlug": "Geneva",
-    "wikiSlugEn": "Geneva",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Geneva).",
-    "resumoLocalEn": "Independent Alpine city-republic on Lake Geneva and major intellectual hub of Reformed Protestantism.",
-    "anoInicio": 1661,
-    "anoFim": 1788,
-    "anoDestaque": 1700,
-    "coordenadas": [
-      6.075,
-      46.191
-    ]
-  },
-  {
-    "nome": "Bega",
-    "nomeEn": "Beja Peoples",
-    "tipo": "territorio",
-    "cor": "#6366f1",
-    "wikiSlug": "Bega",
-    "wikiSlugEn": "Bega",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Bega).",
-    "resumoLocalEn": "Cushitic-speaking nomadic pastoralists inhabiting the Red Sea Hills between Upper Egypt and Eritrea.",
-    "anoInicio": 641,
-    "anoFim": 755,
-    "anoDestaque": 700,
-    "coordenadas": [
-      37.05,
-      21.064
-    ]
-  },
-  {
-    "nome": "Massa",
+    "nome": "Ducado de Massa e Carrara",
     "nomeEn": "Duchy of Massa and Carrara",
     "tipo": "territorio",
-    "cor": "#d97706",
-    "wikiSlug": "Massa",
-    "wikiSlugEn": "Massa",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Massa).",
-    "resumoLocalEn": "Northwestern Tuscan coastal duchy famed for the marble quarries of Carrara.",
+    "cor": "#0284c7",
+    "wikiSlug": "Ducado_de_Massa_e_Carrara",
+    "wikiSlugEn": "Duchy_of_Massa_and_Carrara",
+    "resumoLocal": "Pequeno ducado costeiro da Toscana célebre pelas pedreiras de mármore branco de Carrara.",
+    "resumoLocalEn": "Small coastal Tuscan duchy famed for the white marble quarries of Carrara.",
     "anoInicio": 1661,
     "anoFim": 1859,
     "anoDestaque": 1700,
     "coordenadas": [
       10.27,
       43.875
-    ]
-  },
-  {
-    "nome": "Mecklenburg-Schwerin",
-    "nomeEn": "Grand Duchy of Mecklenburg-Schwerin",
-    "tipo": "territorio",
-    "cor": "#06b6d4",
-    "wikiSlug": "Mecklenburg-Schwerin",
-    "wikiSlugEn": "Mecklenburg-Schwerin",
-    "resumoLocal": "Entidade histórica registrada na base cartográfica (Mecklenburg-Schwerin).",
-    "resumoLocalEn": "North German grand duchy along the southwestern coast of the Baltic Sea.",
-    "anoInicio": 1789,
-    "anoFim": 1859,
-    "anoDestaque": 1815,
-    "coordenadas": [
-      12.727,
-      52.958
     ]
   }
 ]

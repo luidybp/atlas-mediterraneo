@@ -7,8 +7,8 @@ export const CONFIG = {
     minZoom: 4,
     maxZoom: 10,
     maxBounds: [
-      [21.5, -14.5], // Sudoeste (Atlântico / Saara)
-      [52.5, 51.0]   // Nordeste (Mar Negro / Cáucaso)
+      [22.0, -14.0], // Sudoeste (Atlântico / Saara)
+      [50.0, 50.5]   // Nordeste (Mar Negro / Cáucaso)
     ]
   },
 
