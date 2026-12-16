@@ -1,6 +1,7 @@
 import { CONFIG } from "./config.js";
 import { i18n } from "./i18n.js";
 import { TimelineEngine } from "./timelineEngine.js";
+import { extractEntityPoint, computePlaceHistory } from "./placeHistory.js";
 
 export class UIController {
   constructor({ timeline, registry, wiki, sources, mapEngine, state, onStateChange }) {
@@ -15,6 +16,9 @@ export class UIController {
     this.dom = {};
     this.detailReqSeq = 0;
     this.currentDetailEntity = null;
+    this.currentPlaceHistorySpans = [];
+    this.placeHistoryCollapsed = false;
+    this.toastTimer = null;
     this.lastSnapshot = null;
     this.libraryCategory = "all";
     this.libraryQuery = "";
@@ -36,6 +40,8 @@ export class UIController {
       activeSummary: document.getElementById("active-summary"),
       playBtn: document.getElementById("btn-play"),
       speedSelect: document.getElementById("speed-select"),
+      shareBtn: document.getElementById("btn-share-view"),
+      toast: document.getElementById("atlas-toast"),
       eraButtons: document.getElementById("era-buttons"),
 
       chkTerritories: document.getElementById("layer-territories"),
@@ -69,12 +75,16 @@ export class UIController {
       detailMeta: document.getElementById("detail-meta"),
       detailFacts: document.getElementById("detail-facts"),
       detailLocalCard: document.getElementById("detail-local-card"),
+      detailPlaceHistory: document.getElementById("detail-place-history"),
+      detailPlaceHistoryToggle: document.getElementById("detail-place-history-toggle"),
+      detailPlaceHistoryList: document.getElementById("detail-place-history-list"),
       detailBooksSection: document.getElementById("detail-books-section"),
       detailBooksList: document.getElementById("detail-books-list"),
       detailOpenLibrary: document.getElementById("detail-open-library"),
       detailImage: document.getElementById("detail-image"),
       detailExtract: document.getElementById("detail-extract"),
       detailLink: document.getElementById("detail-link"),
+      detailReportIssue: document.getElementById("detail-report-issue"),
       detailExpand: document.getElementById("detail-expand"),
       detailSheetHandle: document.getElementById("detail-sheet-handle"),
       detailClose: document.getElementById("detail-close"),
@@ -158,6 +168,8 @@ export class UIController {
     this.dom.speedSelect?.addEventListener("change", e => {
       this.timeline.setSpeed(e.target.value);
     });
+    this.dom.shareBtn?.addEventListener("click", () => this.#handleShareScene());
+    this.dom.detailPlaceHistoryToggle?.addEventListener("click", () => this.#togglePlaceHistory());
 
     // Atalho Espaço para Play/Pause fora de campos de texto e Escape para fechar overlays
     document.addEventListener("keydown", e => {
@@ -391,6 +403,11 @@ export class UIController {
     document.querySelectorAll(".era-chip").forEach(chip => {
       chip.classList.toggle("active", chip.dataset.eraId === era.eraId);
     });
+
+    if (this.currentDetailEntity && !this.dom.detailPanel?.classList.contains("hidden")) {
+      this.#syncPlaceHistoryActivePill();
+      this.#updateReportIssueLink(this.currentDetailEntity);
+    }
   }
 
   updateActiveCounts(snapshot) {
@@ -467,8 +484,14 @@ export class UIController {
       }
     }
 
+    // História deste lugar (impérios ao longo das 33 eras)
+    this.#renderPlaceHistory(entity, seq);
+
     // Fontes literárias e históricas em Domínio Público
     this.#renderEntityBooks(entity);
+
+    // Link de sugestão de correção histórica (GitHub Issue pré-preenchida)
+    this.#updateReportIssueLink(entity);
 
     this.dom.detailExtract.textContent = i18n.t("loadingWiki");
     this.dom.detailImage.style.display = "none";
@@ -661,5 +684,229 @@ export class UIController {
         }
       });
     });
+  }
+
+  #buildShareUrl() {
+    const url = new URL(window.location.href);
+    url.search = "";
+    url.hash = "";
+
+    url.searchParams.set("year", String(Math.round(this.state.year)));
+
+    const map = this.mapEngine?.map;
+    if (map) {
+      const center = map.getCenter();
+      if (center && Number.isFinite(center.lat) && Number.isFinite(center.lng)) {
+        url.searchParams.set("lat", center.lat.toFixed(3));
+        url.searchParams.set("lng", center.lng.toFixed(3));
+      }
+      const zoom = map.getZoom();
+      if (Number.isFinite(zoom)) {
+        url.searchParams.set("zoom", String(zoom));
+      }
+    }
+
+    url.searchParams.set("lang", i18n.getLanguage());
+
+    if (this.currentDetailEntity && !this.dom.detailPanel?.classList.contains("hidden")) {
+      const entityKey =
+        this.currentDetailEntity.id ||
+        this.currentDetailEntity.nome ||
+        this.currentDetailEntity.nomeEn;
+      if (entityKey) {
+        url.searchParams.set("entity", String(entityKey));
+      }
+    }
+
+    return url.toString();
+  }
+
+  async #handleShareScene() {
+    const shareUrl = this.#buildShareUrl();
+    let copied = false;
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = shareUrl;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        textarea.style.pointerEvents = "none";
+        document.body.appendChild(textarea);
+        textarea.select();
+        copied = document.execCommand("copy");
+        document.body.removeChild(textarea);
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (!copied) {
+      try {
+        window.history.replaceState({}, "", shareUrl);
+      } catch {
+        // ignore
+      }
+      this.#showToast(i18n.t("shareToastFallback"));
+      return;
+    }
+
+    this.#showToast(i18n.t("shareToastCopied"));
+  }
+
+  #showToast(message) {
+    if (!this.dom.toast) return;
+    this.dom.toast.textContent = message;
+    this.dom.toast.classList.remove("hidden");
+    this.dom.toast.classList.add("visible");
+
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      this.dom.toast?.classList.remove("visible");
+      this.dom.toast?.classList.add("hidden");
+    }, 2400);
+  }
+
+  #togglePlaceHistory() {
+    this.placeHistoryCollapsed = !this.placeHistoryCollapsed;
+    this.#syncPlaceHistoryCollapseState();
+  }
+
+  #syncPlaceHistoryCollapseState() {
+    if (!this.dom.detailPlaceHistory || !this.dom.detailPlaceHistoryToggle) return;
+    this.dom.detailPlaceHistory.classList.toggle("collapsed", this.placeHistoryCollapsed);
+    this.dom.detailPlaceHistoryToggle.setAttribute(
+      "aria-expanded",
+      String(!this.placeHistoryCollapsed)
+    );
+  }
+
+  async #renderPlaceHistory(entity, seq) {
+    if (!this.dom.detailPlaceHistory || !this.dom.detailPlaceHistoryList) return;
+
+    const point = extractEntityPoint(entity);
+    if (!point) {
+      this.currentPlaceHistorySpans = [];
+      this.dom.detailPlaceHistoryList.innerHTML = "";
+      this.dom.detailPlaceHistory.classList.add("hidden");
+      return;
+    }
+
+    this.dom.detailPlaceHistory.classList.remove("hidden");
+    this.#syncPlaceHistoryCollapseState();
+    this.dom.detailPlaceHistoryList.innerHTML = `<span class="place-history-loading">${this.#escapeHtml(i18n.t("placeHistoryLoading"))}</span>`;
+
+    const spans = await computePlaceHistory(point, this.registry);
+    if (seq !== this.detailReqSeq) return;
+
+    this.currentPlaceHistorySpans = spans;
+
+    if (!spans.length) {
+      this.dom.detailPlaceHistoryList.innerHTML = "";
+      this.dom.detailPlaceHistory.classList.add("hidden");
+      return;
+    }
+
+    this.#renderPlaceHistoryPills();
+  }
+
+  #renderPlaceHistoryPills() {
+    if (!this.dom.detailPlaceHistoryList) return;
+    this.dom.detailPlaceHistoryList.innerHTML = "";
+
+    const currentYear = this.state.year;
+    const titleFn = i18n.t("placeHistoryJumpTitle");
+
+    this.currentPlaceHistorySpans.forEach(span => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "place-history-pill";
+      btn.dataset.anoInicio = String(span.anoInicio);
+      btn.dataset.anoFim = String(span.anoFim);
+
+      const isActive = currentYear >= span.anoInicio && currentYear <= span.anoFim;
+      if (isActive) btn.classList.add("active");
+
+      const yearLabel =
+        span.eraCount > 1 && span.firstYear !== span.lastYear
+          ? `${i18n.formatYear(span.firstYear)} – ${i18n.formatYear(span.lastYear)}`
+          : i18n.formatYear(span.firstYear);
+      const rulerName = i18n.getName(span);
+
+      btn.title = typeof titleFn === "function" ? titleFn(yearLabel, rulerName) : `${yearLabel} — ${rulerName}`;
+      btn.innerHTML = `
+        <span class="place-history-dot" style="background:${this.#escapeHtml(span.cor)}"></span>
+        <span class="place-history-year">${this.#escapeHtml(yearLabel)}</span>
+        <span class="place-history-sep">—</span>
+        <span class="place-history-name">${this.#escapeHtml(rulerName)}</span>
+      `;
+
+      btn.addEventListener("click", () => {
+        this.timeline.pause();
+        this.timeline.setYear(span.jumpYear);
+      });
+
+      this.dom.detailPlaceHistoryList.appendChild(btn);
+    });
+  }
+
+  #syncPlaceHistoryActivePill() {
+    if (!this.dom.detailPlaceHistoryList) return;
+    const currentYear = this.state.year;
+    this.dom.detailPlaceHistoryList.querySelectorAll(".place-history-pill").forEach(pill => {
+      const start = Number(pill.dataset.anoInicio);
+      const end = Number(pill.dataset.anoFim);
+      pill.classList.toggle("active", currentYear >= start && currentYear <= end);
+    });
+  }
+
+  #updateReportIssueLink(entity) {
+    if (!this.dom.detailReportIssue || !entity) return;
+
+    const name = i18n.getName(entity) || i18n.t("untitled");
+    const typeLabel = i18n.getTypeLabel(entity.tipo);
+    const yearFormatted = i18n.formatYear(this.state.year);
+    const lang = i18n.getLanguage();
+    const titleFn = i18n.t("reportIssueTitle");
+    const title =
+      typeof titleFn === "function"
+        ? titleFn(name, yearFormatted)
+        : `[Historical Correction] ${name} (${yearFormatted})`;
+
+    const bodyLines =
+      lang === "en"
+        ? [
+            `**Entity:** ${name}`,
+            `**Type:** ${typeLabel}`,
+            `**Timeline Year:** ${yearFormatted} (${Math.round(this.state.year)})`,
+            `**Language:** ${lang}`,
+            "",
+            "### Suggested historical correction or source",
+            "<!-- Describe border nuances, date adjustments, or cite primary/academic sources -->"
+          ]
+        : [
+            `**Entidade:** ${name}`,
+            `**Tipo:** ${typeLabel}`,
+            `**Ano na Linha do Tempo:** ${yearFormatted} (${Math.round(this.state.year)})`,
+            `**Idioma:** ${lang}`,
+            "",
+            "### Correção histórica ou fonte sugerida",
+            "<!-- Descreva nuances de fronteira, ajuste de datas ou cite fontes primárias/acadêmicas -->"
+          ];
+
+    const issueUrl = new URL("https://github.com/luidybp/atlas-mediterraneo/issues/new");
+    issueUrl.searchParams.set("title", title);
+    issueUrl.searchParams.set("body", bodyLines.join("\n"));
+    this.dom.detailReportIssue.href = issueUrl.toString();
   }
 }

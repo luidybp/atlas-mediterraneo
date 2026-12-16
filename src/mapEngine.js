@@ -9,6 +9,8 @@ export class MapEngine {
     this.physicalTileLayer = null;
 
     this.modernPane = null;
+    this.territoryPane = null;
+    this.territoryRenderer = null;
     this.territoryLabelPane = null;
     this.modernOverlayLayer = null;
     this.cachedModernGeoJson = null;
@@ -64,8 +66,20 @@ export class MapEngine {
       : CONFIG.TILES.physical.attribution;
 
     this.physicalTileLayer = L.tileLayer(CONFIG.TILES.physical.url, {
-      attribution: initialAttr
+      attribution: initialAttr,
+      maxZoom: CONFIG.TILES.physical.maxZoom || 12
     }).addTo(this.map);
+    const tileContainer = this.physicalTileLayer.getContainer();
+    if (tileContainer && CONFIG.TILES.physical.parchmentFilter) {
+      tileContainer.style.filter = CONFIG.TILES.physical.parchmentFilter;
+    }
+
+    // Pane dedicado aos territórios históricos com máscara suave nas bordas externas
+    this.territoryPane = this.map.createPane("territoryPane");
+    this.territoryPane.style.zIndex = "410";
+    this.territoryRenderer = L.svg({ pane: "territoryPane", padding: 0.5 });
+    this.territoryRenderer.addTo(this.map);
+    this.territoryRenderer.on("update", () => this.#updateTerritoryFeatherMask());
 
     // Pane dos territórios atuais (sutil, sem bloquear cliques)
     this.modernPane = this.map.createPane("modernReferencePane");
@@ -92,6 +106,7 @@ export class MapEngine {
         this.#renderTerritoryLabels(this.lastTerritoriesGeo);
       }
       this.#renderCities(this.lastCities);
+      this.#updateTerritoryFeatherMask();
     });
   }
 
@@ -150,12 +165,8 @@ export class MapEngine {
       this.#renderModernOverlayGeoJson(geojson);
       this.modernLoaded = true;
     } catch (err) {
-      console.warn("[MapEngine] Fallback para tiles de fronteiras da Esri:", err);
+      console.warn("[MapEngine] Falha ao carregar o GeoJSON de referência moderna:", err);
       this.modernOverlayLayer.clearLayers();
-      L.tileLayer(CONFIG.TILES.modernFallback.url, {
-        attribution: CONFIG.TILES.modernFallback.attribution,
-        pane: "modernReferencePane"
-      }).addTo(this.modernOverlayLayer);
       this.modernLoaded = true;
     } finally {
       this.modernLoading = false;
@@ -322,28 +333,145 @@ export class MapEngine {
     this.#renderCities(this.lastCities);
   }
 
+  #isOnArtificialClipEdge(lonA, latA, lonB, latB) {
+    // Detecta segmentos artificiais gerados pelo recorte retangular [-15..52 lon, 21..53 lat]
+    const north = latA >= 52.85 && latB >= 52.85;
+    const south = latA <= 21.15 && latB <= 21.15;
+    const east  = lonA >= 51.85 && lonB >= 51.85;
+    const west  = lonA <= -14.85 && lonB <= -14.85;
+    return north || south || east || west;
+  }
+
+  #extractNaturalBorderSegments(geometry) {
+    if (!geometry) return [];
+    const polys =
+      geometry.type === "Polygon"
+        ? [geometry.coordinates]
+        : geometry.type === "MultiPolygon"
+          ? geometry.coordinates
+          : [];
+
+    const polylines = [];
+    for (const poly of polys) {
+      for (const ring of poly) {
+        if (!ring || ring.length < 2) continue;
+        let current = [];
+        for (let i = 0; i < ring.length - 1; i++) {
+          const [lonA, latA] = ring[i];
+          const [lonB, latB] = ring[i + 1];
+          if (this.#isOnArtificialClipEdge(lonA, latA, lonB, latB)) {
+            if (current.length >= 2) polylines.push(current);
+            current = [];
+          } else {
+            if (current.length === 0) current.push([latA, lonA]);
+            current.push([latB, lonB]);
+          }
+        }
+        if (current.length >= 2) polylines.push(current);
+      }
+    }
+    return polylines;
+  }
+
+  #updateTerritoryFeatherMask() {
+    const svg = this.territoryRenderer?._container;
+    const rootGroup = this.territoryRenderer?._rootGroup;
+    if (!svg || !rootGroup || !this.map) return;
+
+    const NS = "http://www.w3.org/2000/svg";
+    let defs = svg.querySelector("defs[data-med-feather='true']");
+    if (!defs) {
+      defs = document.createElementNS(NS, "defs");
+      defs.setAttribute("data-med-feather", "true");
+      defs.innerHTML = `
+        <linearGradient id="med-fade-x" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="black" />
+          <stop offset="8%" stop-color="white" />
+          <stop offset="88%" stop-color="white" />
+          <stop offset="100%" stop-color="black" />
+        </linearGradient>
+        <linearGradient id="med-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="black" />
+          <stop offset="16%" stop-color="white" />
+          <stop offset="84%" stop-color="white" />
+          <stop offset="100%" stop-color="black" />
+        </linearGradient>
+        <mask id="med-mask-x" maskUnits="userSpaceOnUse">
+          <rect id="med-rect-x" fill="url(#med-fade-x)" />
+        </mask>
+        <mask id="med-feather-mask" maskUnits="userSpaceOnUse">
+          <rect id="med-rect-y" fill="url(#med-fade-y)" mask="url(#med-mask-x)" />
+        </mask>
+      `;
+      svg.insertBefore(defs, svg.firstChild);
+    }
+
+    // Coordenadas geográficas da moldura suave: [-14.8..51.8 lon, 21.3..52.5 lat]
+    const nw = this.map.latLngToLayerPoint([52.5, -14.8]);
+    const se = this.map.latLngToLayerPoint([21.3, 51.8]);
+    const x = Math.min(nw.x, se.x);
+    const y = Math.min(nw.y, se.y);
+    const w = Math.max(1, Math.abs(se.x - nw.x));
+    const h = Math.max(1, Math.abs(se.y - nw.y));
+
+    for (const id of ["med-rect-x", "med-rect-y"]) {
+      const rect = svg.querySelector(`#${id}`);
+      if (rect) {
+        rect.setAttribute("x", String(x));
+        rect.setAttribute("y", String(y));
+        rect.setAttribute("width", String(w));
+        rect.setAttribute("height", String(h));
+      }
+    }
+
+    rootGroup.setAttribute("mask", "url(#med-feather-mask)");
+  }
+
   #renderTerritories(featureCollection) {
     this.layers.territories.clearLayers();
     this.layers.territoryLabels.clearLayers();
     if (!featureCollection?.features?.length) return;
 
     const geoLayer = L.geoJSON(featureCollection, {
+      pane: "territoryPane",
+      renderer: this.territoryRenderer,
       style: feature => {
         const color = feature.properties?.cor || CONFIG.COLORS.territoryDefault;
         return {
-          color,
-          weight: 1.7,
-          opacity: 0.85,
+          stroke: false,
           fillColor: color,
-          fillOpacity: 0.28
+          fillOpacity: 0.3
         };
       },
       onEachFeature: (feature, layer) => {
         const props = feature.properties || {};
+        const color = props.cor || CONFIG.COLORS.territoryDefault;
         const displayName = i18n.getName(props) || i18n.t("territoryDefaultTooltip");
+
+        // Desenha apenas as fronteiras reais (ocultando linhas retas artificiais do recorte do mapa)
+        const naturalSegments = this.#extractNaturalBorderSegments(feature.geometry);
+        let borderLine = null;
+        if (naturalSegments.length > 0) {
+          borderLine = L.polyline(naturalSegments, {
+            pane: "territoryPane",
+            renderer: this.territoryRenderer,
+            color,
+            weight: 1.6,
+            opacity: 0.82,
+            interactive: false
+          });
+          borderLine.addTo(this.layers.territories);
+        }
+
         layer.bindTooltip(displayName, { sticky: true });
-        layer.on("mouseover", () => layer.setStyle({ fillOpacity: 0.48, weight: 2.5 }));
-        layer.on("mouseout", () => geoLayer.resetStyle(layer));
+        layer.on("mouseover", () => {
+          layer.setStyle({ fillOpacity: 0.48 });
+          borderLine?.setStyle({ weight: 2.4, opacity: 1 });
+        });
+        layer.on("mouseout", () => {
+          geoLayer.resetStyle(layer);
+          borderLine?.setStyle({ weight: 1.6, opacity: 0.82 });
+        });
         layer.on("click", () => {
           this.#selectEntity({ ...props, tipo: "territorio" });
         });
@@ -351,6 +479,7 @@ export class MapEngine {
     });
 
     geoLayer.addTo(this.layers.territories);
+    this.#updateTerritoryFeatherMask();
     this.#renderTerritoryLabels(featureCollection);
   }
 

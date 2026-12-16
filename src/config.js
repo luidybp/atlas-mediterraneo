@@ -15,15 +15,14 @@ export const CONFIG = {
   TILES: {
     // Mapa físico limpo sem fronteiras modernas + crédito da base histórica
     physical: {
-      url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}",
+      url: "https://tiles.maps.eox.at/wmts/1.0.0/terrain-light_3857/default/g/{z}/{y}/{x}.jpg",
+      maxZoom: 12,
       attribution:
-        'Tiles &copy; Esri &mdash; US NPS | Fronteiras: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (CC-BY/GPL) &amp; Natural Earth',
+        '<a href="https://maps.eox.at" target="_blank" rel="noopener">Terrain Light</a> &copy; <a href="https://eox.at" target="_blank" rel="noopener">EOX</a> (CC BY 4.0) | Dados &copy; colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &amp; Natural Earth | Fronteiras: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (CC-BY/GPL)',
       attributionEn:
-        'Tiles &copy; Esri &mdash; US NPS | Borders: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (CC-BY/GPL) &amp; Natural Earth'
-    },
-    modernFallback: {
-      url: "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-      attribution: "Boundaries &copy; Esri"
+        '<a href="https://maps.eox.at" target="_blank" rel="noopener">Terrain Light</a> &copy; <a href="https://eox.at" target="_blank" rel="noopener">EOX</a> (CC BY 4.0) | Data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &amp; Natural Earth | Borders: <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noopener">historical-basemaps</a> (CC-BY/GPL)',
+      // Filtro sépia/pergaminho aplicado ao contêiner de tiles
+      parchmentFilter: "sepia(0.85) saturate(1.1) hue-rotate(-8deg) contrast(0.95) brightness(1.04)"
     }
   },
 

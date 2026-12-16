@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Atualize a URL abaixo para o seu domínio definitivo quando publicar
+Sitemap: https://luidybp.github.io/atlas-mediterraneo/sitemap.xml

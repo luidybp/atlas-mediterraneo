@@ -7,7 +7,28 @@
     name="description"
     content="Explore 9.000 anos de história do Mar Mediterrâneo em 33 eras cartográficas interativas: impérios, cidades, batalhas, monumentos, campanhas militares e rotas comerciais."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Atlas Histórico Interativo do Mediterrâneo (7000 a.C. – 1922 d.C.)" />
+  <meta
+    property="og:description"
+    content="Mapa histórico interativo em Português e Inglês com 33 eras, 273 impérios e povos, 276 pontos históricos, 56 campanhas e rotas e 48 livros em Domínio Público."
+  />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>Atlas Histórico Interativo do Mediterrâneo (7000 a.C. – 1922 d.C.)</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Atlas Histórico Interativo do Mediterrâneo",
+      "alternateName": "Interactive Historical Atlas of the Mediterranean",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": ["pt-BR", "en"],
+      "isAccessibleForFree": true,
+      "description": "Interactive historical map of the Mediterranean Sea from 7000 BC to 1922 AD across 33 eras, featuring 273 territories, 276 historical sites, 34 military campaigns, 22 trade routes, and 48 Public Domain literary sources."
+    }
+  </script>
 
   <!-- Fontes clássica (Cinzel) + interface (Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,6 +81,16 @@
         </div>
 
         <div class="topbar-actions">
+          <a
+            href="./guias.html"
+            class="library-top-btn topbar-guides-link"
+            data-i18n-title="navGuidesTitle"
+            title="Ler guias históricos das eras do Mediterrâneo"
+          >
+            <span aria-hidden="true">📖</span>
+            <span class="library-btn-label" data-i18n="navGuidesBtn">Guias</span>
+          </a>
+
           <button
             type="button"
             id="btn-open-library"
@@ -247,6 +278,15 @@
           <span><i class="leg-line leg-trade"></i> <span data-i18n="legendTrade">Rota</span></span>
         </div>
         <p class="zoom-hint" data-i18n="zoomHint">Dica: aproxime o zoom para ver cidades secundárias e reinos menores.</p>
+
+        <hr />
+        <p class="section-kicker" data-i18n="navSectionKicker">Projeto &amp; Legal</p>
+        <nav class="panel-site-links" aria-label="Páginas institucionais">
+          <a href="./guias.html" data-i18n="navGuides">Guias das Eras</a>
+          <a href="./sobre.html" data-i18n="navAbout">Sobre &amp; Fontes</a>
+          <a href="./privacidade.html" data-i18n="navPrivacy">Privacidade</a>
+          <a href="./termos.html" data-i18n="navTerms">Termos &amp; Contato</a>
+        </nav>
       </div>
     </section>
 
@@ -288,6 +328,23 @@
         <div id="detail-facts" class="detail-facts hidden"></div>
         <p id="detail-local-card" class="detail-local-card hidden"></p>
 
+        <section id="detail-place-history" class="detail-place-history hidden">
+          <button
+            type="button"
+            id="detail-place-history-toggle"
+            class="detail-place-history-toggle"
+            aria-expanded="true"
+            aria-controls="detail-place-history-list"
+          >
+            <span class="detail-place-history-heading">
+              <span aria-hidden="true">⏳</span>
+              <span data-i18n="placeHistoryHeading">História deste lugar</span>
+            </span>
+            <span class="detail-place-history-chevron" aria-hidden="true">▾</span>
+          </button>
+          <div id="detail-place-history-list" class="detail-place-history-list"></div>
+        </section>
+
         <section id="detail-books-section" class="detail-books-section hidden">
           <div class="detail-books-header">
             <h4 data-i18n="booksSectionHeading">Fontes Literárias (Domínio Público)</h4>
@@ -314,6 +371,23 @@
             Ler artigo completo na Wikipédia
           </a>
         </div>
+
+        <div class="detail-report-row">
+          <a
+            id="detail-report-issue"
+            class="detail-report-issue"
+            href="https://github.com/luidybp/atlas-mediterraneo/issues/new"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span aria-hidden="true">⚖️</span>
+            <span data-i18n="reportIssueBtn">Sugerir correção histórica</span>
+          </a>
+        </div>
+
+        <div class="detail-ad-slot hidden" data-ad-slot="inspectorFooter">
+          <span class="detail-ad-label" data-i18n="adLabel">Publicidade</span>
+        </div>
       </div>
     </aside>
 
@@ -334,6 +408,18 @@
             <option value="2">2x</option>
             <option value="4">4x</option>
           </select>
+          <button
+            type="button"
+            id="btn-share-view"
+            class="btn-share-view"
+            aria-label="Copiar link desta cena do mapa"
+            data-i18n-aria-label="shareViewAria"
+            data-i18n-title="shareViewTitle"
+            title="Compartilhar link desta cena"
+          >
+            <span aria-hidden="true">🔗</span>
+            <span class="share-btn-label" data-i18n="shareViewBtn">Compartilhar</span>
+          </button>
         </div>
       </div>
 
@@ -349,6 +435,12 @@
 
       <div id="era-buttons" class="era-buttons"></div>
     </footer>
+
+    <div id="map-footer-ad" class="map-footer-ad hidden" data-ad-slot="mapFooterBanner">
+      <span class="detail-ad-label" data-i18n="adLabel">Publicidade</span>
+    </div>
+
+    <div id="atlas-toast" class="atlas-toast hidden" role="status" aria-live="polite"></div>
 
     <!-- Modal: Biblioteca Histórica em Domínio Público -->
     <div
@@ -408,5 +500,17 @@
 
   <!-- Ponto de entrada modular -->
   <script type="module" src="./src/main.js"></script>
+  <noscript>
+    <div style="padding:20px;color:#f4efe3;background:#12151c;font-family:sans-serif;">
+      <h1>Atlas Histórico Interativo do Mediterrâneo (7000 a.C. – 1922 d.C.)</h1>
+      <p>Ative o JavaScript para explorar o mapa interativo, ou leia nossos guias históricos e informações do projeto:</p>
+      <p>
+        <a href="./guias.html" style="color:#f2c96b;">Guias das Eras</a> ·
+        <a href="./sobre.html" style="color:#f2c96b;">Sobre &amp; Fontes</a> ·
+        <a href="./privacidade.html" style="color:#f2c96b;">Política de Privacidade</a> ·
+        <a href="./termos.html" style="color:#f2c96b;">Termos de Uso</a>
+      </p>
+    </div>
+  </noscript>
 </body>
 </html>

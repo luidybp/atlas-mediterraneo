@@ -184,6 +184,7 @@ body {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: var(--shadow-atlas);
   transition: background 0.15s ease, border-color 0.15s ease;
@@ -653,6 +654,162 @@ body {
   color: var(--text-muted);
 }
 
+.panel-site-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.panel-site-links a {
+  display: block;
+  padding: 5px 7px;
+  border-radius: var(--radius-sm);
+  background: rgba(17, 21, 29, 0.55);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.panel-site-links a:hover {
+  border-color: var(--gold-border);
+  color: var(--gold-bright);
+}
+
+/* Slot seguro de anúncio no rodapé do Inspetor (oculto até configurar AdSense) */
+.detail-ad-slot {
+  margin-top: 16px;
+  padding: 10px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-subtle);
+  background: rgba(13, 17, 24, 0.72);
+  text-align: center;
+}
+
+.detail-ad-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Slot discreto de banner AdSense no rodapé do mapa (oculto até configurar AdSense) */
+.map-footer-ad {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 8px;
+  z-index: 1140;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-subtle);
+  background: rgba(13, 17, 24, 0.88);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  min-height: 58px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.workspace:has(#map-footer-ad:not(.hidden)) .timeline-bar {
+  bottom: 78px;
+}
+
+.workspace:has(#map-footer-ad:not(.hidden)) .layers-panel,
+.workspace:has(#map-footer-ad:not(.hidden)) .detail-panel {
+  bottom: 204px;
+}
+
+.workspace:has(#map-footer-ad:not(.hidden)) .cookie-banner {
+  bottom: 212px;
+}
+
+/* Toast flutuante para feedback de compartilhamento */
+.atlas-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 146px;
+  transform: translateX(-50%);
+  z-index: 1600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-bright);
+  background: rgba(14, 18, 26, 0.94);
+  backdrop-filter: blur(12px);
+  color: var(--gold-bright);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-atlas);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Banner de Cookies LGPD/GDPR no mapa */
+.cookie-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 146px;
+  z-index: 1480;
+  max-width: 390px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(14, 18, 26, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--gold-border);
+  box-shadow: var(--shadow-atlas);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cookie-banner-text {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.cookie-banner-text a {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.cookie-banner-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cookie-btn-primary,
+.cookie-btn-secondary {
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-btn-primary {
+  border: 1px solid var(--gold-bright);
+  background: var(--gold);
+  color: #16130d;
+}
+
+.cookie-btn-secondary {
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
 /* ==========================================================================
    Painel Direito Flutuante (Inspetor Wikipédia)
    ========================================================================== */
@@ -765,6 +922,155 @@ body {
   font-size: 0.82rem;
   line-height: 1.5;
   color: #f4efe3;
+}
+
+/* História deste lugar (linha do tempo de impérios no Inspetor) */
+.detail-place-history {
+  margin: 0 0 14px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 20, 29, 0.68);
+  border: 1px solid var(--border-subtle);
+}
+
+.detail-place-history-toggle {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--gold-bright);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.detail-place-history-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.detail-place-history-chevron {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  transition: transform 0.18s ease;
+}
+
+.detail-place-history.collapsed .detail-place-history-chevron {
+  transform: rotate(-90deg);
+}
+
+.detail-place-history.collapsed .detail-place-history-list {
+  display: none;
+}
+
+.detail-place-history-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 176px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.place-history-loading {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.place-history-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(24, 30, 42, 0.72);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.place-history-pill:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--gold-border);
+}
+
+.place-history-pill.active {
+  background: rgba(217, 169, 78, 0.18);
+  border-color: var(--gold-bright);
+}
+
+.place-history-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.place-history-year {
+  flex-shrink: 0;
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.place-history-sep {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.place-history-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
+}
+
+/* Sugerir correção histórica no rodapé do Inspetor */
+.detail-report-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.detail-report-issue {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(17, 21, 29, 0.56);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.detail-report-issue:hover {
+  border-color: var(--gold-border);
+  background: var(--bg-card-hover);
+  color: var(--gold-bright);
 }
 
 .detail-image {
@@ -1195,7 +1501,8 @@ body {
 }
 
 #btn-play,
-#speed-select {
+#speed-select,
+.btn-share-view {
   padding: 6px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--gold-border);
@@ -1204,6 +1511,20 @@ body {
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+}
+
+.btn-share-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-share-view:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--gold-bright);
 }
 
 #btn-play {
@@ -1501,6 +1822,17 @@ body {
     font-size: 0.76rem;
   }
 
+  .topbar-guides-link {
+    display: none;
+  }
+
+  .cookie-banner {
+    left: 10px;
+    right: 10px;
+    bottom: calc(146px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+
   .mobile-icon-btn {
     display: inline-flex;
     align-items: center;
@@ -1748,6 +2080,28 @@ body {
   #speed-select {
     padding: 7px 8px;
     font-size: 0.78rem;
+  }
+
+  .btn-share-view {
+    padding: 7px 9px;
+    font-size: 0.82rem;
+  }
+
+  .share-btn-label {
+    display: none;
+  }
+
+  .map-footer-ad {
+    left: 8px;
+    right: 8px;
+    bottom: max(4px, env(safe-area-inset-bottom));
+  }
+
+  .atlas-toast {
+    bottom: calc(146px + env(safe-area-inset-bottom));
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    text-align: center;
   }
 
   #timeline-slider {
